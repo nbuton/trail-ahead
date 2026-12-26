@@ -1,0 +1,4 @@
+project.manifest = manifest.xml
+base.sourcePath = source;shared;source-map;source-route
+base.resourcePath = resources;resources-map;resources-route
+base.lang.fre = resources-fre

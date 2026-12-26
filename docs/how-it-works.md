@@ -1,0 +1,77 @@
+# How it works, and how to change it
+
+Installation is in the [main README](../README.md).
+
+## Two data screens
+- "Offline map" ("Carte hors ligne" in French, `OFFLINEMAP.PRG`): the map and the guidance along a GPX.
+- "Slope" ("Pente", `PENTE.PRG`): the profile of the whole route, with a dot where you are and the climbing done and in total. From 200 m before a
+  climb until its top it shows that climb: gradient, length, climbing, what is left. A tap shows the other view for 15 seconds, and
+  the field's menu can fix one view.
+
+The Forerunner 165 seems to allow only two custom screens in one activity (found on the watch), so there is one slope screen. The code for both is in `watch/app/` and
+`watch/slope/`, with the route code in `watch/app/shared/`.
+
+## Send a GPX from an Android phone
+1. Install the maps app (once) and "Watch routes" on the phone (source in `phone/`).
+2. Share a GPX to "Watch routes", choose one in the app, or draw one with gpx.studio in it.
+3. Open the activity on the watch and go to the map screen. It looks for a route about every 15 seconds, and once a minute during a run.
+
+The watch keeps one route: a new one replaces it. The switches in the app say whether the map, the slope screen or both get it.
+The watch asks the app through Garmin Connect at http://127.0.0.1:22223, so nothing goes over the internet.
+`phone/tools/build.sh` builds the app; `phone/test/Fake.java` plays the phone for the watch simulator, started with `phone/test/run.sh`.
+Keep the key that you sign the app with: updates of the app need it.
+
+## Guidance
+The phone compares the route with the paths of the packed maps (`Ways.java`, `Forks.java`) and sends the places where you can go wrong.
+From 100 m before such a fork the watch draws all its paths with the right one in pink, and the map zooms in. On a wrong path it warns.
+
+The map does not know every path in a forest. So the card names the real direction ("slightly left"), and counts the paths only as the
+known ones. Sharp bends of the route are shown from 40 m, without vibrating, also where the map has no junction. And the watch warns
+when the distance to the route grows clearly beyond its usual value (18 m with good GPS, 25 m otherwise), whatever the map says.
+Forks need the maps of the area on the phone when the GPX is added.
+
+## Zones and departments
+The departments in `my-sets.json` (or `sets.json`) are built into the map app, by cable; `phone/tools/build.sh` tells the phone app which. The rest of France is on the phone. There you make zones, around a
+point or along a GPX with a margin, and they travel over Bluetooth while the map screen is open. The watch has about 10 MB for them.
+
+The paths of the tools here are in `watch/`. Strips of 25 km across the border (`tools/borders.py`) are for the phone too. Whole countries can be downloaded in the app;
+`tools/countries.py` prepares their files, and `Countries.java` holds the address.
+
+Maps are compressed without loss (`tools/codec.py`) and unpacked on the watch while drawing (`app/source/Unpacker.mc`).
+The codes in `tools/steps.json` are part of the watch app: never change them without packing and sending everything again.
+
+The maps app for the phone: `python3 tools/map_list.py work/maps ../phone/maps/assets/maps -` in `watch/`, then `phone/tools/build_maps.sh`.
+
+## Switching the map off
+Tap past the 10 km zoom (with − and +: tap the middle twice), or use "Show map" in the settings of the field. The route and the guidance stay.
+
+## On the watch
+- Tap the map to go to the next zoom: 300 m, 600 m, 1.2 km, 2.4 km, 5 km, 10 km, map off, and round again. If the watch
+  tells where it was tapped, − and + appear: then the left third zooms out and the right third zooms in.
+- Field menu: Zoom + and Zoom − first, for use without touch, then route, map turning with you, over how many metres, day or night colours, vibration, automatic zoom at forks.
+
+## Build another department into the watch app
+In the folder `watch/`:
+1. `python3 tools/fetch.py --name Aisne --near 49.564,3.624`
+2. `python3 tools/pack.py --name Aisne --center 49.564,3.624 --out maps/02.map` (the file name is the department's number)
+3. Add the number to `my-sets.json`, a copy of `sets.json` that stays out of git, and double-click `Update maps.command`.
+
+Python needs pyarrow, shapely, numpy, rasterio, contourpy and scipy.
+
+Map data: © OpenStreetMap contributors, Overture Maps Foundation (ODbL). Heights: Copernicus DEM.
+Keep `developer_key.der`: the watch only accepts updates signed with the same key.
+
+## Departments that are too large
+
+The watch gives the app 10 MB for received maps. A larger department can still be chosen, alone: the watch keeps the overview
+of all of it and the detailed parts nearest to you and along the route, and exchanges far parts for near ones as you move, while the
+phone is near.
+
+## Several departments in the watch, by cable
+
+`my-sets.json`, or else `sets.json`, lists the map apps and their departments. Garmin allows 64 MB per app, about 48 MB of `.map` files, so a long list needs several apps. Each has its own id, which must never change, and its own data field on the watch.
+
+1. Put the `.map` files of the departments in the `maps` folder.
+2. Double-click `Update maps.command`. It builds every app (about a minute and 8 GB of memory for the map) and copies them to the watch. `"Update maps.command" carte` does only one.
+
+Many Garmin watches allow only two Connect IQ fields in one activity. Two work together on the Forerunner 165.

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.nicolas.gpxwatch" android:versionCode="6" android:versionName="1.5">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33"/>
+    <!-- INTERNET is needed to answer the watch on 127.0.0.1, and to show gpx.studio when a route is drawn there -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- only when "my position" is tapped, for the centre of a zone -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <queries>
+        <package android:name="fr.nicolas.gpxwatch.maps"/>
+    </queries>
+    <application android:label="@string/app" android:icon="@drawable/icon" android:theme="@style/App" android:allowBackup="false">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <action android:name="android.intent.action.SEND_MULTIPLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="application/gpx+xml"/>
+                <data android:mimeType="application/gpx"/>
+                <data android:mimeType="application/x-gpx+xml"/>
+                <data android:mimeType="application/xml"/>
+                <data android:mimeType="application/octet-stream"/>
+                <data android:mimeType="text/xml"/>
+                <data android:mimeType="text/plain"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content" android:mimeType="application/gpx+xml"/>
+                <data android:scheme="content" android:mimeType="application/gpx"/>
+                <data android:scheme="content" android:mimeType="application/x-gpx+xml"/>
+                <data android:scheme="content" android:mimeType="application/xml"/>
+                <data android:scheme="content" android:mimeType="application/octet-stream"/>
+                <data android:scheme="content" android:mimeType="text/xml"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".StudioActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density"/>
+        <service android:name=".WatchService" android:exported="false"/>
+    </application>
+</manifest>

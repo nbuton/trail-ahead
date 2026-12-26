@@ -1,0 +1,6 @@
+package android.content; public class Context { public static final int MODE_PRIVATE=0; public java.io.File getFilesDir(){return new java.io.File(System.getProperty("home","/tmp/apphome"));} public Context getApplicationContext(){return this;}
+ public android.content.res.AssetManager getAssets(){return new android.content.res.AssetManager();} public SharedPreferences getSharedPreferences(String n,int m){return new Memory();}
+ public Context createPackageContext(String p,int f) throws android.content.pm.PackageManager.NameNotFoundException {return this;}
+ public static class Memory implements SharedPreferences, SharedPreferences.Editor { java.util.Map<String,Object> m=new java.util.HashMap<String,Object>();
+  public boolean getBoolean(String k,boolean d){return m.containsKey(k)?(Boolean)m.get(k):d;} public int getInt(String k,int d){return m.containsKey(k)?(Integer)m.get(k):d;} public String getString(String k,String d){return m.containsKey(k)?(String)m.get(k):d;} public Editor putString(String k,String v){m.put(k,v);return this;} public Editor edit(){return this;}
+  public Editor putBoolean(String k,boolean v){m.put(k,v);return this;} public Editor putInt(String k,int v){m.put(k,v);return this;} public void apply(){} } }

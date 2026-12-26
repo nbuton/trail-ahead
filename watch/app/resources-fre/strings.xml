@@ -1,0 +1,46 @@
+<resources>
+    <strings>
+        <string id="AppName">Carte hors ligne</string>
+        <string id="Auto">Automatique</string>
+        <string id="Day">Jour</string>
+        <string id="Night">Nuit</string>
+        <string id="None">Aucun</string>
+        <string id="Route">Parcours</string>
+        <string id="HeadingUp">Carte orientée</string>
+        <string id="Colors">Couleurs</string>
+        <string id="Alerts">Vibrations</string>
+        <string id="Direction">Orientation selon</string>
+        <string id="LastMetres">$1$ derniers mètres</string>
+        <string id="ZoomIn">Zoom +</string>
+        <string id="ZoomOut">Zoom −</string>
+        <string id="WaitingGps">Recherche GPS</string>
+        <string id="NoMap">Pas de carte ici</string>
+        <string id="Arrived">Arrivée</string>
+        <string id="Phone">Téléphone</string>
+        <string id="Receiving">Parcours $1$%</string>
+        <string id="Received">Parcours reçu</string>
+        <string id="PhoneIdle">Pas encore vérifié</string>
+        <string id="PhoneBusy">Recherche...</string>
+        <string id="PhoneNone">Aucun nouveau parcours</string>
+        <string id="PhoneError">Tél. : erreur $1$</string>
+        <string id="ShowMap">Afficher la carte</string>
+        <string id="MapOff">Carte désactivée</string>
+        <string id="TapOn">Toucher pour l'afficher</string>
+        <string id="TapOff">Couper la carte ?</string>
+        <string id="PhoneAway">Téléphone déconnecté</string>
+        <string id="Searching">Recherche du parcours</string>
+        <string id="WrongPath">Mauvais chemin</string>
+        <string id="Now">Ici</string>
+        <string id="NumberOne">n° $1$ des $2$ connus</string>
+        <string id="SlightLeft">Un peu à gauche</string>
+        <string id="SlightRight">Un peu à droite</string>
+        <string id="SharpLeft">Épingle à gauche</string>
+        <string id="SharpRight">Épingle à droite</string>
+        <string id="Leaving">Tracé à $1$</string>
+        <string id="OffRoute">Hors tracé : $1$</string>
+        <string id="TurnLeft">À gauche</string>
+        <string id="TurnRight">À droite</string>
+        <string id="Straight">Tout droit</string>
+        <string id="AutoZoom">Zoom aux bifurcations</string>
+    </strings>
+</resources>

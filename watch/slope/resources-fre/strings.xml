@@ -1,0 +1,27 @@
+<resources>
+    <strings>
+        <string id="AppName">Pente</string>
+        <string id="AppKey">pente</string>
+        <string id="NoRoute">Pas de GPX</string>
+        <string id="HowTo">Envoyez-le du téléphone</string>
+        <string id="Searching">Recherche du parcours</string>
+        <string id="Waiting">Recherche GPS</string>
+        <string id="Off">Hors parcours : $1$</string>
+        <string id="NoClimb">Plus de montée</string>
+        <string id="Arrived">Arrivée</string>
+        <string id="Receiving">Parcours $1$ %</string>
+        <string id="Alerts">Vibrer avant une montée</string>
+        <string id="Climbed">D+ fait sur le total</string>
+        <string id="Left">reste +$1$ m, $2$</string>
+        <string id="Which">montée $1$ sur $2$</string>
+        <string id="ClimbIn">Montée dans $1$</string>
+        <string id="ClimbSize">$1$ % sur $2$</string>
+        <string id="ClimbMore">+$1$ m, max $2$ %</string>
+        <string id="ClimbLeft">reste +$1$ m, $2$</string>
+        <string id="View">Vue</string>
+        <string id="Auto">Automatique</string>
+        <string id="Whole">Parcours entier</string>
+        <string id="Climb">Montée</string>
+        <string id="ClimbOn">Montée en cours</string>
+    </strings>
+</resources>

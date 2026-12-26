@@ -1,0 +1,48 @@
+<resources>
+    <strings>
+        <string id="AppName">Offline Map</string>
+        <string id="AppKey">carte</string>
+        <string id="Auto">Automatic</string>
+        <string id="Day">Day</string>
+        <string id="Night">Night</string>
+        <string id="None">None</string>
+        <string id="Route">Route</string>
+        <string id="HeadingUp">Turn map with me</string>
+        <string id="Colors">Colours</string>
+        <string id="Alerts">Vibrate</string>
+        <string id="Direction">Direction over</string>
+        <string id="LastMetres">last $1$ m</string>
+        <string id="ZoomIn">Zoom +</string>
+        <string id="ZoomOut">Zoom −</string>
+        <string id="WaitingGps">Waiting for GPS</string>
+        <string id="NoMap">No map here</string>
+        <string id="Arrived">Finish</string>
+        <string id="Phone">Phone</string>
+        <string id="Receiving">Route $1$%</string>
+        <string id="Received">Route received</string>
+        <string id="PhoneIdle">Not checked yet</string>
+        <string id="PhoneBusy">Checking...</string>
+        <string id="PhoneNone">No new route</string>
+        <string id="PhoneError">Phone: error $1$</string>
+        <string id="ShowMap">Show map</string>
+        <string id="MapOff">Map off</string>
+        <string id="TapOn">Tap to show it</string>
+        <string id="TapOff">Map off?</string>
+        <string id="PhoneAway">Phone not connected</string>
+        <string id="Searching">Finding the route</string>
+        <string id="WrongPath">Wrong path</string>
+        <string id="Now">Now</string>
+        <string id="NumberOne">known path $1$ of $2$</string>
+        <string id="SlightLeft">Slightly left</string>
+        <string id="SlightRight">Slightly right</string>
+        <string id="SharpLeft">Sharp left</string>
+        <string id="SharpRight">Sharp right</string>
+        <string id="Leaving">Route $1$ away</string>
+        <string id="OffRoute">Off route: $1$</string>
+        <string id="TurnLeft">Turn left</string>
+        <string id="TurnRight">Turn right</string>
+        <string id="Straight">Straight on</string>
+        <string id="AutoZoom">Zoom in at forks</string>
+    </strings>
+    <drawables><bitmap id="LauncherIcon" filename="icon.png"/></drawables>
+</resources>

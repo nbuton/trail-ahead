@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Holds only the maps for the app fr.nicolas.gpxwatch, which reads them from here. There is nothing to open. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.nicolas.gpxwatch.maps" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33"/>
+    <application android:label="@string/app" android:icon="@drawable/icon" android:hasCode="false" android:allowBackup="false"/>
+</manifest>

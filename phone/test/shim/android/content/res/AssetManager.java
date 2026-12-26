@@ -1,0 +1,1 @@
+package android.content.res; public class AssetManager { public java.io.InputStream open(String n) throws java.io.IOException { return new java.io.FileInputStream((n.equals("steps.json")||n.equals("builtin.txt")?"app/assets/":"maps/assets/")+n); } }

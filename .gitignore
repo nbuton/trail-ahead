@@ -1,0 +1,24 @@
+# signing keys: never in git
+*.der
+*.jks
+*.keystore
+*.pem
+*key*.txt
+# personal: routes, and which departments you build in
+*.gpx
+/watch/my-sets.json
+/phone/app/assets/builtin.txt
+# maps and other generated files
+/watch/maps/
+/watch/work/
+/watch/data/
+/watch/app/resources-map/
+/watch/app/source-map/MapBlocks.mc
+/phone/maps/assets/
+build/
+build-maps/
+*.prg
+*.apk
+__pycache__/
+.venv/
+.DS_Store
