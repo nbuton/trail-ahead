@@ -7,6 +7,8 @@ Installation is in the [main README](../README.md).
 - "Slope" ("Pente", `PENTE.PRG`): the profile of the whole route, with a dot where you are and the climbing done and in total. From 200 m before a
   climb until its top it shows that climb: gradient, length, climbing, what is left. A tap shows the other view for 15 seconds, and
   the field's menu can fix one view.
+  Under the profile are up to three values, chosen in the same menu: pace, average pace, speed, distance, heart rate, time or altitude.
+  At first they are pace, distance and heart rate.
 
 The Forerunner 165 seems to allow only two custom screens in one activity (found on the watch), so there is one slope screen. The code for both is in `watch/app/` and
 `watch/slope/`, with the route code in `watch/app/shared/`.

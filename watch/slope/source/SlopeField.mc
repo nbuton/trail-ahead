@@ -6,7 +6,8 @@ import Toybox.System;
 import Toybox.WatchUi;
 
 // Two views: the whole route with what is done of its climb, and the climb that comes next or is under way. The field changes
-// between them by itself, unless the menu fixes one. A tap shows the other one for a moment.
+// between them by itself, unless the menu fixes one. A tap shows the other one for a moment. Under both is a row of up to three
+// values, such as pace and heart rate, chosen in the menu.
 class SlopeField extends WatchUi.DataField {
     private const WORLD = 33554432.0d;
     private const NOTICE = 200;         // metres before a climb at which it is announced
@@ -20,6 +21,8 @@ class SlopeField extends WatchUi.DataField {
     private var _fix as Boolean = false;
     private var _whole as Array<Number> = [] as Array<Number>;     // heights along the whole route, for its view
     private var _low as Number = 0;
+    private var _info as Activity.Info?;
+    private var _speed as Float = 0.0;      // metres per second, smoothed over a few seconds
     private var _high as Number = 0;
 
     function initialize() {
@@ -27,6 +30,9 @@ class SlopeField extends WatchUi.DataField {
     }
 
     function compute(info as Activity.Info) as Void {
+        _info = info;
+        var now = info.currentSpeed == null ? 0.0 : info.currentSpeed as Float;
+        _speed = now < 0.3 || _speed < 0.3 ? now : _speed + (now - _speed) * 0.3;
         if (_shown != _link.changes) {
             _shown = _link.changes;
             _nav = null;                // free the memory before loading
@@ -155,6 +161,9 @@ class SlopeField extends WatchUi.DataField {
                 dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
                 dc.drawText(w / 2, h / 2 + 25, Graphics.FONT_XTINY, WatchUi.loadResource(Rez.Strings.HowTo) as String, center);
             }
+            if (large) {
+                drawValues(dc, h * 0.7);
+            }
             return;
         }
         var r = nav.route;
@@ -195,8 +204,9 @@ class SlopeField extends WatchUi.DataField {
         // the profile: what is done is grey, the rest coloured by slope
         var x0 = w * 0.05;
         var width = w * 0.9;
-        var top = h * 0.33;
-        var bottom = h * 0.62;
+        var values = drawValues(dc, h * ROW);
+        var top = h * (values ? 0.28 : 0.33);
+        var bottom = h * (values ? 0.52 : 0.62);
         var range = _high - _low < 60 ? 60 : _high - _low;
         var tall = bottom - top - 10;
         var part = r.length > 0 ? nav.along.toFloat() / r.length : 0.0;
@@ -265,8 +275,9 @@ class SlopeField extends WatchUi.DataField {
         }
         var x0 = w * 0.07;
         var width = w * 0.86;
-        var top = h * 0.32;
-        var bottom = h * 0.6;
+        var values = drawValues(dc, h * ROW);
+        var top = h * (values ? 0.29 : 0.32);
+        var bottom = h * (values ? 0.52 : 0.6);
         var range = high - low < 20 ? 20.0 : high - low;
         var tall = bottom - top - 10;
         var part = (nav.along - start).toFloat() / (end - start);
@@ -289,6 +300,85 @@ class SlopeField extends WatchUi.DataField {
             var up = hs[columns] - here;
             dc.drawText(w / 2, h * 0.85, Graphics.FONT_XTINY, text(Rez.Strings.ClimbLeft, [up > 0 ? up.toNumber() : 0, distance(end - nav.along)]), center);
         }
+    }
+
+    private const ROW = 0.578;          // where the values are, as a part of the height
+    private const HEART_WIDTH = 24;     // of the drawing before the heart rate
+
+    // The values that the runner chose, side by side. False when there are none.
+    private function drawValues(dc as Dc, y as Numeric) as Boolean {
+        var shown = [] as Array<Number>;
+        for (var i = 0; i < Settings.values.size(); i++) {
+            if (Settings.values[i] != Settings.NOTHING) {
+                shown.add(Settings.values[i]);
+            }
+        }
+        var n = shown.size();
+        if (n == 0 || _info == null) {
+            return n > 0;
+        }
+        var w = dc.getWidth();
+        var texts = [] as Array<String>;
+        var widths = [] as Array<Number>;
+        var free = (w * 0.92).toNumber();
+        for (var i = 0; i < n; i++) {
+            texts.add(value(shown[i], _info as Activity.Info));
+            widths.add(dc.getTextWidthInPixels(texts[i], Graphics.FONT_TINY) + (shown[i] == Settings.HEART ? HEART_WIDTH : 0));
+            free -= widths[i];
+        }
+        var gap = n > 1 ? free / (n - 1) : 0;
+        gap = gap > 28 ? 28 : gap;
+        var x = (w * 0.92 - free + (n - 1) * gap) / -2 + w / 2;
+        for (var i = 0; i < n; i++) {
+            var left = x;
+            if (shown[i] == Settings.HEART) {
+                heart(dc, x + 9, y);
+                left += HEART_WIDTH;
+            }
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(left, y, Graphics.FONT_TINY, texts[i], Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+            x += widths[i] + gap;
+        }
+        return true;
+    }
+
+    private function value(kind as Number, info as Activity.Info) as String {
+        if (kind == Settings.PACE) {
+            return pace(_speed);
+        } else if (kind == Settings.AVERAGE) {
+            return "ø " + pace(info.averageSpeed);
+        } else if (kind == Settings.SPEED) {
+            return (_speed * 3.6).format("%.1f") + " km/h";
+        } else if (kind == Settings.DISTANCE) {
+            var d = info.elapsedDistance;
+            d = d == null ? 0.0 : d / 1000;
+            return d.format(d < 100 ? "%.2f" : "%.1f") + " km";
+        } else if (kind == Settings.HEART) {
+            var b = info.currentHeartRate;
+            return b == null ? "--" : b.toString();
+        } else if (kind == Settings.HEIGHT) {
+            var a = info.altitude;
+            return a == null ? "-- m" : Math.round(a).toNumber() + " m";
+        }
+        var t = info.timerTime;
+        var s = t == null ? 0 : t / 1000;
+        return s < 3600 ? s / 60 + ":" + (s % 60).format("%02d") : s / 3600 + "h" + (s / 60 % 60).format("%02d");
+    }
+
+    // Minutes per kilometre.
+    private function pace(speed as Float?) as String {
+        if (speed == null || speed < 0.5) {
+            return "--:--";
+        }
+        var s = Math.round(1000 / speed).toNumber();
+        return s / 60 + ":" + (s % 60).format("%02d");
+    }
+
+    private function heart(dc as Dc, x as Numeric, y as Numeric) as Void {
+        dc.setColor(0xF03030, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x - 4, y - 3, 5);
+        dc.fillCircle(x + 4, y - 3, 5);
+        dc.fillPolygon([[x - 9, y - 1], [x + 9, y - 1], [x, y + 9]] as Array<Point2D>);
     }
 
     // The runner on a profile.

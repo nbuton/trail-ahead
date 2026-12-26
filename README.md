@@ -3,7 +3,8 @@
 Two extra data screens for the Run and Hike activities of a Garmin watch, without internet, and an Android app to manage them:
 
 - **Offline map**: a detailed map with paths, terrain and zoom, and guidance along a GPX route.
-- **Slope**: the profile of the whole route, then each climb in detail from 200 m before it starts.
+- **Slope**: the profile of the whole route, then each climb in detail from 200 m before it starts. Below it, up to three values of your choice, such as pace, distance and
+  heart rate.
 
 **The Android app** sends a GPX to the watch, cuts map areas around a point or along a route, and has gpx.studio built in.
 

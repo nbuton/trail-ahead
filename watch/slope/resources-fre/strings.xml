@@ -23,5 +23,14 @@
         <string id="Whole">Parcours entier</string>
         <string id="Climb">Montée</string>
         <string id="ClimbOn">Montée en cours</string>
+        <string id="Value">Valeur $1$</string>
+        <string id="Nothing">Aucune</string>
+        <string id="Pace">Allure</string>
+        <string id="Average">Allure moyenne (ø)</string>
+        <string id="Speed">Vitesse</string>
+        <string id="Distance">Distance</string>
+        <string id="Heart">Fréquence cardiaque</string>
+        <string id="Time">Chrono</string>
+        <string id="Height">Altitude</string>
     </strings>
 </resources>

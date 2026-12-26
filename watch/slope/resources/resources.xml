@@ -23,6 +23,15 @@
         <string id="Whole">Whole route</string>
         <string id="Climb">Climb</string>
         <string id="ClimbOn">On a climb</string>
+        <string id="Value">Value $1$</string>
+        <string id="Nothing">None</string>
+        <string id="Pace">Pace</string>
+        <string id="Average">Average pace (ø)</string>
+        <string id="Speed">Speed</string>
+        <string id="Distance">Distance</string>
+        <string id="Heart">Heart rate</string>
+        <string id="Time">Time</string>
+        <string id="Height">Altitude</string>
     </strings>
     <drawables><bitmap id="LauncherIcon" filename="icon.png"/></drawables>
 </resources>
