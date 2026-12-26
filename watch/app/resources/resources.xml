@@ -27,7 +27,6 @@
         <string id="ShowMap">Show map</string>
         <string id="MapOff">Map off</string>
         <string id="TapOn">Tap to show it</string>
-        <string id="TapOff">Map off?</string>
         <string id="PhoneAway">Phone not connected</string>
         <string id="Searching">Finding the route</string>
         <string id="WrongPath">Wrong path</string>

@@ -23,7 +23,6 @@ class MapField extends WatchUi.DataField {
     private var _track as Track = new Track();
     private var _fix as Boolean = false;
     private var _dark as Boolean = false;
-    private var _askUntil as Number = 0;    // a second tap before this time switches the map off
     private var _zoomedUntil as Number = 0; // the new zoom is shown until then
     private var _sunAt as Number = 0;
     private var _w as Number = 390;
@@ -114,9 +113,9 @@ class MapField extends WatchUi.DataField {
     }
 
     // Watches may tell a data field only that it was tapped, not where: every tap then seems to be in the middle. So a
-    // tap steps through the zooms, from near to far, and then to no map at all. Once a tap near the edge has
+    // tap steps through the zooms, from near to far, and round again. Once a tap near the edge has
     // been seen, the watch does know the place: then the left third zooms out, the right third zooms in, and the
-    // middle switches the map on, or off when it is tapped twice.
+    // middle does nothing. Only the settings switch the map off; any tap switches it on again.
     function tapped(x as Number) as Boolean {
         var middle = x >= _w * 0.36 && x <= _w * 0.64;
         if (!middle && x > 0 && x < _w && !Settings.places) {
@@ -125,32 +124,14 @@ class MapField extends WatchUi.DataField {
         }
         var last = MapStyle.ZOOMS.size() - 1;
         if (!Settings.showMap) {
-            show(true);
-            if (!Settings.places) {
-                zoomTo(0);
-            }
+            Settings.showMap = true;
+            Settings.save("showMap", 1);
         } else if (!Settings.places) {
-            if (Settings.zoom == last) {
-                show(false);
-            } else {
-                zoomTo(Settings.zoom + 1);
-            }
-        } else if (middle) {
-            if (System.getTimer() < _askUntil) {
-                show(false);
-            } else {
-                _askUntil = System.getTimer() + 5000;
-            }
-        } else {
+            zoomTo(Settings.zoom == last ? 0 : Settings.zoom + 1);
+        } else if (!middle) {
             zoomTo(Settings.zoom + (x < _w / 2 ? 1 : -1));
         }
         return true;
-    }
-
-    private function show(on as Boolean) as Void {
-        Settings.showMap = on;
-        Settings.save("showMap", on ? 1 : 0);
-        _askUntil = 0;
     }
 
     private function zoomTo(z as Number) as Void {
@@ -214,9 +195,7 @@ class MapField extends WatchUi.DataField {
             drawLeft(dc, nav as Navigator, theme);
         }
         var news = Phone.news();
-        if (System.getTimer() < _askUntil) {
-            banner(dc, WatchUi.loadResource(Rez.Strings.TapOff) as String, null, 0x333333);
-        } else if (System.getTimer() < _zoomedUntil) {
+        if (System.getTimer() < _zoomedUntil) {
             banner(dc, "Zoom " + Settings.zoomName(), null, 0x333333);
         } else if (news != null) {
             banner(dc, news, null, 0x0A7A3B);

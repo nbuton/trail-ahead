@@ -43,10 +43,10 @@ The codes in `tools/steps.json` are part of the watch app: never change them wit
 The maps app for the phone: `python3 tools/map_list.py work/maps ../phone/maps/assets/maps -` in `watch/`, then `phone/tools/build_maps.sh`.
 
 ## Switching the map off
-Tap past the 10 km zoom (with − and +: tap the middle twice), or use "Show map" in the settings of the field. The route and the guidance stay.
+Use "Show map" in the settings of the field. The route and the guidance stay. A tap on the screen brings the map back.
 
 ## On the watch
-- Tap the map to go to the next zoom: 300 m, 600 m, 1.2 km, 2.4 km, 5 km, 10 km, map off, and round again. If the watch
+- Tap the map to go to the next zoom: 300 m, 600 m, 1.2 km, 2.4 km, 5 km, 10 km, and round again. If the watch
   tells where it was tapped, − and + appear: then the left third zooms out and the right third zooms in.
 - Field menu: Zoom + and Zoom − first, for use without touch, then route, map turning with you, over how many metres, day or night colours, vibration, automatic zoom at forks.
 
