@@ -220,8 +220,29 @@ final class MapShop {
         }
     }
 
+    /** Changes when other maps are found. */
+    synchronized int version() {
+        return known.hashCode();
+    }
+
     synchronized boolean installed() {
         return !areas.isEmpty();
+    }
+
+    /** The maps that touch a rectangle. */
+    synchronized List<Area> at(double south, double west, double north, double east) {
+        List<Area> l = new ArrayList<Area>();
+        for (Area a : areas) {
+            if (a.south < north && a.north > south && a.west < east && a.east > west) {
+                l.add(a);
+            }
+        }
+        return l;
+    }
+
+    /** One of the files that the maps are made of. */
+    InputStream file(String name) throws IOException {
+        return files.open(name);
     }
 
     synchronized List<Zone> zones() {
@@ -487,7 +508,7 @@ final class MapShop {
         return ways;
     }
 
-    private static int spread(int v) {
+    static int spread(int v) {
         v = (v | (v << 8)) & 0x00FF00FF;
         v = (v | (v << 4)) & 0x0F0F0F0F;
         v = (v | (v << 2)) & 0x33333333;
@@ -761,7 +782,7 @@ final class MapShop {
         return null;
     }
 
-    private static void skip(InputStream in, long n) throws IOException {
+    static void skip(InputStream in, long n) throws IOException {
         while (n > 0) {
             long k = in.skip(n);
             if (k <= 0) {

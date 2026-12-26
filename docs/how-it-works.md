@@ -23,6 +23,11 @@ The watch asks the app through Garmin Connect at http://127.0.0.1:22223, so noth
 `phone/tools/build.sh` builds the app; `phone/test/Fake.java` plays the phone for the watch simulator, started with `phone/test/run.sh`.
 Keep the key that you sign the app with: updates of the app need it.
 
+## The map in the phone app
+Each route is shown on the same packed maps, without internet. `Cells.java` reads and unpacks them, `MapPainter.java` holds the colours and line widths and
+draws them, and `MapView.java` puts the route on top, still in the list and with moving and zooming on its own screen (`MapActivity.java`).
+In the list, only one route at a time shows its details (`RouteCard.java`).
+
 ## Guidance
 The phone compares the route with the paths of the packed maps (`Ways.java`, `Forks.java`) and sends the places where you can go wrong.
 From 100 m before such a fork the watch draws all its paths with the right one in pink, and the map zooms in. On a wrong path it warns.

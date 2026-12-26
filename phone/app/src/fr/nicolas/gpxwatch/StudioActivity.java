@@ -9,7 +9,6 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.util.Base64;
 import android.util.Log;
-import android.view.Gravity;
 import android.view.View;
 import android.webkit.DownloadListener;
 import android.webkit.GeolocationPermissions;
@@ -20,7 +19,6 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 import java.io.ByteArrayInputStream;
@@ -48,18 +46,11 @@ public class StudioActivity extends Activity {
         super.onCreate(state);
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout bar = new LinearLayout(this);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.addView(button(R.string.close, new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                finish();
-            }
-        }), new LinearLayout.LayoutParams(0, -2, 1));
-        bar.addView(button(R.string.send, new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                web.evaluateJavascript("window.gpxwatch && gpxwatch.send()", null);
-            }
-        }), new LinearLayout.LayoutParams(0, -2, 2));
+        LinearLayout bar = Ui.row(this);
+        bar.setPadding(Ui.dp(this, 8), Ui.dp(this, 6), Ui.dp(this, 12), Ui.dp(this, 6));
+        bar.addView(Ui.round(this, R.drawable.ic_close, R.string.close, 0, v -> finish()), new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
+        bar.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+        bar.addView(Ui.button(this, R.drawable.ic_watch, R.string.send, true, v -> web.evaluateJavascript("window.gpxwatch && gpxwatch.send()", null)));
         page.addView(bar);
         web = new WebView(this);
         page.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
@@ -240,14 +231,5 @@ public class StudioActivity extends Activity {
     @Override protected void onDestroy() {
         web.destroy();
         super.onDestroy();
-    }
-
-    private Button button(int label, View.OnClickListener action) {
-        Button b = new Button(this, null, android.R.attr.borderlessButtonStyle);
-        b.setText(label);
-        b.setAllCaps(false);
-        b.setTextColor(getColor(R.color.accent));
-        b.setOnClickListener(action);
-        return b;
     }
 }

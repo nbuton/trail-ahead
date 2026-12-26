@@ -59,21 +59,45 @@ final class Ways {
         if (l == null) {
             cells.put(key(cx, cy), l = new ArrayList<Way>());
         }
+        final List<Way> found = l;
+        final double step = (1 << CELL) / 510.0, ox = (double) cx * (1 << CELL), oy = (double) cy * (1 << CELL);
+        decode(b, at, new Shapes() {
+            @Override public void add(int kind, int n, int[] x, int[] y) {
+                if (kind < FIRST) {
+                    return;
+                }
+                double[] px = new double[n], py = new double[n];
+                for (int i = 0; i < n; i++) {
+                    px[i] = ox + x[i] * step;
+                    py[i] = oy + y[i] * step;
+                }
+                found.add(new Way(px, py));
+            }
+        });
+    }
+
+    /** Takes the shapes of a cell one by one. */
+    interface Shapes {
+        /** The first n numbers of x and y are the points, 0 to 510 across the cell. The arrays are used again afterwards. */
+        void add(int kind, int n, int[] x, int[] y);
+    }
+
+    /** Unpacks the cell that starts at `at`, after its length, and returns where its labels start. */
+    static int decode(byte[] b, int at, Shapes to) {
         Bits s = new Bits(b, at);
-        double step = (1 << CELL) / 510.0, ox = (double) cx * (1 << CELL), oy = (double) cy * (1 << CELL);
+        int[] px = new int[256], py = new int[256];
         int kind = -1;
         while (true) {
             if (s.take(1) == 0) {
                 kind = s.take(5);
                 if (kind == END) {
-                    return;
+                    return (int) (s.at + 7 >> 3);
                 }
             }
             int z = s.take(3), n = (1 << z) + s.take(z), x = s.take(9), y = s.take(9);
             int[] table = tables[kind < 8 ? 0 : kind < 10 ? 1 : 2];
-            double[] px = new double[n], py = new double[n];
-            px[0] = ox + x * step;
-            py[0] = oy + y * step;
+            px[0] = x;
+            py[0] = y;
             for (int i = 1; i < n; i++) {
                 int v = table[s.peek(BITS)];
                 if (v > 0) {
@@ -86,12 +110,10 @@ final class Ways {
                     x += s.signed(v >> 16);
                     y += s.signed(v >> 8 & 255);
                 }
-                px[i] = ox + x * step;
-                py[i] = oy + y * step;
+                px[i] = x;
+                py[i] = y;
             }
-            if (kind >= FIRST) {
-                l.add(new Way(px, py));
-            }
+            to.add(kind, n, px, py);
         }
     }
 

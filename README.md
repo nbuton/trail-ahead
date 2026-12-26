@@ -6,7 +6,7 @@ Two extra data screens for the Run and Hike activities of a Garmin watch, withou
 - **Slope**: the profile of the whole route, then each climb in detail from 200 m before it starts. Below it, up to three values of your choice, such as pace, distance and
   heart rate.
 
-**The Android app** sends a GPX to the watch, cuts map areas around a point or along a route, and has gpx.studio built in.
+**The Android app** shows your GPX routes on the offline map with their profile, sends one to the watch, cuts map areas around a point or along a route, and has gpx.studio built in.
 
 > Still being tested. Made and tested only for the **Forerunner 165** (not the Music) and maps of France.
 > This is a personal project. It is not made or endorsed by Garmin.
@@ -65,7 +65,7 @@ This has not been tried.
 
 ### 4. Install the Android app
 
-You need the Android SDK (`ANDROID_JAR` is the path of its `android.jar`, `BUILD_TOOLS` the folder with `aapt2` and `d8`) and a key made with `keytool`:
+You need the Android SDK (`ANDROID_JAR` is the path of its `android.jar`, `BUILD_TOOLS` the folder with `aapt2` and `d8`, version 35 or later) and a key made with `keytool`:
 
 ```
 cd phone

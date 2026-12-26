@@ -48,9 +48,8 @@ final class Route {
             throw new IOException("No route in this file");
         }
         String name = g.name == null || g.name.trim().isEmpty() ? fileName.replaceAll("(?i)\\.gpx$", "") : g.name;
-        name = name.trim().replaceAll("\\s+", " ");
         Route r = new Route();
-        r.name = name.length() > 24 ? name.substring(0, 24).trim() : name;
+        r.name = shortName(name);
         double south = 90, north = -90, west = 180, east = -180;
         for (double[] v : p) {
             south = Math.min(south, v[0]);
@@ -60,6 +59,12 @@ final class Route {
         }
         r.prepare(p, shop.dataFor(south, west, north, east), shop);
         return r;
+    }
+
+    /** A name that fits on the watch. */
+    static String shortName(String name) {
+        name = name.trim().replaceAll("\\s+", " ");
+        return name.length() > 24 ? name.substring(0, 24).trim() : name;
     }
 
     private static final class Gpx extends DefaultHandler {
@@ -170,8 +175,8 @@ final class Route {
         turns = findTurns(d, x, y, la, lo, total, maps);
         climbs = findClimbs(prof);
 
-        // thin out the points, but keep one at least every 60 m
-        double tolerance = 1.5;
+        // thin out the points, but keep one at least every 60 m, or as close as 4000 points allow on a very long route
+        double tolerance = 1.5, gap = Math.max(60, total / 3900);
         double[] at;
         while (true) {
             BitSet keep = simplify(x, y, tolerance / m);
@@ -179,7 +184,7 @@ final class Route {
             a.add(0.0);
             for (int i = keep.nextSetBit(1); i >= 0; i = keep.nextSetBit(i + 1)) {
                 double from = a.get(a.size() - 1);
-                int parts = (int) Math.ceil((d[i] - from) / 60 - 1e-9);
+                int parts = (int) Math.ceil((d[i] - from) / gap - 1e-9);
                 for (int k = 1; k <= parts; k++) {
                     double v = Math.rint((from + (d[i] - from) * k / parts) * 10) / 10;
                     if (v > a.get(a.size() - 1)) {

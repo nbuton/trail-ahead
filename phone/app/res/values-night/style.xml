@@ -1,15 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="page">#101512</color>
-    <color name="card">#1B231E</color>
-    <color name="ink">#EDF2EE</color>
-    <color name="quiet">#A3B1A8</color>
-    <color name="accent">#6FCF8E</color>
+    <color name="page">#0F1411</color>
+    <color name="card">#1A211D</color>
+    <color name="soft">#28342D</color>
+    <color name="ink">#ECF1ED</color>
+    <color name="quiet">#A2AFA7</color>
+    <color name="accent">#74D394</color>
+    <color name="onaccent">#0C1F13</color>
+    <color name="wait">#F0B45A</color>
     <color name="track">#E05CFF</color>
+    <color name="ripple">#2274D394</color>
     <style name="App" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:colorAccent">@color/accent</item>
         <item name="android:windowBackground">@color/page</item>
         <item name="android:statusBarColor">@color/page</item>
+        <item name="android:navigationBarColor">@color/card</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:alertDialogTheme">@style/Dialog</item>
+    </style>
+    <style name="Dialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorBackgroundFloating">@color/card</item>
+        <item name="android:dialogCornerRadius">24dp</item>
+    </style>
+    <style name="Sheet" parent="@android:style/Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowMinWidthMinor">100%</item>
+        <item name="android:windowMinWidthMajor">100%</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.InputMethod</item>
     </style>
 </resources>

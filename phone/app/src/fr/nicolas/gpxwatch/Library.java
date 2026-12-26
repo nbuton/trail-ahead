@@ -206,6 +206,21 @@ final class Library {
         }
     }
 
+    /** Gives a route another name. The watch gets it when the route is sent the next time. */
+    synchronized void rename(int id, String name) {
+        Entry e = find(id);
+        name = Route.shortName(name);
+        if (e != null && !name.isEmpty()) {
+            try {
+                e.about.put("name", name);
+            } catch (JSONException x) {
+                throw new IllegalStateException(x);     // only for a missing key
+            }
+            e.name = name;
+            keep(e);
+        }
+    }
+
     synchronized void remove(int id) {
         Entry e = find(id);
         if (e != null) {

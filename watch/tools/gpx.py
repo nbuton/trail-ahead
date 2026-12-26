@@ -84,9 +84,10 @@ def prepare(f,M,tol):
             else: ok=(((J[:,0]-u)*q)**2+(J[:,1]-v)**2).min()*111320**2<18**2
             if ok and not(turns and at-turns[-2]<25): turns+=[int(at),int(round(ang[b]))]
             i=j+1
-    while True:                                           # thin out the points, but keep one at least every 60 m
+    gap=max(60,d[-1]/3900)
+    while True:                                           # thin out the points, but keep one at least every 60 m (more on very long routes)
         g=keep(X,tol/m); D=[d[0]]
-        for v in d[g[1:]]: n=math.ceil((v-D[-1])/60-1e-9); a0=D[-1]; D+=[a0+(v-a0)*(i+1)/n for i in range(n)]
+        for v in d[g[1:]]: n=math.ceil((v-D[-1])/gap-1e-9); a0=D[-1]; D+=[a0+(v-a0)*(i+1)/n for i in range(n)]
         D=np.unique(np.round(D,1))
         if len(D)<=4000: break
         tol*=1.4
