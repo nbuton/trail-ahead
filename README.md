@@ -1,5 +1,7 @@
 # Trail Ahead
 
+**User guide: [English](docs/user-guide.md) · [Français](docs/user-guide.fr.md)**
+
 Two extra data screens for the Run and Hike activities of a Garmin watch, without internet, and an Android app to manage them:
 
 - **Offline map**: a detailed map with paths, terrain and zoom, and guidance along a GPX route.
@@ -58,7 +60,8 @@ Put the numbers of your departments in the `maps` line of `my-sets.json`. Togeth
 
 1. Plug the watch into the Mac, and close other programs that use it (Garmin Express, MacDroid…).
 2. Run the command of your choice from the table above. The map needs up to 8 GB of free memory to build.
-3. Unplug the watch. In the activity, add a custom data screen with one field, then choose "Connect IQ" and "Offline map" or "Slope".
+3. Unplug the watch. In the activity, add a custom data screen with one field, then choose "Connect IQ" and "Offline Map" or "Slope ahead"
+   ([step by step](docs/user-guide.md#1-add-the-screens-to-an-activity)).
 
 On another system, build the `.prg` files with Garmin's SDK and copy them to `GARMIN/Apps` on the watch, with the file name from the table.
 This has not been tried.
@@ -77,6 +80,8 @@ can be downloaded in the app. Those of France are made with `watch/tools/france.
 (see [How it works](docs/how-it-works.md)). For only the slope you don't need them if the GPX contains heights.
 
 To send a route: add the GPX in the app, then open the activity on the watch, with the phone near and Garmin Connect connected.
+
+Everything else, such as navigation, map areas and the settings, is in the [user guide](docs/user-guide.md) ([en français](docs/user-guide.fr.md)).
 
 ## The code
 

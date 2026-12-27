@@ -1,0 +1,249 @@
+[English](user-guide.md) · **Français**
+
+# Guide d'utilisation
+
+Comment utiliser Trail Ahead une fois les écrans installés sur la montre et l'application sur le téléphone. Pour l'installation, voir le [README](../README.md#installation) (en anglais).
+
+Ce guide correspond à la carte 0.7.1, à l'écran Pente 0.2.0 et à l'application Android 1.6. Les noms des boutons suivent la langue de la montre et du téléphone.
+
+**Sommaire :** [Première sortie](#première-sortie) · [Ajouter les écrans](#1-ajouter-les-écrans-à-une-activité) · [Envoyer un parcours](#2-envoyer-un-parcours-à-la-montre) · [La carte](#3-lécran-carte) · [Navigation](#4-la-navigation) ([est-elle active ?](#la-navigation-est-elle-active-), [désactiver un parcours](#désactiver-un-parcours)) · [L'écran Pente](#5-lécran-pente) · [Zones de carte](#6-des-cartes-pour-un-voyage) · [L'application](#7-lapplication-du-téléphone) · [Tous les réglages](#8-tous-les-réglages) · [Problèmes](#9-en-cas-de-problème)
+
+## Première sortie
+
+1. Ajoutez les écrans « Carte hors ligne » et « Pente » à votre activité (une seule fois, voir la [partie 1](#1-ajouter-les-écrans-à-une-activité)).
+2. Dans l'application « Parcours montre » du téléphone, touchez **Ajouter** et choisissez un fichier GPX.
+3. Gardez le téléphone à côté, avec Garmin Connect connecté à la montre. Ouvrez l'activité sur la montre, sans la démarrer.
+4. Restez sur l'écran carte jusqu'au message **Parcours reçu**. Passez ensuite sur l'écran Pente jusqu'à ce que le profil s'affiche.
+5. Attendez le GPS, démarrez l'activité et courez. **La navigation se lance toute seule**, et vous n'avez plus besoin du téléphone.
+
+La carte marche aussi sans GPX : elle montre où vous êtes. Seuls la navigation et l'écran Pente ont besoin d'un parcours.
+
+## 1. Ajouter les écrans à une activité
+
+Sur la montre :
+
+1. Maintenez **UP** appuyé, puis choisissez les activités et applications, votre activité (Course ou Randonnée) et ses paramètres.
+2. Choisissez les écrans de données, allez au bout de la liste, puis choisissez d'en ajouter un et **Données personnalisées**.
+3. Prenez la disposition à **un seul champ**. La carte et le profil ont besoin de tout l'écran.
+4. Comme champ, choisissez **Champs Connect IQ**, puis **Carte hors ligne**.
+5. La montre demande « Modifier les paramètres du champ de données ? ». Vous pouvez répondre non : les réglages de départ conviennent pour commencer.
+6. Faites de même pour **Pente**.
+
+La Forerunner 165 semble accepter **deux écrans personnalisés par activité**. Si « Données personnalisées » n'est pas proposé, supprimez d'abord un écran personnalisé. Faites cet ajout pour chaque activité où vous voulez ces écrans.
+
+Pendant l'activité, passez d'un écran à l'autre avec **UP** et **DOWN**.
+
+## 2. Envoyer un parcours à la montre
+
+**Mettez le parcours dans l'application**, de l'une de ces trois façons :
+
+- **Ajouter** → **Choisir un fichier GPX**.
+- Depuis une autre application (Komoot, Strava, vos e-mails, vos fichiers), partagez le fichier GPX vers « Parcours montre ».
+- **Ajouter** → **Tracer avec gpx.studio** : tracez un parcours sur une carte, puis touchez **Envoyer à la montre** en haut. Il faut internet.
+
+Un nouveau parcours est automatiquement choisi pour la montre. Pour un ancien, ouvrez-le dans la liste et touchez **Mettre sur la montre**.
+
+**Laissez ensuite la montre le récupérer :**
+
+1. Le téléphone est à côté et Garmin Connect est connecté à la montre.
+2. Ouvrez l'activité sur la montre et restez sur l'écran carte. Avant le départ, la montre cherche un parcours environ toutes les 15 secondes.
+3. La carte affiche l'avancement, puis **Parcours reçu**, et la montre vibre. L'écran Pente récupère le parcours de son côté.
+4. Dans l'application, le parcours indique maintenant **Sur la montre**.
+
+Cela marche aussi pendant une course, mais la montre ne cherche alors qu'une fois par minute, ou moins si le téléphone n'a pas répondu.
+
+**La montre garde un seul parcours à la fois.** Le nouveau remplace l'ancien. Les autres restent dans l'application.
+
+## 3. L'écran carte
+
+La carte montre les routes, les chemins, les forêts, l'eau, les courbes de niveau et les noms. Elle tourne avec vous : ce qui est devant vous est en haut.
+
+| À l'écran | Signification |
+|---|---|
+| Flèche rouge | Vous, et la direction où vous allez |
+| Point gris | Pas encore de GPS : ce n'est pas votre position |
+| Ligne violette avec de petites flèches | Votre parcours et son sens (rose la nuit) |
+| Ligne rouge | Sentier |
+| Ligne marron | Chemin large, piste |
+| Ligne fine marron clair | Courbe de niveau, avec son altitude |
+| Rond rouge avec un N | Le nord |
+| Étiquette violette en bas | Distance restante sur le parcours |
+| Trait tout en bas | Échelle de la carte |
+
+**Zoomer au toucher.** Touchez la carte près du bord gauche ou droit. Une fois **−** et **+** affichés, le tiers gauche dézoome et le tiers droit zoome ; le milieu ne fait rien. S'ils n'apparaissent jamais, chaque appui passe au zoom suivant. Il y en a six : environ 300 m, 600 m, 1,2 km, 2,4 km, 5 km et 10 km de large. La carte peut mettre quelques secondes à se redessiner.
+
+**Sans toucher l'écran**, utilisez **Zoom +** et **Zoom −** dans les [réglages du champ](#8-tous-les-réglages).
+
+**Économiser la batterie.** Désactivez **Afficher la carte** dans les réglages du champ. L'écran devient noir, mais garde votre parcours, la distance restante et toutes les indications. Un appui sur l'écran fait revenir la carte.
+
+## 4. La navigation
+
+Il n'y a rien à activer : dès qu'un parcours est sur la montre, l'écran carte vous guide. Si vous partez du milieu du parcours, ou si vous le quittez pour le reprendre plus loin, la montre retrouve votre place.
+
+![Tracé à 40 m, un peu à gauche à une bifurcation, et un virage à droite](images/map-guidance.png)
+
+*Images du simulateur de la montre. De gauche à droite : vous vous écartez du parcours, une bifurcation approche, un virage approche.*
+
+### La navigation est-elle active ?
+
+Regardez l'écran carte avant de démarrer, dehors et une fois le GPS trouvé. La navigation marche si vous voyez **les deux** :
+
+- l'**étiquette violette** en bas, avec la distance restante, et
+- une **étiquette en haut** avec une flèche. Elle est bleue quand vous êtes sur le parcours. Loin du départ, elle est rouge, par exemple « Hors tracé : 2.4 km » : c'est normal, et sa flèche montre où est le parcours.
+
+| Ce que vous voyez à la place | Signification |
+|---|---|
+| **Recherche GPS** | La navigation commencera une fois le GPS trouvé |
+| **Recherche du parcours** | Encore quelques secondes |
+| Aucune étiquette en haut ni en bas | Aucun parcours n'est actif : envoyez-en un, ou vérifiez **Parcours** dans les réglages de la carte |
+
+Les réglages de la carte montrent aussi le nom du parcours chargé, sous **Parcours**. Les vibrations ne commencent que quand vous démarrez l'activité.
+
+### Désactiver un parcours
+
+**Sur la montre**, pour la carte : ouvrez les [réglages du champ](#8-tous-les-réglages) et appuyez sur **Parcours** jusqu'à voir **Aucun**. Le parcours reste dans la montre : appuyez encore pour le remettre. Il reste désactivé aussi pour les sorties suivantes, jusqu'à ce que vous le remettiez ou en envoyiez un autre.
+
+**Depuis le téléphone**, pour la carte et l'écran Pente : ouvrez le parcours dans l'application et décochez **Carte** et **Pente**. Dans les 5 minutes, ouvrez l'activité sur la montre sans la démarrer, téléphone à côté. Le parcours disparaît des deux écrans, l'un après l'autre. Faites-le avant de supprimer un parcours de l'application, sinon il peut rester sur la montre.
+
+### Ce que vous voyez en chemin
+
+
+- **Étiquette bleue en haut :** la direction et la distance du prochain virage ou de la prochaine bifurcation. Après le dernier, c'est la distance jusqu'à l'arrivée.
+- **Dessin d'une bifurcation**, à partir de 100 m avant : tous les chemins que la carte connaît, avec **le vôtre en rose**. La carte zoome quand les chemins sont proches les uns des autres.
+- **« n° 1 des 2 connus » :** votre chemin, compté depuis la gauche. Il peut exister des chemins que la carte ne connaît pas : fiez-vous d'abord à la direction (« Un peu à gauche »).
+- **Les virages serrés** sont dessinés aussi, à partir de 40 m avant.
+
+### En cas d'erreur
+
+| Message | Signification |
+|---|---|
+| Orange : **Tracé à 40 m** | Vous vous éloignez du parcours, peut-être sur un chemin que la carte ne connaît pas |
+| Rouge : **Mauvais chemin** | Vous avez pris un autre chemin à la dernière bifurcation |
+| Rouge : **Hors tracé : 60 m** | Vous êtes à plus de 40 m du parcours |
+
+La flèche blanche du message indique **où retrouver le parcours**. Le message disparaît quand vous y êtes revenu.
+
+### Ce que veulent dire les vibrations
+
+| Vibrations | Signification |
+|---|---|
+| 1 | Un virage dans environ 60 m, ou vous êtes revenu sur le parcours |
+| 2 | Une bifurcation avec plusieurs chemins semblables dans environ 60 m, ou vous vous éloignez du parcours |
+| 1, juste avant la bifurcation | C'est ici |
+| 3 | Mauvais chemin, ou hors du tracé |
+
+La montre ne vibre que si l'activité est en cours, donc ni avant le départ ni en pause. Les virages serrés sans croisement ne font pas vibrer.
+
+## 5. L'écran Pente
+
+Il a besoin d'un parcours sur la montre, et passe tout seul d'une vue à l'autre.
+
+![Le parcours entier, et une montée](images/slope-fr.png)
+
+*Images du simulateur, ici sans les trois valeurs sous le profil.*
+
+- **Parcours entier** (à gauche) : le D+ fait sur le total, le profil avec un point à votre position, ce qu'il reste, et la distance jusqu'à la prochaine montée. Ce qui est fait est en gris.
+- **Montée** (à droite), de 200 m avant une montée jusqu'à son sommet : le profil de cette montée, sa pente moyenne et sa longueur, son D+ et sa pente maximale, et ce qu'il reste. Le grand chiffre est la pente des **100 prochains mètres**. Avant le début de la montée, vous voyez à la place à quelle distance elle est.
+
+Un appui montre l'autre vue pendant 15 secondes. La montre vibre deux fois 200 m avant une montée. Une montée compte à partir de 10 m de dénivelé et de 3 % en moyenne.
+
+**Couleurs de la pente**
+
+| Bleu | Vert | Jaune | Orange | Rouge | Violet |
+|---|---|---|---|---|---|
+| descente | plat, moins de 3 % | 3 à 6 % | 6 à 10 % | 10 à 15 % | 15 % et plus |
+
+**Valeurs sous le profil.** Il y a de la place pour trois valeurs, à choisir dans les [réglages du champ](#8-tous-les-réglages) : allure, allure moyenne (ø), vitesse, distance, fréquence cardiaque, chrono ou altitude. Au départ, ce sont l'allure, la distance et la fréquence cardiaque. Avec **Aucune** pour les trois, le profil prend plus de place.
+
+## 6. Des cartes pour un voyage
+
+Certains départements sont mis dans la montre par câble. L'application les liste dans **Cartes** → **Déjà dans la montre**. Pour les autres endroits, envoyez une zone depuis le téléphone :
+
+1. Dans l'application, ouvrez **Cartes** et touchez **Ajouter**.
+2. Choisissez :
+   - **Autour d'un point :** une ville, des coordonnées ou votre position, puis une distance de 5 à 40 km.
+   - **Le long d'un parcours :** un de vos GPX, puis une marge de 1 à 20 km de chaque côté. C'est aussi le bouton **Zone** dans les détails d'un parcours.
+3. Chaque choix indique sa taille et la place qui resterait. Touchez celui que vous voulez.
+4. Ouvrez l'activité sur la montre et restez sur l'écran carte, téléphone à côté, jusqu'à ce que l'application indique **Sur la montre**.
+
+**Faites-le chez vous, avant de partir.** Le transfert est lent : environ 7 ko par seconde mesurés, soit 2 à 3 minutes par Mo. L'application affiche le temps restant. Si vous arrêtez en route, il reprendra la fois suivante.
+
+Il y a **9,6 Mo** de place pour les zones. Pour en libérer, touchez la corbeille à côté d'une zone. Elle disparaît aussi de la montre à sa prochaine connexion.
+
+**Hors de France.** Touchez **Ajouter** → **Cartes d'autres pays** pour télécharger des cartes sur le téléphone, en Wi-Fi si possible. Pour l'instant il y a un seul téléchargement : les régions frontalières de la France (environ 200 Mo). Créez ensuite une zone comme ci-dessus. Touchez à nouveau un pays téléchargé pour le supprimer du téléphone.
+
+Si l'application demande « Cartes de France (montre) », installez d'abord cette autre application : elle contient les cartes de France. Les GPX marchent sans elle, mais sans fond de carte et sans dessin des bifurcations.
+
+## 7. L'application du téléphone
+
+![Les pages Parcours et Cartes](images/phone-app-fr.png)
+
+**Page Parcours.** Touchez un parcours pour ouvrir ses détails, et encore une fois pour les fermer. Un seul est ouvert à la fois. Les détails montrent le parcours sur la carte, son profil, le nombre de montées et de virages, et les altitudes minimale et maximale.
+
+| Bouton | Effet |
+|---|---|
+| **Mettre sur la montre** | Envoie ce parcours à la place de celui de la montre |
+| Cases **Carte** et **Pente** | Choisissent quel écran de la montre reçoit le parcours |
+| **Renvoyer** | Envoie encore une fois le parcours, par exemple après l'avoir renommé |
+| **Agrandir** | Ouvre la carte en plein écran |
+| **Zone** | Crée une zone de carte le long de ce parcours |
+| **Renommer** | Change le nom, 24 caractères au maximum |
+| **Supprimer** | Supprime le parcours du téléphone. S'il est sur la montre, [désactivez-le d'abord](#désactiver-un-parcours) |
+
+Les cases et « Renvoyer » n'apparaissent que pour le parcours choisi pour la montre.
+
+**Carte agrandie.** Déplacez-la avec un doigt, zoomez avec deux doigts ou un double appui. Les boutons à droite remontrent tout le parcours et passent d'une carte claire à une carte sombre. Glissez le doigt sur le profil pour voir l'endroit sur la carte, son altitude et sa pente.
+
+**Ce que dit l'application**
+
+| Texte | Signification |
+|---|---|
+| **En attente de la montre** | Prêt à envoyer : ouvrez l'activité sur la montre |
+| **Envoi : 40 %** | Restez près de la montre |
+| **Sur la montre** | C'est fait |
+| **Non envoyé** | La case de cet écran est décochée |
+| **Écran pas encore vu** | L'écran Pente n'a jamais contacté l'application : ouvrez-le sur la montre |
+
+L'application marche sans internet, sauf pour gpx.studio et le téléchargement de cartes. Les parcours vont du téléphone à la montre par Garmin Connect, sur le téléphone lui-même.
+
+## 8. Tous les réglages
+
+**Pour ouvrir les réglages d'un écran :** maintenez **UP** → activités et applications → votre activité → ses paramètres → écrans de données → l'écran voulu → **Champs de données**. Choisissez **Champs Connect IQ**, puis à nouveau le même champ. À la question « Modifier les paramètres du champ de données ? », appuyez sur **START** pour oui. Le plus simple est de le faire avant la course. Chaque appui sur une ligne passe au choix suivant.
+
+**Carte hors ligne**
+
+| Réglage | Effet | Au départ |
+|---|---|---|
+| Zoom + / Zoom − | Zoome ou dézoome sans toucher la carte | 1,2 km |
+| Parcours | Le parcours à suivre, ou Aucun | le dernier reçu |
+| Téléphone | Cherche tout de suite un nouveau parcours ou une carte, et affiche le résultat | |
+| Afficher la carte | Désactivé : écran noir avec seulement le parcours et les indications, pour économiser la batterie | activé |
+| Carte orientée | Désactivé : le nord reste en haut | activé |
+| Orientation selon | La carte suit votre direction sur les 50, 100 ou 150 derniers mètres. Plus long, elle bouge moins ; plus court, elle réagit plus vite | 100 m |
+| Zoom aux bifurcations | Zoome tout seul là où les chemins sont proches | activé |
+| Couleurs | Automatique (sombre après le coucher du soleil), Jour ou Nuit | Automatique |
+| Vibrations | Vibrations de la navigation | activé |
+
+**Pente**
+
+| Réglage | Effet | Au départ |
+|---|---|---|
+| Vue | Automatique, ou toujours Parcours entier ou Montée | Automatique |
+| Valeur 1, 2, 3 | Les valeurs sous le profil, ou Aucune | allure, distance, fréquence cardiaque |
+| Vibrer avant une montée | Deux vibrations 200 m avant chaque montée | activé |
+
+## 9. En cas de problème
+
+| Problème | À essayer |
+|---|---|
+| L'application reste sur **En attente de la montre** | Vérifiez que Garmin Connect est connecté à la montre et que l'activité est ouverte sur l'écran carte. Dans les réglages de la carte, appuyez sur **Téléphone** pour chercher tout de suite. Si cela ne suffit pas, quittez l'activité et rouvrez-la. |
+| L'écran Pente affiche **Pas de GPX** | Restez une minute sur cet écran, téléphone à côté. Dans l'application, vérifiez que la case **Pente** est cochée. |
+| **Pas de carte ici** | Cet endroit n'est pas sur la montre : envoyez une [zone](#6-des-cartes-pour-un-voyage). |
+| Le parcours est là, mais aucun dessin de bifurcation | Le téléphone n'avait pas la carte de cet endroit quand vous avez ajouté le GPX. Installez ou téléchargez la carte, puis supprimez le GPX et ajoutez-le à nouveau. |
+| **Recherche du parcours** | La montre cherche votre place sur le parcours. Attendez quelques secondes. |
+| Pas de vibrations | Démarrez l'activité, et vérifiez **Vibrations** dans les réglages du champ ainsi que les vibrations de la montre elle-même. |
+| L'application dit qu'une autre application utilise la connexion | Redémarrez le téléphone et réessayez. |
+| L'application dit qu'il n'y a pas assez de place | Supprimez d'abord une zone. |
+| Le champ n'affiche qu'un pourcentage, ou une toute petite carte | Utilisez une disposition à un seul champ. |
+
+**À garder en tête :** la carte ne connaît pas tous les chemins, et le GPS peut se tromper de 10 m ou plus sous les arbres. Ne comptez pas seulement sur la montre pour votre sécurité.
