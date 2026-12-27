@@ -16,7 +16,7 @@ It takes about 15 minutes, without any programming.
 |---|---|---|
 | **Only the map** | `OFFLINEMAP.PRG` | `WatchRoutes.apk` |
 | **Only the slope** | `PENTE.PRG` | `WatchRoutes.apk` |
-| **Both** | both files | both files |
+| **Both** | both files | `WatchRoutes.apk` |
 
 You can start with one and add the other later. The Forerunner 165 seems to allow two custom data screens per activity, so both fit.
 

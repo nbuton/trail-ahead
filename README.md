@@ -20,7 +20,7 @@ Two extra data screens for the Run and Hike activities of a Garmin watch, withou
 |---|---|---|
 | **Only the map** | `OFFLINEMAP.PRG` | `WatchRoutes.apk` |
 | **Only the slope** | `PENTE.PRG` | `WatchRoutes.apk` |
-| **Both** | both files | both files |
+| **Both** | both files | `WatchRoutes.apk` |
 
 The files are in the [latest release](https://github.com/nbuton/trail-ahead/releases/latest). Nothing has to be built, and any computer with a USB port will do.
 

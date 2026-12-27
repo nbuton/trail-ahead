@@ -16,7 +16,7 @@ Comptez environ 15 minutes, sans aucune programmation.
 |---|---|---|
 | **Seulement la carte** | `OFFLINEMAP.PRG` | `WatchRoutes.apk` |
 | **Seulement la pente** | `PENTE.PRG` | `WatchRoutes.apk` |
-| **Les deux** | les deux fichiers | les deux fichiers |
+| **Les deux** | les deux fichiers | `WatchRoutes.apk` |
 
 Vous pouvez commencer par l'un et ajouter l'autre plus tard. La Forerunner 165 semble accepter deux écrans personnalisés par activité, donc les deux tiennent.
 
