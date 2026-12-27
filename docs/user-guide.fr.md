@@ -193,7 +193,7 @@ Sans cartes sur le téléphone, les GPX marchent, mais sans fond de carte et san
 
 Il y a **9,6 Mo** de place pour les zones. Pour en libérer, touchez la corbeille à côté d'une zone. Elle disparaît aussi de la montre à sa prochaine connexion.
 
-**Les autres pays, et la place sur le téléphone.** **Cartes** → **Cartes sur le téléphone** montre la France, les autres pays et ce qui est sur le téléphone. La flèche télécharge un pays, la corbeille le supprime. La liste s'allonge quand d'autres pays sont prêts. « Régions frontalières de la France » contient 25 km au-delà de la frontière, assez pour le Tour du Mont-Blanc ; c'est inutile pour un pays téléchargé en entier. La recherche d'une ville trouve aussi les lieux des pays présents sur le téléphone.
+**Les autres pays, et la place sur le téléphone.** **Cartes** → **Cartes sur le téléphone** montre la France, les autres pays et ce qui est sur le téléphone. La flèche télécharge un pays, la corbeille le supprime. Pays prêts : l'Allemagne, la Belgique, le Luxembourg, la Suisse, l'Italie et l'Espagne. « Régions frontalières de la France » contient 25 km au-delà de la frontière, assez pour le Tour du Mont-Blanc ; c'est inutile pour un pays téléchargé en entier. La recherche d'une ville trouve aussi les lieux des pays présents sur le téléphone.
 
 Si vous supprimez un pays, les zones complètes sur la montre y restent. Pour en envoyer d'autres, téléchargez-le à nouveau.
 

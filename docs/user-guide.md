@@ -193,7 +193,7 @@ Without maps on the phone, GPX routes still work, but without a map behind them 
 
 There is room for **9.6 MB** of areas. To make room, tap the bin next to an area. It also disappears from the watch the next time the watch is connected.
 
-**Other countries, and making room on the phone.** **Maps** → **Maps on the phone** lists France, the other countries and what is on the phone. The arrow downloads a country, the bin deletes it. The list grows as more countries are ready. "Regions along the French border" holds 25 km beyond the border, enough for the Tour du Mont Blanc; you don't need it for a country that you download whole. The search for a town also finds places in the countries on the phone.
+**Other countries, and making room on the phone.** **Maps** → **Maps on the phone** lists France, the other countries and what is on the phone. The arrow downloads a country, the bin deletes it. Ready now: Germany, Belgium, Luxembourg, Switzerland, Italy and Spain. "Regions along the French border" holds 25 km beyond the border, enough for the Tour du Mont Blanc; you don't need it for a country that you download whole. The search for a town also finds places in the countries on the phone.
 
 If you delete a country, the areas that are complete on the watch stay there. To send others from it, download it again.
 

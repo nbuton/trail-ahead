@@ -14,7 +14,7 @@ inside the Hike and Run activities of a <b>Garmin Forerunner 165</b>.
 
 ![A fork on the watch, a route in the Android app, and a climb on the watch](docs/images/hero-en.png)
 
-> Still being tested. Made only for the **Forerunner 165** (not the Music) and an **Android** phone. There are maps of France and of some neighbouring countries.
+> Still being tested. Made only for the **Forerunner 165** (not the Music) and an **Android** phone. There are maps of France, Germany, Belgium, Luxembourg, Switzerland, Italy and Spain.
 > This is a personal project. It is not made or endorsed by Garmin.
 > Don't rely on it alone for your safety: the map does not know every path.
 

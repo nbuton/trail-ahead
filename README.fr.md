@@ -14,7 +14,7 @@ dans les activités Randonnée et Course d'une <b>Garmin Forerunner 165</b>.
 
 ![Une bifurcation sur la montre, un parcours dans l'application Android et une montée sur la montre](docs/images/hero-fr.png)
 
-> Encore en test. Fait seulement pour la **Forerunner 165** (pas la Music) et un téléphone **Android**. Il y a des cartes de la France et de quelques pays voisins.
+> Encore en test. Fait seulement pour la **Forerunner 165** (pas la Music) et un téléphone **Android**. Il y a des cartes de la France, de l’Allemagne, de la Belgique, du Luxembourg, de la Suisse, de l’Italie et de l’Espagne.
 > C'est un projet personnel. Il n'est ni fait ni approuvé par Garmin.
 > Ne comptez pas seulement dessus pour votre sécurité : la carte ne connaît pas tous les chemins.
 
