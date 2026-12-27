@@ -14,7 +14,7 @@ It takes about 15 minutes, without any programming.
 
 | I want | On the watch | On the phone |
 |---|---|---|
-| **Only the map** | `OFFLINEMAP.PRG` | `WatchRoutes.apk` and `MapsOfFrance.apk` |
+| **Only the map** | `OFFLINEMAP.PRG` | `WatchRoutes.apk` |
 | **Only the slope** | `PENTE.PRG` | `WatchRoutes.apk` |
 | **Both** | both files | both files |
 
@@ -43,18 +43,14 @@ Then connect the watch with its cable, and copy the files:
 
 Unplug the watch. It installs the files by itself, and then **hides them**: it is normal not to see them in the folder any more.
 
-## 2. Put the apps on the phone
+## 2. Put the app on the phone
 
-On the phone, open these links and download:
+On the phone, download [WatchRoutes.apk](https://github.com/nbuton/trail-ahead/releases/latest/download/WatchRoutes.apk) (0.7 MB): it sends routes and maps to the watch, and downloads the maps when you ask for them.
 
-1. [WatchRoutes.apk](https://github.com/nbuton/trail-ahead/releases/latest/download/WatchRoutes.apk) (0.7 MB): the app that sends routes and maps to the watch.
-2. [MapsOfFrance.apk](https://github.com/nbuton/trail-ahead/releases/latest/download/MapsOfFrance.apk) (900 MB, over Wi-Fi if you can): the maps of France, so that the app works without internet.
-   Not needed for only the slope, if your GPX files contain heights.
-
-Open each downloaded file to install it. Android asks whether your browser may install apps: allow it. It may also warn that it does not know the developer, because the apps don't come from the Play Store.
+Open the downloaded file to install it. Android asks whether your browser may install apps: allow it. It may also warn that it does not know the developer, because the app doesn't come from the Play Store.
 [From 2027, Android plans extra steps](https://developer.android.com/developer-verification) for such apps.
 
-You then have the app **Watch routes**. The maps app, "Cartes de France (montre)", has nothing to open.
+You then have the app **Watch routes**.
 
 ## 3. Add the screens to your activity
 
@@ -68,16 +64,19 @@ More details are in the [user guide](user-guide.md#1-add-the-screens-to-an-activ
 
 ## 4. Send your first map
 
-At first the map screen is empty: the maps are on the phone, and you send the places that you need.
+At first the map screen is empty. The maps go to the phone first, once, and from there you send the places that you need to the watch.
 
-1. In **Watch routes**, open **Maps**, tap **Add**, then **Around a point**. Choose a place and a distance. Begin with a small one: the transfer takes 2 to 3 minutes per MB.
-2. Keep the phone near, with Garmin Connect connected. Open the activity on the watch, without starting it, and stay on the map screen until the app says **On the watch**.
+1. In **Watch routes**, open **Maps** and tap **Download France** (900 MB, over Wi-Fi if you can), or **Other countries**. You can close the app meanwhile. For only the slope you don't need any maps, if your GPX files contain heights.
+2. Tap **Add**, then **Around a point**. Choose a place and a distance. Begin with a small one: the transfer takes 2 to 3 minutes per MB.
+3. Keep the phone near, with Garmin Connect connected. Open the activity on the watch, without starting it, and stay on the map screen until the app says **On the watch**.
 
 There is room for 9.6 MB at a time. For routes, navigation and everything else, see the [user guide](user-guide.md).
 
 ## Update
 
-Download the new files and do steps 1 and 2 again, over the old ones. Your routes and map areas stay in the phone app. The maps of France only change when the [release](https://github.com/nbuton/trail-ahead/releases) says so.
+Download the new files and do steps 1 and 2 again, over the old ones. Your routes and map areas stay in the phone app.
+
+**Coming from version 1.7 or older of the phone app?** The separate app "Cartes de France (montre)" is not needed any more. In **Watch routes**, open **Maps** → **Maps on the phone** → **Take over the maps**: nothing is downloaded again. Then uninstall the old app with the button that appears.
 
 If you built the map yourself with your own departments, don't put `OFFLINEMAP.PRG` from the release over it: it contains no departments.
 

@@ -4,7 +4,7 @@
 
 Comment utiliser Trail Ahead une fois les écrans installés sur la montre et l'application sur le téléphone. Pour l'installation, voir [Installation](install.fr.md).
 
-Ce guide correspond à la carte 0.7.2, à l'écran Pente 0.2.0 et à l'application Android 1.7.1. Les noms des boutons suivent la langue de la montre et du téléphone.
+Ce guide correspond à la carte 0.7.3, à l'écran Pente 0.2.1 et à l'application Android 1.8. Les noms des boutons suivent la langue de la montre et du téléphone.
 
 **Sommaire :** [Première sortie](#première-sortie) · [Ajouter les écrans](#1-ajouter-les-écrans-à-une-activité) · [Envoyer un parcours](#2-envoyer-un-parcours-à-la-montre) · [La carte](#3-lécran-carte) · [Navigation](#4-la-navigation) ([est-elle active ?](#la-navigation-est-elle-active-), [désactiver un parcours](#désactiver-un-parcours)) · [L'écran Pente](#5-lécran-pente) · [Zones de carte](#6-des-cartes-pour-un-voyage) · [L'application](#7-lapplication-du-téléphone) · [Tous les réglages](#8-tous-les-réglages) · [Problèmes](#9-en-cas-de-problème)
 
@@ -174,7 +174,13 @@ Un appui montre l'autre vue pendant 15 secondes. La montre vibre deux fois 200 m
 
 ## 6. Des cartes pour un voyage
 
-Les cartes sont sur le téléphone, et vous envoyez à la montre les endroits dont vous avez besoin. (Si vous avez [fabriqué la carte vous-même](build.md) avec des départements entiers, l'application les liste dans **Cartes** → **Déjà dans la montre**.)
+Les cartes vont d'abord sur le téléphone, et de là vous envoyez à la montre les endroits dont vous avez besoin. (Si vous avez [fabriqué la carte vous-même](build.md) avec des départements entiers, l'application les liste dans **Cartes** → **Déjà dans la montre**.)
+
+**D'abord, une seule fois : les cartes sur le téléphone.** Ouvrez **Cartes** et touchez **Télécharger la France** (900 Mo, en Wi-Fi si possible). Pour d'autres pays, touchez **Autres pays**, ou plus tard **Cartes sur le téléphone**. Le téléchargement continue si vous fermez l'application, et reprend où il en était s'il s'interrompt. Ensuite, plus besoin d'internet.
+
+Sans cartes sur le téléphone, les GPX marchent, mais sans fond de carte et sans dessin des bifurcations. Téléchargez donc les cartes avant d'ajouter un parcours.
+
+**Ensuite, pour chaque voyage :**
 
 1. Dans l'application, ouvrez **Cartes** et touchez **Ajouter**.
 2. Choisissez :
@@ -187,9 +193,9 @@ Les cartes sont sur le téléphone, et vous envoyez à la montre les endroits do
 
 Il y a **9,6 Mo** de place pour les zones. Pour en libérer, touchez la corbeille à côté d'une zone. Elle disparaît aussi de la montre à sa prochaine connexion.
 
-**Hors de France.** Touchez **Ajouter** → **Cartes d'autres pays** pour télécharger des cartes sur le téléphone, en Wi-Fi si possible. Pour l'instant il y a un seul téléchargement : les régions frontalières de la France (environ 200 Mo). Créez ensuite une zone comme ci-dessus. Touchez à nouveau un pays téléchargé pour le supprimer du téléphone.
+**Les autres pays, et la place sur le téléphone.** **Cartes** → **Cartes sur le téléphone** montre la France, les autres pays et ce qui est sur le téléphone. La flèche télécharge un pays, la corbeille le supprime. La liste s'allonge quand d'autres pays sont prêts. « Régions frontalières de la France » contient 25 km au-delà de la frontière, assez pour le Tour du Mont-Blanc ; c'est inutile pour un pays téléchargé en entier. La recherche d'une ville trouve aussi les lieux des pays présents sur le téléphone.
 
-Si l'application demande « Cartes de France (montre) », [installez d'abord cette autre application](install.fr.md#2-mettre-les-applications-sur-le-téléphone) : elle contient les cartes de France. Les GPX marchent sans elle, mais sans fond de carte et sans dessin des bifurcations.
+Si vous supprimez un pays, les zones complètes sur la montre y restent. Pour en envoyer d'autres, téléchargez-le à nouveau.
 
 ## 7. L'application du téléphone
 

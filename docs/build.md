@@ -62,6 +62,4 @@ cd phone
 KEYPASS=… tools/build.sh my-key.jks WatchRoutes.apk
 ```
 
-For map areas and for the forks along a route, the app also needs the maps. Those of the [regions along the French border](https://github.com/nbuton/garmin-maps)
-can be downloaded in the app. Those of France are in `MapsOfFrance.apk` of the [release](https://github.com/nbuton/trail-ahead/releases/latest). You can also make them with `watch/tools/france.py`, `watch/tools/map_list.py` and `phone/tools/build_maps.sh`
-(see [How it works](how-it-works.md)). For only the slope you don't need them if the GPX contains heights.
+For map areas and for the forks along a route, the app also needs maps: download them in the app. How they are made is in [How it works](how-it-works.md). For only the slope you don't need them if the GPX contains heights.

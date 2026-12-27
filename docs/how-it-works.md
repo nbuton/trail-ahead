@@ -14,7 +14,7 @@ The Forerunner 165 seems to allow only two custom screens in one activity (found
 `watch/slope/`, with the route code in `watch/app/shared/`.
 
 ## Send a GPX from an Android phone
-1. Install the maps app (once) and "Watch routes" on the phone (source in `phone/`).
+1. Install "Watch routes" on the phone (source in `phone/`), and download the maps in it.
 2. Share a GPX to "Watch routes", choose one in the app, let it find a simple way between two places, or draw one with gpx.studio in it.
 3. Open the activity on the watch and go to the map screen. It looks for a route about every 15 seconds, and once a minute during a run.
 
@@ -47,13 +47,15 @@ Forks need the maps of the area on the phone when the GPX is added.
 The departments in `my-sets.json` are built into the map app, by cable; `phone/tools/build.sh` tells the phone app which. Without that file, `sets.json` builds none: that is the map of the release. The rest of France is on the phone. There you make zones, around a
 point or along a GPX with a margin, and they travel over Bluetooth while the map screen is open. The watch has about 10 MB for them.
 
-The paths of the tools here are in `watch/`. Strips of 25 km across the border (`tools/borders.py`) are for the phone too. Whole countries can be downloaded in the app;
-`tools/countries.py` prepares their files, and `Countries.java` holds the address.
+The paths of the tools here are in `watch/`. Strips of 25 km across the border (`tools/borders.py`) are for the phone too.
+For a whole country, `tools/whole.py CODE seconds jobs` makes the maps in pieces, `tools/places.py CODE` the towns for the search, and `tools/countries.py` the files for
+[garmin-maps](https://github.com/nbuton/garmin-maps), from where the app downloads them (`Countries.java`, `DownloadService.java`).
 
 Maps are compressed without loss (`tools/codec.py`) and unpacked on the watch while drawing (`app/source/Unpacker.mc`).
 The codes in `tools/steps.json` are part of the watch app: never change them without packing and sending everything again.
 
-The maps app for the phone: `python3 tools/map_list.py work/maps ../phone/maps/assets/maps -` in `watch/`, then `phone/tools/build_maps.sh`.
+The maps of France come out of one file, `MapsOfFrance.apk` of release 1.0.0, so that release must stay online. `phone/app/assets/france.json` says where each map lies in it.
+To make new ones: `python3 tools/map_list.py work/maps ../phone/maps/assets/maps -` in `watch/`, then `phone/tools/build_maps.sh`, publish the file in a release, and run `phone/tools/archive.py`.
 
 ## Switching the map off
 Use "Show map" in the settings of the field. The route and the guidance stay. A tap on the screen brings the map back.

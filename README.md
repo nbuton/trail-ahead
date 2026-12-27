@@ -10,7 +10,7 @@ Two extra data screens for the Run and Hike activities of a Garmin watch, withou
 
 **The Android app** shows your GPX routes on the offline map with their profile, sends one to the watch, cuts map areas around a point or along a route, finds a simple way from one place to another without internet, and has gpx.studio built in.
 
-> Still being tested. Made only for the **Forerunner 165** (not the Music), an **Android** phone and maps of France.
+> Still being tested. Made only for the **Forerunner 165** (not the Music), an **Android** phone. There are maps of France and of some neighbouring countries.
 > This is a personal project. It is not made or endorsed by Garmin.
 > Don't rely on it alone for your safety: the map does not know every path.
 
@@ -18,7 +18,7 @@ Two extra data screens for the Run and Hike activities of a Garmin watch, withou
 
 | Choice | On the watch | On the phone |
 |---|---|---|
-| **Only the map** | `OFFLINEMAP.PRG` | `WatchRoutes.apk` and `MapsOfFrance.apk` |
+| **Only the map** | `OFFLINEMAP.PRG` | `WatchRoutes.apk` |
 | **Only the slope** | `PENTE.PRG` | `WatchRoutes.apk` |
 | **Both** | both files | both files |
 
@@ -33,7 +33,7 @@ To put whole departments in the watch by cable, or to change something, [build i
 ## The code
 
 - `watch/app`: the map and the guidance. `watch/slope`: the slope screen. `watch/tools`: making the maps and copying to the watch.
-- `phone/app`: the Android app. `phone/maps`: the app that holds only the maps. `phone/test`: checks on a computer.
+- `phone/app`: the Android app. `phone/maps`: packs the maps of France into one file for the download. `phone/test`: checks on a computer.
 - [Build it yourself](docs/build.md)
 - [How it works, and how to change it](docs/how-it-works.md)
 
