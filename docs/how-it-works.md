@@ -15,7 +15,7 @@ The Forerunner 165 seems to allow only two custom screens in one activity (found
 
 ## Send a GPX from an Android phone
 1. Install the maps app (once) and "Watch routes" on the phone (source in `phone/`).
-2. Share a GPX to "Watch routes", choose one in the app, or draw one with gpx.studio in it.
+2. Share a GPX to "Watch routes", choose one in the app, let it find a simple way between two places, or draw one with gpx.studio in it.
 3. Open the activity on the watch and go to the map screen. It looks for a route about every 15 seconds, and once a minute during a run.
 
 The watch keeps one route: a new one replaces it. The phone remembers what the watch keeps, so a deleted or unticked route goes there too, at the next contact before a run. The switches in the app say whether the map, the slope screen or both get it.
@@ -27,6 +27,12 @@ Keep the key that you sign the app with: updates of the app need it.
 Each route is shown on the same packed maps, without internet. `Cells.java` reads and unpacks them, `MapPainter.java` holds the colours and line widths and
 draws them, and `MapView.java` puts the route on top, still in the list and with moving and zooming on its own screen (`MapActivity.java`).
 In the list, only one route at a time shows its details (`RouteCard.java`).
+
+## Simple routes
+The packed maps hold lines for drawing, not a network. `Router.java` ties them together where they share an end, at the junctions of the `.geo` files and where two maps
+overlap, square by square around the search. It leaves out motorways and trunk roads. The maps know nothing about access, so private ways can be part of a route.
+`phone/test/run.sh Find` draws a way or tries many pairs of places; `phone/test/run.sh Same` shows whether a change alters what the watch gets.
+Addresses come from [IGN's geocoding service](https://geoservices.ign.fr/documentation/services/services-geoplateforme/geocodage), only when "Search for the address" is tapped.
 
 ## Guidance
 The phone compares the route with the paths of the packed maps (`Ways.java`, `Forks.java`) and sends the places where you can go wrong.

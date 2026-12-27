@@ -4,7 +4,7 @@
 
 How to use Trail Ahead once the screens are on the watch and the app is on the phone. To install them, see the [README](../README.md#installation).
 
-This guide is for the map 0.7.1, the slope screen 0.2.0 and the Android app 1.6. The names of buttons follow the language of the watch and of the phone.
+This guide is for the map 0.7.1, the slope screen 0.2.0 and the Android app 1.7. The names of buttons follow the language of the watch and of the phone.
 
 **Contents:** [Your first run](#your-first-run) · [Add the screens](#1-add-the-screens-to-an-activity) · [Send a route](#2-send-a-route-to-the-watch) · [The map](#3-the-map-screen) · [Navigation](#4-navigation) ([is it on?](#is-navigation-on), [turn a route off](#turn-a-route-off)) · [The slope screen](#5-the-slope-screen) · [Map areas](#6-maps-for-a-trip) · [The phone app](#7-the-phone-app) · [All settings](#8-all-settings) · [Problems](#9-when-something-does-not-work)
 
@@ -35,13 +35,28 @@ During the activity, go from one screen to the other with **UP** and **DOWN**.
 
 ## 2. Send a route to the watch
 
-**Get the route into the phone app**, in one of three ways:
+**Get the route into the phone app**, in one of four ways:
 
+- **Add** → **Simple route** (from 1.7): choose where you go, and the app finds the way. See [Simple route](#simple-route).
 - **Add** → **Choose a GPX file**.
 - In another app, such as Komoot, Strava, your mail or your files, share the GPX file to "Watch routes".
 - **Add** → **Draw with gpx.studio**: draw a route on a map, then tap **Send to the watch** at the top. This needs internet.
 
 A new route is chosen for the watch by itself. For an older one, open it in the list and tap **Put on the watch**.
+
+### Simple route
+
+For an everyday route from one place to another, on the maps in the phone.
+
+1. **Start** is your position. To start somewhere else, tap it.
+2. Choose the **End**: tap the map, or tap **End** to search for a town, coordinates or an address.
+3. Choose **Quiet paths**, which avoids roads with traffic even if that is longer, or **Shortest**.
+4. Look at the way, its length and its climb, then tap **Send to the watch**. The route joins your list like any other.
+
+It works without internet. Only **Search for the address** needs it: the text you type then goes to the public service of IGN, for France only.
+The two places can be up to 60 km apart in a straight line.
+
+**The maps don't say which ways are private or closed**, so look at the route before you go. For a loop or a route through places of your choice, use gpx.studio.
 
 **Then let the watch fetch it:**
 
@@ -209,7 +224,7 @@ The boxes and "Send again" are there only for the route chosen for the watch.
 | **Waiting to be removed** (from 1.6.1) | Open the activity on the watch without starting it, and the route is removed there |
 | **Not seen yet** | The slope screen has never contacted the app: open it on the watch |
 
-The app works without internet, except for gpx.studio and the download of maps. Routes go from the phone to the watch through Garmin Connect, on the phone itself.
+The app works without internet, except for gpx.studio, the search for an address and the download of maps. Routes go from the phone to the watch through Garmin Connect, on the phone itself.
 
 ## 8. All settings
 

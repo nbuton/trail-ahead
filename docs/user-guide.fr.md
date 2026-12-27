@@ -4,7 +4,7 @@
 
 Comment utiliser Trail Ahead une fois les écrans installés sur la montre et l'application sur le téléphone. Pour l'installation, voir le [README](../README.md#installation) (en anglais).
 
-Ce guide correspond à la carte 0.7.1, à l'écran Pente 0.2.0 et à l'application Android 1.6. Les noms des boutons suivent la langue de la montre et du téléphone.
+Ce guide correspond à la carte 0.7.1, à l'écran Pente 0.2.0 et à l'application Android 1.7. Les noms des boutons suivent la langue de la montre et du téléphone.
 
 **Sommaire :** [Première sortie](#première-sortie) · [Ajouter les écrans](#1-ajouter-les-écrans-à-une-activité) · [Envoyer un parcours](#2-envoyer-un-parcours-à-la-montre) · [La carte](#3-lécran-carte) · [Navigation](#4-la-navigation) ([est-elle active ?](#la-navigation-est-elle-active-), [désactiver un parcours](#désactiver-un-parcours)) · [L'écran Pente](#5-lécran-pente) · [Zones de carte](#6-des-cartes-pour-un-voyage) · [L'application](#7-lapplication-du-téléphone) · [Tous les réglages](#8-tous-les-réglages) · [Problèmes](#9-en-cas-de-problème)
 
@@ -35,13 +35,28 @@ Pendant l'activité, passez d'un écran à l'autre avec **UP** et **DOWN**.
 
 ## 2. Envoyer un parcours à la montre
 
-**Mettez le parcours dans l'application**, de l'une de ces trois façons :
+**Mettez le parcours dans l'application**, de l'une de ces quatre façons :
 
+- **Ajouter** → **Itinéraire simple** (dès la 1.7) : choisissez où vous allez, l'application trouve le chemin. Voir [Itinéraire simple](#itinéraire-simple).
 - **Ajouter** → **Choisir un fichier GPX**.
 - Depuis une autre application (Komoot, Strava, vos e-mails, vos fichiers), partagez le fichier GPX vers « Parcours montre ».
 - **Ajouter** → **Tracer avec gpx.studio** : tracez un parcours sur une carte, puis touchez **Envoyer à la montre** en haut. Il faut internet.
 
 Un nouveau parcours est automatiquement choisi pour la montre. Pour un ancien, ouvrez-le dans la liste et touchez **Mettre sur la montre**.
+
+### Itinéraire simple
+
+Pour un trajet du quotidien d'un endroit à un autre, sur les cartes du téléphone.
+
+1. Le **Départ** est votre position. Pour partir d'ailleurs, touchez-le.
+2. Choisissez l'**Arrivée** : touchez la carte, ou touchez **Arrivée** pour chercher une ville, des coordonnées ou une adresse.
+3. Choisissez **Chemins calmes**, qui évite les routes passantes même si c'est plus long, ou **Le plus court**.
+4. Regardez le chemin, sa longueur et son D+, puis touchez **Envoyer à la montre**. Le parcours rejoint votre liste comme les autres.
+
+Cela marche sans internet. Seul **Chercher l'adresse** en a besoin : le texte tapé est alors envoyé au service public de l'IGN, pour la France seulement.
+Les deux endroits peuvent être éloignés de 60 km au maximum, à vol d'oiseau.
+
+**Les cartes n'indiquent pas les chemins privés ou fermés** : regardez le parcours avant de partir. Pour une boucle ou un parcours qui passe par des endroits choisis, utilisez gpx.studio.
 
 **Laissez ensuite la montre le récupérer :**
 
@@ -207,7 +222,7 @@ Les cases et « Renvoyer » n'apparaissent que pour le parcours choisi pour la m
 | **Retrait en attente** (dès la 1.6.1) | Ouvrez l'activité sur la montre sans la démarrer, et le parcours y sera retiré |
 | **Écran pas encore vu** | L'écran Pente n'a jamais contacté l'application : ouvrez-le sur la montre |
 
-L'application marche sans internet, sauf pour gpx.studio et le téléchargement de cartes. Les parcours vont du téléphone à la montre par Garmin Connect, sur le téléphone lui-même.
+L'application marche sans internet, sauf pour gpx.studio, la recherche d'adresse et le téléchargement de cartes. Les parcours vont du téléphone à la montre par Garmin Connect, sur le téléphone lui-même.
 
 ## 8. Tous les réglages
 
