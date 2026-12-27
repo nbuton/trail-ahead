@@ -152,7 +152,7 @@ class SlopeField extends WatchUi.DataField {
         }
         var center = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
         var nav = _nav;
-        var large = h > 250;
+        var large = h * 390 > 250 * System.getDeviceSettings().screenHeight;    // 250 pixels on a screen of 390
         if (_link.progress >= 0 || nav == null || !_fix || !nav.found || nav.arrived()) {
             var say = _link.progress >= 0 ? text(Rez.Strings.Receiving, [_link.progress]) : WatchUi.loadResource(nav == null ? Rez.Strings.NoRoute
                 : (!_fix ? Rez.Strings.Waiting : (!nav.found ? Rez.Strings.Searching : Rez.Strings.Arrived))) as String;
@@ -321,9 +321,10 @@ class SlopeField extends WatchUi.DataField {
         var texts = [] as Array<String>;
         var widths = [] as Array<Number>;
         var free = (w * 0.92).toNumber();
+        var heartWidth = w < 300 ? 17 : HEART_WIDTH;
         for (var i = 0; i < n; i++) {
             texts.add(value(shown[i], _info as Activity.Info));
-            widths.add(dc.getTextWidthInPixels(texts[i], Graphics.FONT_TINY) + (shown[i] == Settings.HEART ? HEART_WIDTH : 0));
+            widths.add(dc.getTextWidthInPixels(texts[i], Graphics.FONT_TINY) + (shown[i] == Settings.HEART ? heartWidth : 0));
             free -= widths[i];
         }
         var gap = n > 1 ? free / (n - 1) : 0;
@@ -332,8 +333,8 @@ class SlopeField extends WatchUi.DataField {
         for (var i = 0; i < n; i++) {
             var left = x;
             if (shown[i] == Settings.HEART) {
-                heart(dc, x + 9, y);
-                left += HEART_WIDTH;
+                heart(dc, x + (w < 300 ? 6 : 9), y);
+                left += heartWidth;
             }
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
             dc.drawText(left, y, Graphics.FONT_TINY, texts[i], Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
@@ -376,9 +377,10 @@ class SlopeField extends WatchUi.DataField {
 
     private function heart(dc as Dc, x as Numeric, y as Numeric) as Void {
         dc.setColor(0xF03030, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x - 4, y - 3, 5);
-        dc.fillCircle(x + 4, y - 3, 5);
-        dc.fillPolygon([[x - 9, y - 1], [x + 9, y - 1], [x, y + 9]] as Array<Point2D>);
+        var u = dc.getWidth() < 300 ? 0.7 : 1.0;    // smaller on a small screen
+        dc.fillCircle(x - 4 * u, y - 3 * u, 5 * u);
+        dc.fillCircle(x + 4 * u, y - 3 * u, 5 * u);
+        dc.fillPolygon([[x - 9 * u, y - u], [x + 9 * u, y - u], [x, y + 9 * u]] as Array<Point2D>);
     }
 
     // The runner on a profile.
@@ -386,8 +388,9 @@ class SlopeField extends WatchUi.DataField {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
         dc.drawLine(x, y, x, bottom);
-        dc.fillCircle(x, y, 9);
+        var small = dc.getWidth() < 300;
+        dc.fillCircle(x, y, small ? 6 : 9);
         dc.setColor(0xE01020, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x, y, 6);
+        dc.fillCircle(x, y, small ? 4 : 6);
     }
 }
