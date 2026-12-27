@@ -48,6 +48,7 @@ public class MainActivity extends Activity {
     private static final int LARGEST = 40 * 1000 * 1000;    // bytes
 
     private static final int ROUTES = 0, MAPS = 1;          // the pages
+    private static final String RELEASES = "https://github.com/nbuton/trail-ahead/releases/latest";   // has the app with the maps of France
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable refresh = new Runnable() {
@@ -460,6 +461,13 @@ public class MainActivity extends Activity {
                 maps.removeAllViews();
                 LinearLayout card = Ui.card(this);
                 card.addView(Ui.text(this, getString(R.string.nomaps), 15, R.color.ink, false));
+                card.setOnClickListener(v -> {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(RELEASES)));
+                    } catch (android.content.ActivityNotFoundException e) {
+                        android.widget.Toast.makeText(this, RELEASES, android.widget.Toast.LENGTH_LONG).show();
+                    }
+                });
                 maps.addView(card, Ui.below(this, 14));
             }
             return;

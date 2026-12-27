@@ -78,6 +78,15 @@ class MapSource {
         return dx > dy ? dx : dy;
     }
 
+    // A place on the map, for before the GPS fix: its middle block.
+    function middle() as Array<Number> {
+        var l = levels[0];
+        var first = l["first"] as Array<Number>;
+        var k = first[first.size() / 2];
+        var bits = l["cell"] as Number;
+        return [(gather(k) + (l["ox"] as Number)) << bits, (gather(k >> 1) + (l["oy"] as Number)) << bits] as Array<Number>;
+    }
+
     // Every second bit of a number: the opposite of spread().
     private function gather(v as Number) as Number {
         v = v & 0x55555555;
@@ -143,14 +152,16 @@ class MapSource {
 // All maps on the watch. Only one block is in memory at a time.
 class MapStore {
     var sources as Array<MapSource> = [] as Array<MapSource>;
-    var center as Array<Number>;
+    var center as Array<Number>?;           // null when no map is built into the app
     var block as ByteArray = []b;
     private var _loaded as Number = -1;
     private var _source as Number = 1;
 
     function initialize() {
         var maps = WatchUi.loadResource(Rez.JsonData.MapIndex) as Array<Dictionary>;
-        center = maps[0]["center"] as Array<Number>;
+        if (maps.size() > 0) {
+            center = maps[0]["center"] as Array<Number>;
+        }
         for (var i = 0; i < maps.size(); i++) {
             var s = new MapSource(-i, maps[i]);
             s.start0 = maps[i]["start"] as Number;

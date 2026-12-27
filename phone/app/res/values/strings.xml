@@ -24,7 +24,7 @@
     <string name="removing">Waiting to be removed</string>
     <string name="mb">MB</string>
     <string name="noroom">There is not enough room for this one. Remove another area first.</string>
-    <string name="nomaps">First install the app “Cartes de France (montre)”, then come back here. Your GPX routes already work.</string>
+    <string name="nomaps">First install the app “Cartes de France (montre)”, which holds the maps of France (900 MB), then come back here. Tap here to download it. Your GPX routes already work.</string>
     <string name="cable">already on the watch by cable</string>
     <string name="zone">Around a point</string>
     <string name="place">Town, village or coordinates (45.92, 6.87)</string>

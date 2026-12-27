@@ -34,8 +34,12 @@ class MapField extends WatchUi.DataField {
         _store = new MapStore();
         _map = new MapRenderer(_store);
         Maps.load(_store);
-        _x = _store.center[0];
-        _y = _store.center[1];
+        var c = _store.center;
+        if (c == null) {                // no map built in: the first one from the phone, or else the middle of France
+            c = Maps.sources.size() > 0 ? Maps.sources[0].middle() : [17000912, 11856437] as Array<Number>;
+        }
+        _x = c[0];
+        _y = c[1];
     }
 
     function compute(info as Activity.Info) as Void {

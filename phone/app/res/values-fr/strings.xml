@@ -24,7 +24,7 @@
     <string name="removing">Retrait en attente</string>
     <string name="mb">Mo</string>
     <string name="noroom">Pas assez de place. Supprimez d’abord une autre zone.</string>
-    <string name="nomaps">Installez d’abord l’application « Cartes de France (montre) », puis revenez ici. Vos parcours GPX fonctionnent déjà.</string>
+    <string name="nomaps">Installez d’abord l’application « Cartes de France (montre) », qui contient les cartes de France (900 Mo), puis revenez ici. Touchez ici pour la télécharger. Vos parcours GPX fonctionnent déjà.</string>
     <string name="cable">déjà sur la montre par câble</string>
     <string name="zone">Autour d’un point</string>
     <string name="place">Ville, village ou coordonnées (45.92, 6.87)</string>

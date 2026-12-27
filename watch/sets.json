@@ -1,4 +1,4 @@
 [
-  {"folder": "carte", "id": "6d1f0c5a4b7e4e0f9a3c2b8d7e5f1a90", "name": "Offline map", "nameFrench": "Carte hors ligne", "maps": ["75"], "file": "OFFLINEMAP.PRG"},
+  {"folder": "carte", "id": "6d1f0c5a4b7e4e0f9a3c2b8d7e5f1a90", "name": "Offline map", "nameFrench": "Carte hors ligne", "maps": [], "file": "OFFLINEMAP.PRG"},
   {"folder": "pente", "app": "slope", "id": "b3e1d5a27c944f06a8d25f1c60e97b34", "name": "Slope", "nameFrench": "Pente", "file": "PENTE.PRG"}
 ]
