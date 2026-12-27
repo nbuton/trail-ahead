@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.nicolas.gpxwatch" android:versionCode="10" android:versionName="1.7.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.nicolas.gpxwatch" android:versionCode="11" android:versionName="1.8">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33"/>
-    <!-- INTERNET is needed to answer the watch on 127.0.0.1, to show gpx.studio when a route is drawn there, and to look up an address -->
+    <!-- INTERNET is needed to answer the watch on 127.0.0.1, to show gpx.studio when a route is drawn there, to look up an address, and to download maps -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- to go on with a download while the screen is off, and to ask before it uses mobile data -->
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- to offer the removal of the separate maps app of earlier versions -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
     <!-- for the start of a simple route, and when "my position" is tapped -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
@@ -44,6 +49,8 @@
         <activity android:name=".MapActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden"/>
         <activity android:name=".PlanActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden"/>
         <activity android:name=".StudioActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density"/>
+        <activity android:name=".PhoneMapsActivity" android:exported="false"/>
         <service android:name=".WatchService" android:exported="false"/>
+        <service android:name=".DownloadService" android:exported="false"/>
     </application>
 </manifest>

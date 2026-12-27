@@ -1,8 +1,8 @@
 """Prepares the maps abroad for download by the phone app: python3 tools/countries.py out CODE "Name" maps... [--border]
 
 Adds the country to the folder `out`: out/CODE holds its .map and .geo files and list.json, and out/countries.json lists every
-country with its files, list.json last. With --border the maps are strips along the French border (tools/borders.py): the phone
-leaves a strip out once the whole country is there. GitHub takes files of up to 100 MB."""
+country with its files, list.json last. With --border the maps are strips along the French border (tools/borders.py), otherwise tools/whole.py makes them: the phone
+leaves a strip out once the whole country is there. GitHub takes files of up to 100 MB. A places.json beside the maps goes along."""
 import argparse, json, os, shutil, struct, zlib
 
 def main():
@@ -20,6 +20,8 @@ def main():
         for e in ("map", "geo"):
             shutil.copy(f"{f[:-4]}.{e}", d); files.append([f"{code}.{e}", os.path.getsize(f"{d}/{code}.{e}")])
             if files[-1][1] > 100e6: raise SystemExit(code + ": too large for GitHub")
+    towns = os.path.join(os.path.dirname(o.maps[0]), "places.json")           # tools/places.py, for the search in the phone app
+    if os.path.exists(towns) and not o.border: shutil.copy(towns, d); files.append(["places.json", os.path.getsize(towns)])
     json.dump(rows, open(d + "/list.json", "w"), ensure_ascii=False); files.append(["list.json", os.path.getsize(d + "/list.json")])
     p = o.out + "/countries.json"; all_ = [c for c in (json.load(open(p)) if os.path.exists(p) else []) if c["code"] != o.code]
     all_ = sorted(all_ + [dict(code=o.code, name=o.name, files=files)], key=lambda c: (c["code"] != "XB", c["name"]))

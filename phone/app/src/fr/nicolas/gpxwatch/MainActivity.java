@@ -33,6 +33,7 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -47,8 +48,8 @@ public class MainActivity extends Activity {
     private static final int[] MARGINS = {1, 2, 3, 5, 10, 15, 20};      // km on both sides of a route
     private static final int LARGEST = 40 * 1000 * 1000;    // bytes
 
+    private static final long FRANCE = 900000000;           // bytes, about
     private static final int ROUTES = 0, MAPS = 1;          // the pages
-    private static final String RELEASES = "https://github.com/nbuton/trail-ahead/releases/latest";   // has the app with the maps of France
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable refresh = new Runnable() {
@@ -65,9 +66,6 @@ public class MainActivity extends Activity {
     private final List<RouteCard> cards = new ArrayList<RouteCard>();
     private int open;                   // the route that shows its details, or 0: never more than one
     private int newest;                 // the last route that was added, to open the next one
-    private volatile boolean stop;      // the download of a country
-    private volatile int loading = -1;  // and its progress in percent, or -1
-    private String loadingName;
     private String shownMaps = "";
     private String shown = "";
     private int reading;
@@ -178,11 +176,15 @@ public class MainActivity extends Activity {
             Ui.sheet(this, R.string.addroute, new int[][] {{R.drawable.ic_route, R.string.plan, R.string.planabout}, {R.drawable.ic_file, R.string.choose, R.string.chooseabout},
                     {R.drawable.ic_edit, R.string.studio, R.string.studioabout}}, () -> startActivity(new Intent(this, PlanActivity.class)), this::chooseFile, () -> startActivity(new Intent(this, StudioActivity.class)));
         } else if (!MapShop.get(this).installed()) {
-            Ui.sheet(this, R.string.addzone, new int[][] {{R.drawable.ic_download, R.string.countries, R.string.countriesabout}}, this::showCountries);
+            Ui.sheet(this, R.string.addzone, new int[][] {{R.drawable.ic_download, R.string.phonemaps, R.string.phonemapsabout}}, this::phoneMaps);
         } else {
             Ui.sheet(this, R.string.addzone, new int[][] {{R.drawable.ic_zone, R.string.zone, R.string.zoneabout}, {R.drawable.ic_route, R.string.track, R.string.trackabout},
-                    {R.drawable.ic_download, R.string.countries, R.string.countriesabout}}, this::choosePlace, this::chooseRoute, this::showCountries);
+                    {R.drawable.ic_download, R.string.phonemaps, R.string.phonemapsabout}}, this::choosePlace, this::chooseRoute, this::phoneMaps);
         }
+    }
+
+    private void phoneMaps() {
+        startActivity(new Intent(this, PhoneMapsActivity.class));
     }
 
     private void chooseFile() {
@@ -455,21 +457,14 @@ public class MainActivity extends Activity {
     /** How much room there is on the watch, and the zones. */
     private void showMaps() {
         final MapShop shop = MapShop.get(this);
-        if (!shop.installed() && loading < 0) {
-            if (!shownMaps.equals("none")) {
-                shownMaps = "none";
-                maps.removeAllViews();
-                LinearLayout card = Ui.card(this);
-                card.addView(Ui.text(this, getString(R.string.nomaps), 15, R.color.ink, false));
-                card.setOnClickListener(v -> {
-                    try {
-                        startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(RELEASES)));
-                    } catch (android.content.ActivityNotFoundException e) {
-                        android.widget.Toast.makeText(this, RELEASES, android.widget.Toast.LENGTH_LONG).show();
-                    }
-                });
-                maps.addView(card, Ui.below(this, 14));
+        final String code = DownloadService.current();
+        if (!shop.installed() && shop.zones().isEmpty()) {
+            String now = "none" + code + DownloadService.problem;
+            if (!shownMaps.equals(now)) {
+                shownMaps = now;
+                buildFirst(code);
             }
+            showDownload(code);
             return;
         }
         double speed = shop.speed();
@@ -483,7 +478,7 @@ public class MainActivity extends Activity {
             more += "\n" + getString(R.string.help);
         }
         // the rows are made again only when other ones must be shown, so that a switch never disappears under a finger
-        StringBuilder now = new StringBuilder().append(loading >= 0);
+        StringBuilder now = new StringBuilder().append(code).append(shop.version());
         for (MapShop.Area a : shop.all()) {
             now.append(' ').append(a.chosen).append(a.percent >= 0);
         }
@@ -509,9 +504,61 @@ public class MainActivity extends Activity {
         ((TextView) maps.findViewWithTag("free")).setText(getString(R.string.room, Math.max(0, MapShop.ROOM - used) / 1e6));
         ((TextView) maps.findViewWithTag("more")).setText(more);
         ((ProgressBar) maps.findViewWithTag("bar")).setProgress((int) (100 * used / MapShop.ROOM));
-        if (loading >= 0) {
-            ((TextView) maps.findViewWithTag("loading")).setText(getString(R.string.loading, loadingName, loading));
+        showDownload(code);
+    }
+
+    /** Before there is any map on the phone: that comes first, and what it is for. */
+    private void buildFirst(String code) {
+        maps.removeAllViews();
+        LinearLayout card = Ui.card(this);
+        card.addView(Ui.text(this, getString(R.string.first), 18, R.color.ink, true));
+        card.addView(Ui.text(this, getString(R.string.firstabout), 15, R.color.quiet, false), Ui.below(this, 6));
+        if (code == null) {
+            card.addView(Ui.button(this, R.drawable.ic_download, R.string.getfrance, true, v -> {
+                PhoneMapsActivity.download(this, "FR", FRANCE);
+                show();
+            }), Ui.below(this, 14));
+            card.addView(Ui.button(this, R.drawable.ic_map, R.string.othermaps, false, v -> phoneMaps()), Ui.below(this, 8));
         }
+        maps.addView(card, Ui.below(this, 14));
+        if (code != null) {
+            maps.addView(downloading(code), Ui.below(this, 10));
+        }
+        if (DownloadService.problem != 0) {
+            maps.addView(banner(R.drawable.ic_download, DownloadService.problem), Ui.below(this, 10));
+        }
+    }
+
+    private View downloading(String code) {
+        LinearLayout card = row(PhoneMapsActivity.name(this, code), "loading");
+        card.addView(Ui.round(this, R.drawable.ic_close, R.string.stop, 0, v -> DownloadService.cancel(code)), new LinearLayout.LayoutParams(dp(48), dp(48)));
+        card.setOnClickListener(v -> phoneMaps());
+        return card;
+    }
+
+    private void showDownload(String code) {
+        TextView t = maps.findViewWithTag("loading");
+        if (code != null && t != null) {
+            t.setText(DownloadService.waiting ? getString(R.string.waitnet) : getString(R.string.percent, DownloadService.percent));
+        }
+    }
+
+    /** Which maps are on the phone; the way to add or delete some. */
+    private View onPhone() {
+        StringBuilder names = new StringBuilder();
+        if (!Countries.here(this, "FR") && PhoneMapsActivity.oldApp(this)) {
+            names.append(PhoneMapsActivity.name(this, "FR"));
+        }
+        for (File f : Countries.folders(this)) {
+            names.append(names.length() > 0 ? ", " : "").append(PhoneMapsActivity.name(this, f.getName()));
+        }
+        LinearLayout card = row(getString(R.string.phonemaps), "phone");
+        ((TextView) card.findViewWithTag("phone")).setText(names.length() > 0 ? names : getString(R.string.nophonemaps));
+        card.setBackground(Ui.touchable(this, R.color.card, 20));
+        card.addView(Ui.icon(this, R.drawable.ic_download, R.color.accent), new LinearLayout.LayoutParams(dp(48), dp(48)));
+        card.setOnClickListener(v -> phoneMaps());
+        Ui.role(card);
+        return card;
     }
 
     private void buildMaps(final MapShop shop) {
@@ -531,10 +578,10 @@ public class MainActivity extends Activity {
         more.setTag("more");
         room.addView(more);
         maps.addView(room, Ui.below(this, 14));
-        if (loading >= 0) {
-            LinearLayout card = row(getString(R.string.countries), "loading");
-            card.addView(Ui.round(this, R.drawable.ic_close, R.string.stop, 0, v -> stop = true), new LinearLayout.LayoutParams(dp(48), dp(48)));
-            maps.addView(card, Ui.below(this, 10));
+        maps.addView(onPhone(), Ui.below(this, 10));
+        String code = DownloadService.current();
+        if (code != null) {
+            maps.addView(downloading(code), Ui.below(this, 10));
         }
         for (final MapShop.Zone z : shop.zones()) {
             LinearLayout card = row(getString(z.lat.length > 1 ? R.string.trackname : R.string.zonename, z.name, z.km), "zone" + z.number);
@@ -590,96 +637,6 @@ public class MainActivity extends Activity {
         words.addView(state);
         card.addView(words, Ui.share());
         return card;
-    }
-
-    /** Lists the countries whose maps can be downloaded. */
-    private void showCountries() {
-        Toast.makeText(this, R.string.asking, Toast.LENGTH_SHORT).show();
-        new Thread(new Runnable() {
-            @Override public void run() {
-                List<Countries.Country> l = null;
-                try {
-                    l = Countries.offered(MainActivity.this);
-                } catch (IOException e) {
-                    Log.w("gpxwatch", e);
-                }
-                final List<Countries.Country> all = l;
-                handler.post(new Runnable() {
-                    @Override public void run() {
-                        if (isDestroyed()) {
-                            return;
-                        }
-                        if (all == null || all.isEmpty()) {
-                            Toast.makeText(MainActivity.this, all == null ? R.string.offline : R.string.nocountry, Toast.LENGTH_LONG).show();
-                        } else {
-                            offerCountries(all);
-                        }
-                    }
-                });
-            }
-        }).start();
-    }
-
-    private void offerCountries(final List<Countries.Country> all) {
-        String[] names = new String[all.size()];
-        for (int i = 0; i < names.length; i++) {
-            names[i] = getString(all.get(i).here ? R.string.countryhere : R.string.country, all.get(i).name, all.get(i).bytes / 1000000);
-        }
-        new AlertDialog.Builder(this).setTitle(R.string.countries).setItems(names, new DialogInterface.OnClickListener() {
-            @Override public void onClick(DialogInterface d, int i) {
-                final Countries.Country c = all.get(i);
-                if (!c.here) {
-                    download(c);
-                    return;
-                }
-                new AlertDialog.Builder(MainActivity.this).setMessage(getString(R.string.forget, c.name))
-                        .setPositiveButton(R.string.remove, new DialogInterface.OnClickListener() {
-                            @Override public void onClick(DialogInterface d, int w) {
-                                Countries.delete(MainActivity.this, c.code);
-                                MapShop.get(MainActivity.this).reload();
-                                show();
-                            }
-                        }).setNegativeButton(R.string.cancel, null).show();
-            }
-        }).setNegativeButton(R.string.cancel, null).show();
-    }
-
-    private void download(final Countries.Country c) {
-        stop = false;
-        loading = 0;
-        loadingName = c.name;
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        show();
-        new Thread(new Runnable() {
-            @Override public void run() {
-                boolean ok = false;
-                try {
-                    Countries.download(MainActivity.this, c, new Countries.Progress() {
-                        @Override public boolean at(long bytes) {
-                            loading = (int) (100 * bytes / Math.max(1, c.bytes));
-                            return !stop;
-                        }
-                    });
-                    ok = true;
-                } catch (IOException e) {
-                    Log.w("gpxwatch", e);
-                }
-                final boolean done = ok;
-                handler.post(new Runnable() {
-                    @Override public void run() {
-                        loading = -1;
-                        MapShop.get(MainActivity.this).reload();
-                        if (!isDestroyed()) {
-                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-                            if (!done) {
-                                Toast.makeText(MainActivity.this, R.string.broken, Toast.LENGTH_LONG).show();
-                            }
-                            show();
-                        }
-                    }
-                });
-            }
-        }).start();
     }
 
     /** Asks which route a zone follows. */
@@ -787,6 +744,11 @@ public class MainActivity extends Activity {
     }
 
     private void describe(TextView t, MapShop.Zone z) {
+        if (z.missing() && z.chosen()) {
+            t.setText(z.percent() >= 100 ? R.string.keptthere : R.string.mapsgone);
+            t.setTextColor(getColor(R.color.quiet));
+            return;
+        }
         describe(t, z.bytes(), z.chosen(), z.percent(), false);
     }
 

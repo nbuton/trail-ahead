@@ -132,27 +132,33 @@ def polys(g,depth=0):
         else: v=x1-x0>y1-y0; m=(x0+x1)/2 if v else (y0+y1)/2
         for q in((box(x0,y0,m,y1),box(m,y0,x1,y1)) if v else (box(x0,y0,x1,m),box(x0,m,x1,y1))):
             yield from polys(shapely.intersection(p,q),depth+1)
+def in_cells(ge,cb,r):
+    """Yields (column, row, part) for the cells of the range r that a shape touches. Halving keeps a large forest from being cut whole for each cell."""
+    x0,y0,x1,y1=ge.bounds; i0,i1=max(r[0],int(x0)>>cb),min(r[1],int(x1)>>cb); j0,j1=max(r[2],int(y0)>>cb),min(r[3],int(y1)>>cb)
+    if i0>=i1 and j0>=j1: yield i0,j0,ge; return
+    v=i1-i0>=j1-j0
+    if v: m=(i0+i1+1)//2<<cb; parts=(box(x0-1,y0-1,m,y1+1),(i0,(m>>cb)-1,j0,j1)),(box(m,y0-1,x1+1,y1+1),(m>>cb,i1,j0,j1))
+    else: m=(j0+j1+1)//2<<cb; parts=(box(x0-1,y0-1,x1+1,m),(i0,i1,j0,(m>>cb)-1)),(box(x0-1,m,x1+1,y1+1),(i0,i1,m>>cb,j1))
+    for side,q in parts:
+        try: g=shapely.intersection(ge,side)
+        except shapely.errors.GEOSException: g=shapely.intersection(shapely.make_valid(ge),side)
+        if not g.is_empty: yield from in_cells(g,cb,q)
 def cut(job):
     """Cut some features of one kind into cells; returns (cell, kind, points)."""
     L,k,gs=job; cb=LEVELS[L]["cell"]; size=1<<cb; st=size/GRID; out=[]
     for ge in gs:
-        x0,y0,x1,y1=ge.bounds
-        for cx in range(int(x0)>>cb,(int(x1)>>cb)+1):
-            for cy in range(int(y0)>>cb,(int(y1)>>cb)+1):
-                X,Y=cx<<cb,cy<<cb
-                try: q=ge if x0>=X and x1<=X+size and y0>=Y and y1<=Y+size else shapely.intersection(ge,box(X,Y,X+size,Y+size))
-                except shapely.errors.GEOSException: q=shapely.intersection(shapely.make_valid(ge),box(X,Y,X+size,Y+size))
-                if q.is_empty: continue
-                for p in (polys(q) if k<=POLY else lines(q)):
-                    a=shapely.get_coordinates(p.exterior)[:-1] if k<=POLY else shapely.get_coordinates(p)
-                    u=np.clip(np.rint((a-[X,Y])/st),0,GRID).astype(int)
-                    u=u[np.r_[True,(np.diff(u.astype(int),axis=0)!=0).any(1)]]
-                    if len(u)<(3 if k<=POLY else 2): continue
-                    if k<=POLY:
-                        w=u; ar=abs(np.dot(w[:,0],np.roll(w[:,1],1))-np.dot(w[:,1],np.roll(w[:,0],1)))/2
-                        if ar<6: continue
-                    s=0
-                    while s<len(u)-1: w=u[s:s+255]; out.append(((cx,cy),k,w.ravel().tolist())); s+=254
+        for cx,cy,q in in_cells(ge,cb,(0,1<<25,0,1<<25)):
+            X,Y=cx<<cb,cy<<cb
+            for p in (polys(q) if k<=POLY else lines(q)):
+                a=shapely.get_coordinates(p.exterior)[:-1] if k<=POLY else shapely.get_coordinates(p)
+                u=np.clip(np.rint((a-[X,Y])/st),0,GRID).astype(int)
+                u=u[np.r_[True,(np.diff(u.astype(int),axis=0)!=0).any(1)]]
+                if len(u)<(3 if k<=POLY else 2): continue
+                if k<=POLY:
+                    w=u; ar=abs(np.dot(w[:,0],np.roll(w[:,1],1))-np.dot(w[:,1],np.roll(w[:,0],1)))/2
+                    if ar<6: continue
+                s=0
+                while s<len(u)-1: w=u[s:s+255]; out.append(((cx,cy),k,w.ravel().tolist())); s+=254
     return out
 def level_jobs(F,L):
     st=(1<<LEVELS[L]["cell"])/GRID; by=collections.defaultdict(list)
@@ -164,7 +170,7 @@ def level_jobs(F,L):
         if k<=POLY:
             g=shapely.make_valid(g)
             if L: # join neighbouring areas, then drop small ones and small clearings
-                r=st*(1 if L==1 else 1.5); g=shapely.get_parts(shapely.buffer(shapely.get_parts(shapely.union_all(shapely.buffer(g,r,quad_segs=1))),-r,quad_segs=1))
+                r=st*(1 if L==1 else 1.5); g=shapely.get_parts(shapely.buffer(shapely.get_parts(shapely.disjoint_subset_union_all(shapely.buffer(g,r,quad_segs=1))),-r,quad_segs=1))
                 g=np.array([shapely.Polygon(p.exterior,[i for i in p.interiors if shapely.Polygon(i).area>(9*st)**2]) for p in shapely.get_parts(g) if shapely.get_type_id(p)==3],dtype=object)
             g=g[shapely.area(g)>((4 if L==0 else 6)*st)**2]
         elif L:

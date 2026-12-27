@@ -15,7 +15,7 @@ def bbox_f(b):
     return (F("xmin")<b[2])&(F("xmax")>b[0])&(F("ymin")<b[3])&(F("ymax")>b[1])
 def main():
     a=argparse.ArgumentParser(); a.add_argument("--name",required=True)
-    a.add_argument("--near",required=True,help="lat,lon inside the department"); a.add_argument("--out",default="work")
+    a.add_argument("--near",default="",help="lat,lon inside the department"); a.add_argument("--out",default="work")
     a.add_argument("--boundary",help="a WKB file with the area, instead of a department"); o=a.parse_args()
     p=os.environ.get("HTTPS_PROXY")
     s3=fs.S3FileSystem(anonymous=True,region="us-west-2",**({"proxy_options":p} if p else {}))

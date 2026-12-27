@@ -10,16 +10,18 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
 
-/** The towns and villages of France, to find a point without internet. The list is made by tools/places.py. */
+/** The towns and villages of France and of the countries on the phone, to find a point without internet. The list is made by tools/places.py. */
 final class Places {
     static final class Place {
-        String name, department;
+        String name, department;        // or the two letters of a country
         double lat, lon;
     }
 
     private static final Pattern POINT = Pattern.compile("\\s*(-?\\d{1,2}[.,]\\d+)\\s*[;,\\s]\\s*(-?\\d{1,3}[.,]\\d+)\\s*");
-    private final List<Place> places = new ArrayList<Place>();      // the largest first
+    private final List<Place> places = new ArrayList<Place>();      // France first, and in each country the largest
     private final List<String> plain = new ArrayList<String>();
 
     Places(InputStream in) throws IOException {
@@ -37,6 +39,25 @@ final class Places {
             }
         } finally {
             r.close();
+        }
+    }
+
+    /** Adds the places of another country, from the places.json that its maps come with. */
+    void add(InputStream in, String country) throws IOException {
+        try {
+            JSONArray l = new JSONArray(new String(Library.bytes(in), "UTF-8"));
+            for (int i = 0; i < l.length(); i++) {
+                JSONArray a = l.getJSONArray(i);
+                Place p = new Place();
+                p.name = a.getString(0);
+                p.department = country;
+                p.lat = a.getDouble(1);
+                p.lon = a.getDouble(2);
+                places.add(p);
+                plain.add(plain(p.name));
+            }
+        } catch (JSONException e) {
+            throw new IOException(e);
         }
     }
 

@@ -13,12 +13,12 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** The departments in the separate maps app and the zones cut out of them, which of them belong on the watch, and how far the
+/** The maps on this phone, by department or by piece of a country, and the zones cut out of them, which of them belong on the watch, and how far the
  *  watch has got. */
 final class MapShop {
     /** The watch gives an app about 10 MB; routes and settings need a little of it. */
     static final long ROOM = 9600000;
-    /** The app that holds only the maps, so that an update of this app stays small. */
+    /** The app that held the maps of France for versions before 1.8. It still works, and Countries.adopt takes its maps over. */
     static final String MAPS = "fr.nicolas.gpxwatch.maps";
     /** In this app: the codes of the departments that go into the watch by cable, written by tools/build.sh. */
     static final String BUILT_IN = "builtin.txt";
@@ -26,7 +26,7 @@ final class MapShop {
     private static final int NUMBER = 100000;       // more than any id in list.json
     private static final int WORLD = 1 << 25;       // width of the world in map units, see tools/pack.py of the watch app
 
-    /** Where the maps come from: the app with the maps of France, and folders with countries that were downloaded. */
+    /** Where the maps come from: folders with countries that were downloaded, and the old app with the maps of France. */
     interface Files {
         InputStream open(String name) throws IOException;
         /** The lists of the maps that there are, one for each source; see tools/map_list.py of the watch app. */
@@ -44,6 +44,7 @@ final class MapShop {
         boolean chosen;
         boolean cable;              // also one of the maps that go into the watch by cable
         Area whole;                 // for a part of a zone: the department that it is cut from
+        boolean missing;            // the maps that it is cut from are not on this phone now
         int[] blocks;               // and the numbers of the blocks that it takes from there
     }
 
@@ -52,6 +53,7 @@ final class MapShop {
         int number, km;
         String name;
         double[] lat, lon;          // one point, or the points of a route
+        private boolean moved;      // cut from other maps than before
         boolean builtIn;            // some of it is in the watch already, by cable, and left out here
         final List<Area> parts = new ArrayList<Area>();
 
@@ -65,6 +67,16 @@ final class MapShop {
 
         boolean chosen() {
             return parts.get(0).chosen;
+        }
+
+        /** True when it can't be sent now, because its maps are not on this phone. */
+        boolean missing() {
+            for (Area a : parts) {
+                if (a.missing) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /** On the watch; -1 when nothing is there. */
@@ -85,7 +97,7 @@ final class MapShop {
     private final List<Area> areas = new ArrayList<Area>();
     private final List<Zone> zones = new ArrayList<Zone>();
     private final List<String> cable = new ArrayList<String>();
-    private String known = "";      // the maps found last time
+    private String known;           // the maps found last time; null before the first
     private final java.util.Map<String, java.lang.ref.SoftReference<MapData>> data = new java.util.HashMap<String, java.lang.ref.SoftReference<MapData>>();   // by code
     private Area open;              // the area whose header is in memory
     private JSONObject header;
@@ -100,37 +112,31 @@ final class MapShop {
         if (instance == null) {
             final Context app = c.getApplicationContext();
             instance = new MapShop(new Files() {
-                private InputStream packed(String name) throws IOException {
-                    try {
-                        return app.createPackageContext(MAPS, 0).getAssets().open("maps/" + name);
-                    } catch (android.content.pm.PackageManager.NameNotFoundException e) {
-                        throw new IOException("the maps app is not installed", e);
-                    }
-                }
-
                 @Override public InputStream open(String name) throws IOException {
                     if (name.equals(STEPS) || name.equals(BUILT_IN)) {
                         return app.getAssets().open(name);
                     }
                     for (File country : Countries.folders(app)) {
-                        File f = new File(country, name);
-                        if (f.exists()) {
-                            return new java.io.FileInputStream(f);
+                        InputStream in = Countries.file(country, name);
+                        if (in != null) {
+                            return in;
                         }
                     }
-                    return packed(name);
+                    return old(app).open(name);
                 }
 
                 @Override public List<InputStream> lists() {
                     List<InputStream> l = new ArrayList<InputStream>();
-                    try {
-                        l.add(packed("list.json"));
-                    } catch (IOException e) {
-                        android.util.Log.w("gpxwatch", e);      // no maps of France: routes still work
+                    if (!Countries.here(app, "FR")) {
+                        try {
+                            l.add(old(app).open("list.json"));
+                        } catch (IOException e) {
+                            android.util.Log.i("gpxwatch", "no maps of France: routes still work");
+                        }
                     }
                     for (File country : Countries.folders(app)) {
                         try {
-                            l.add(new java.io.FileInputStream(new File(country, "list.json")));
+                            l.add(Countries.file(country, "list.json"));
                         } catch (IOException e) {
                             android.util.Log.w("gpxwatch", e);
                         }
@@ -140,6 +146,23 @@ final class MapShop {
             }, app.getSharedPreferences("maps", Context.MODE_PRIVATE));
         }
         return instance;
+    }
+
+    /** What the old app with the maps of France holds. */
+    static Files old(final Context c) {
+        return new Files() {
+            @Override public InputStream open(String name) throws IOException {
+                try {
+                    return c.createPackageContext(MAPS, 0).getAssets().open("maps/" + name);
+                } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+                    throw new IOException("the maps app is not installed", e);
+                }
+            }
+
+            @Override public List<InputStream> lists() {
+                throw new UnsupportedOperationException();
+            }
+        };
     }
 
     MapShop(Files files, SharedPreferences store) {
@@ -211,11 +234,17 @@ final class MapShop {
             open = null;
             areas.addAll(found);
             JSONArray l = new JSONArray(store.getString("zones", "[]"));
+            boolean other = false;
             for (int i = 0; i < l.length(); i++) {
-                Zone z = zone(l.getJSONObject(i));
+                Zone z = zone(l.getJSONObject(i), codes);
                 if (z != null) {
                     zones.add(z);
+                    other |= z.moved;
                 }
+            }
+            if (other) {
+                changed = true;
+                saveZones();
             }
         } catch (IOException e) {
             android.util.Log.w("gpxwatch", e);
@@ -561,8 +590,9 @@ final class MapShop {
         return v;
     }
 
-    /** A saved zone, or null when it can't be used with these maps any more. */
-    private Zone zone(JSONObject o) throws IOException, JSONException {
+    /** A saved zone, or null when it can't be used with these maps any more. When its maps were deleted from the phone it stays as it is
+     *  on the watch. codes are the countries that are here. */
+    private Zone zone(JSONObject o, java.util.Set<String> codes) throws IOException, JSONException {
         Zone z = new Zone();
         z.name = o.getString("name");
         z.lat = doubles(o, "lat");
@@ -578,18 +608,29 @@ final class MapShop {
                     p.whole = a;
                 }
             }
+            String code = q.getString("code");
+            if (p == null && code.matches("[A-Z]{2}F") && codes.contains(code.substring(0, 2))) {
+                Zone whole = measure(z.name, z.lat, z.lon, z.km);       // the strip along the border gave way to its whole country
+                z.parts.clear();
+                z.parts.addAll(whole.parts);
+                z.moved = true;
+                break;
+            }
             if (p == null) {
-                return null;
+                p = new Area();
+                p.missing = true;
+                p.code = code;
+                p.version = q.getInt("version");
+                p.bytes = q.getLong("bytes");
+                p.blocks = blocks(q);
+                z.parts.add(p);
+                continue;
             }
             p.code = p.whole.code;
             if (q.getInt("version") == p.whole.version) {
                 p.version = p.whole.version;
                 p.bytes = q.getLong("bytes");
-                JSONArray blocks = q.getJSONArray("blocks");
-                p.blocks = new int[blocks.length()];
-                for (int k = 0; k < p.blocks.length; k++) {
-                    p.blocks[k] = blocks.getInt(k);
-                }
+                p.blocks = blocks(q);
             } else {                                // newer maps: the blocks are different ones now
                 p = part(p.whole, z.lat, z.lon, z.km);
                 if (p == null) {
@@ -600,12 +641,21 @@ final class MapShop {
         }
         z.number = o.getInt("number");
         for (Area a : z.parts) {
-            a.id = NUMBER * z.number + a.whole.id;
+            a.id = NUMBER * z.number + (a.missing ? Integer.parseInt(a.code, 36) : a.whole.id);     // as in tools/countries.py
             a.name = z.name;
             a.chosen = o.getBoolean("chosen");
             a.percent = store.getInt("percent" + a.id, -1);
         }
         return z.parts.isEmpty() ? null : z;
+    }
+
+    private static int[] blocks(JSONObject o) throws JSONException {
+        JSONArray l = o.getJSONArray("blocks");
+        int[] v = new int[l.length()];
+        for (int i = 0; i < v.length; i++) {
+            v[i] = l.getInt(i);
+        }
+        return v;
     }
 
     List<Area> all() {
@@ -636,7 +686,7 @@ final class MapShop {
     /** True while the watch still has something to fetch or delete. */
     synchronized boolean pending() {
         for (Area a : every()) {
-            if (a.chosen ? a.percent < 100 : a.percent >= 0) {
+            if (a.chosen ? a.percent < 100 && !a.missing : a.percent >= 0) {
                 return true;
             }
         }
@@ -702,7 +752,7 @@ final class MapShop {
         changed = false;
         JSONArray l = new JSONArray();
         for (Area a : every()) {
-            if (a.chosen) {
+            if (a.chosen && (!a.missing || a.percent >= 100)) {         // one without its maps can stay, but not be completed
                 l.put(new JSONArray().put(a.id).put(a.version));
             }
         }
@@ -785,14 +835,14 @@ final class MapShop {
     synchronized long bytesLeft() {
         long n = 0;
         for (Area a : every()) {
-            n += a.chosen ? a.bytes * (100 - Math.max(0, a.percent)) / 100 : 0;
+            n += a.chosen && !a.missing ? a.bytes * (100 - Math.max(0, a.percent)) / 100 : 0;
         }
         return n;
     }
 
     private Area find(int id) {
         for (Area a : every()) {
-            if (a.id == id && a.chosen) {
+            if (a.id == id && a.chosen && !a.missing) {
                 return a;
             }
         }

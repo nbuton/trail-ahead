@@ -14,7 +14,9 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
 
 /** Asks for a place: a town, coordinates, the position of the phone, and where a route is planned also an address or a tap on the map. */
@@ -24,6 +26,7 @@ final class PlaceSearch {
     }
 
     private static Places places;                   // read when first needed
+    private static String placesOf = "";            // and again when other countries are on the phone
     private final Activity activity;
     private final Picked picked;
     private final boolean addresses;
@@ -71,12 +74,20 @@ final class PlaceSearch {
         dialog = new AlertDialog.Builder(a).setTitle(title).setView(scroll).setNegativeButton(R.string.cancel, null).create();
         dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         dialog.show();
-        if (places == null) {
+        final List<File> countries = Countries.folders(a);
+        if (places == null || !placesOf.equals(countries.toString())) {
             new Thread(() -> {
                 try {
                     final Places p = new Places(a.getAssets().open("places.txt"));
+                    for (File country : countries) {
+                        InputStream in = Countries.file(country, "places.json");
+                        if (in != null) {
+                            p.add(in, country.getName());
+                        }
+                    }
                     handler.post(() -> {
                         places = p;
+                        placesOf = countries.toString();
                         look();
                     });
                 } catch (IOException e) {
