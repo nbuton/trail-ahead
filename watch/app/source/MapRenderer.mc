@@ -312,7 +312,7 @@ class MapRenderer {
     }
 
     private function more() as Boolean {
-        return _budget > 0 && System.getTimer() < _until;
+        return _budget > 0 && before(_until);
     }
 
     // Areas, contour lines, water, railways and paths, then the edges of the roads.

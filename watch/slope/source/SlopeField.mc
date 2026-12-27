@@ -17,7 +17,7 @@ class SlopeField extends WatchUi.DataField {
     private var _shown as Number = 0;   // the number of _link.changes that _nav was made for
     private var _climb as Number = 0;   // current or next entry in route.climbs
     private var _told as Number = -1;
-    private var _otherUntil as Number = 0;  // until when a tap shows the other view
+    private var _otherUntil as Number?;     // until when a tap shows the other view
     private var _fix as Boolean = false;
     private var _whole as Array<Number> = [] as Array<Number>;     // heights along the whole route, for its view
     private var _low as Number = 0;
@@ -97,12 +97,12 @@ class SlopeField extends WatchUi.DataField {
     }
 
     function tapped() as Void {
-        _otherUntil = System.getTimer() < _otherUntil ? 0 : System.getTimer() + 15000;
+        _otherUntil = before(_otherUntil) ? null : System.getTimer() + 15000;
         WatchUi.requestUpdate();
     }
 
     private function climbView() as Boolean {
-        return System.getTimer() < _otherUntil ? !usualView() : usualView();
+        return before(_otherUntil) ? !usualView() : usualView();
     }
 
     private function usualView() as Boolean {

@@ -25,12 +25,12 @@ module Phone {
     var _seconds as Number = PAUSE - 3;
     var _checks as Number = 0;
     var _minutes as Number = 0;             // of running
-    var pausedUntil as Number = 0;          // no new blocks before this time, so that a zoom is drawn first
+    var pausedUntil as Number?;              // no new blocks before this time, so that a zoom is drawn first
     var _failed as Number = 0;              // checks in a row without an answer from the phone app
     var url as Number = 0;                  // index in URLS
     var menuItems as Array<WatchUi.MenuItem> = [] as Array<WatchUi.MenuItem>;   // route and phone, while the settings are open
     var _news as String?;
-    var _newsUntil as Number = 0;
+    var _newsUntil as Number?;
 
     function load() as Void {
         var v = Application.Storage.getValue("phone");
@@ -115,7 +115,7 @@ module Phone {
 
     // A message to show on the map for a moment.
     function news() as String? {
-        return System.getTimer() < _newsUntil ? _news : null;
+        return before(_newsUntil) ? _news : null;
     }
 
     function tell(text as String, ms as Number) as Void {
@@ -241,7 +241,7 @@ class PhoneLink {
             Phone.failed("0");
             dropBlocks();
             stop();
-        } else if (_waiting && System.getTimer() >= Phone.pausedUntil) {
+        } else if (_waiting && !before(Phone.pausedUntil)) {
             _waiting = false;           // go on after a pause; choosing blocks here would take this call too long
             _busy = false;
             start();
@@ -372,7 +372,7 @@ class PhoneLink {
     // Asks for the next blocks, several at a time: the watch would otherwise wait for the phone after each one.
     private function moreBlocks() as Void {
         _waiting = false;
-        if (_then == 0 && System.getTimer() < Phone.pausedUntil) {
+        if (_then == 0 && before(Phone.pausedUntil)) {
             _waiting = _blocks.size() == 0;
             return;
         }
