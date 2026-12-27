@@ -2,9 +2,9 @@
 
 # User guide
 
-How to use Trail Ahead once the screens are on the watch and the app is on the phone. To install them, see the [README](../README.md#installation).
+How to use Trail Ahead once the screens are on the watch and the app is on the phone. To install them, see [Installation](install.md).
 
-This guide is for the map 0.7.1, the slope screen 0.2.0 and the Android app 1.7. The names of buttons follow the language of the watch and of the phone.
+This guide is for the map 0.7.2, the slope screen 0.2.0 and the Android app 1.7.1. The names of buttons follow the language of the watch and of the phone.
 
 **Contents:** [Your first run](#your-first-run) · [Add the screens](#1-add-the-screens-to-an-activity) · [Send a route](#2-send-a-route-to-the-watch) · [The map](#3-the-map-screen) · [Navigation](#4-navigation) ([is it on?](#is-navigation-on), [turn a route off](#turn-a-route-off)) · [The slope screen](#5-the-slope-screen) · [Map areas](#6-maps-for-a-trip) · [The phone app](#7-the-phone-app) · [All settings](#8-all-settings) · [Problems](#9-when-something-does-not-work)
 
@@ -174,7 +174,7 @@ A tap shows the other view for 15 seconds. The watch vibrates twice 200 m before
 
 ## 6. Maps for a trip
 
-Some departments are built into the watch by cable. The app lists them under **Maps** → **Already in the watch**. For other places, send a map area from the phone:
+The maps are on the phone, and you send the places that you need to the watch. (If you [built the map yourself](build.md) with whole departments, the app lists them under **Maps** → **Already in the watch**.)
 
 1. In the app, open **Maps** and tap **Add**.
 2. Choose one:
@@ -189,7 +189,7 @@ There is room for **9.6 MB** of areas. To make room, tap the bin next to an area
 
 **Outside France.** Tap **Add** → **Maps of other countries** to download maps to the phone, over Wi-Fi if you can. For now there is one download: the regions along the French border (about 200 MB). After that, make an area as above. Tap a downloaded country again to remove it from the phone.
 
-If the app asks for "Cartes de France (montre)", install that app first: it holds the maps of France. GPX routes work without it, but then without a map behind them and without drawings of the forks.
+If the app asks for "Cartes de France (montre)", [install that app](install.md#2-put-the-apps-on-the-phone) first: it holds the maps of France. GPX routes work without it, but then without a map behind them and without drawings of the forks.
 
 ## 7. The phone app
 

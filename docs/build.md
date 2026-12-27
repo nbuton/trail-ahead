@@ -1,0 +1,67 @@
+# Build it yourself
+
+You don't need this to use Trail Ahead: the [release](https://github.com/nbuton/trail-ahead/releases/latest) has ready-made files, see [Installation](install.md).
+Build it to put whole departments in the watch by cable, or to change something.
+
+**Going from the release to your own build:** the phone only accepts an app over another one with the same signature, so remove the released app
+from the phone first. The watch may refuse too: then remove the screen there first.
+
+## 1. Prepare the computer (Mac)
+
+1. Install Java and libusb: `brew install openjdk@21 libusb`.
+2. Install [Garmin's Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/), then the Forerunner 165 device in its SDK Manager.
+3. Make your signing key and keep it: the watch only accepts updates signed with the same key. Put it in the folder of this repository, or in the
+   folder that contains it. Git ignores it.
+
+   ```
+   openssl genrsa -out key.pem 4096
+   openssl pkcs8 -topk8 -inform PEM -outform DER -in key.pem -out developer_key.der -nocrypt
+   ```
+
+## 2. Choose departments (you can skip this)
+
+As it is, the map app holds no maps and shows the areas that the phone sends. You can also build whole departments into it.
+
+The maps are not in this repository. For Paris, for example:
+
+```
+cd watch
+python3 -m venv .venv && . .venv/bin/activate
+pip install pyarrow shapely numpy rasterio contourpy scipy
+python3 tools/departments.py
+python3 tools/france.py 3600 1 75
+mkdir -p maps && cp work/maps/75.* maps/
+cp sets.json my-sets.json
+```
+
+Put the numbers of your departments in the `maps` line of `my-sets.json`. Together, their `.map` files can take 48 MB.
+
+## 3. Install on the watch
+
+1. Plug the watch into the Mac, and close other programs that use it (Garmin Express, MacDroid…).
+2. In `watch/`, run one of these. With departments, the map needs up to 8 GB of free memory to build.
+
+   | Choice | Command |
+   |---|---|
+   | Only the map | `"./Update maps.command" carte` |
+   | Only the slope | `"./Update maps.command" pente` |
+   | Both | `"./Update maps.command"` |
+
+3. Unplug the watch. In the activity, add a custom data screen with one field, then choose "Connect IQ" and "Offline Map" or "Slope ahead"
+   ([step by step](user-guide.md#1-add-the-screens-to-an-activity)).
+
+On another system, build the `.prg` files with Garmin's SDK and copy them to `GARMIN/Apps` on the watch, as `OFFLINEMAP.PRG` and `PENTE.PRG`.
+This has not been tried.
+
+## 4. Install the Android app
+
+You need the Android SDK (`ANDROID_JAR` is the path of its `android.jar`, `BUILD_TOOLS` the folder with `aapt2` and `d8`, version 35 or later) and a key made with `keytool`:
+
+```
+cd phone
+KEYPASS=… tools/build.sh my-key.jks WatchRoutes.apk
+```
+
+For map areas and for the forks along a route, the app also needs the maps. Those of the [regions along the French border](https://github.com/nbuton/garmin-maps)
+can be downloaded in the app. Those of France are in `MapsOfFrance.apk` of the [release](https://github.com/nbuton/trail-ahead/releases/latest). You can also make them with `watch/tools/france.py`, `watch/tools/map_list.py` and `phone/tools/build_maps.sh`
+(see [How it works](how-it-works.md)). For only the slope you don't need them if the GPX contains heights.
