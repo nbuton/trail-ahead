@@ -14,9 +14,7 @@
 /watch/data/
 /watch/app/resources-map/
 /watch/app/source-map/MapBlocks.mc
-/phone/maps/assets/
 build/
-build-maps/
 *.prg
 *.apk
 __pycache__/

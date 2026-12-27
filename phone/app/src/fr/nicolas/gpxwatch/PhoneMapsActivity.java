@@ -4,9 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
-import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -34,22 +32,12 @@ public class PhoneMapsActivity extends Activity {
     private LinearLayout list;
     private TextView space;
     private List<Countries.Country> all = new ArrayList<Countries.Country>();
-    private boolean offline;            // the list of the other countries could not be read
+    private boolean offline;            // the list of the countries could not be read
     private String shown = "";
 
     static String name(Context c, String code) {
-        return code.equals(Countries.BORDERS) ? c.getString(R.string.borders) : code.equals(DownloadService.ADOPT) ? c.getString(R.string.adopting)
+        return code.equals(Countries.BORDERS) ? c.getString(R.string.borders)
                 : new Locale("", code).getDisplayCountry(c.getResources().getConfiguration().getLocales().get(0));
-    }
-
-    /** The old app that holds the maps of France is still there. */
-    static boolean oldApp(Context c) {
-        try {
-            c.getPackageManager().getPackageInfo(MapShop.MAPS, 0);
-            return true;
-        } catch (PackageManager.NameNotFoundException e) {
-            return false;
-        }
     }
 
     /** Starts a download; asks first when it would use up mobile data. */
@@ -109,7 +97,6 @@ public class PhoneMapsActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        MapShop.get(this).reload();             // the old app may be gone now
         refresh.run();
     }
 
@@ -119,9 +106,8 @@ public class PhoneMapsActivity extends Activity {
     }
 
     private void show() {
-        boolean old = oldApp(this);
         List<String> queue = DownloadService.all();
-        StringBuilder now = new StringBuilder().append(old).append(offline).append(DownloadService.problem).append(queue);
+        StringBuilder now = new StringBuilder().append(offline).append(DownloadService.problem).append(queue);
         for (Countries.Country n : all) {
             n.here = Countries.here(this, n.code);
             now.append(' ').append(n.code).append(n.bytes).append(n.here);
@@ -131,21 +117,10 @@ public class PhoneMapsActivity extends Activity {
             shown = now.toString();
             list.removeAllViews();
             if (DownloadService.problem != 0) {
-                list.addView(note(getString(DownloadService.problem), 0, null), Ui.below(this, 12));
-            }
-            if (old) {
-                boolean spare = Countries.here(this, "FR");
-                list.addView(queue.contains(DownloadService.ADOPT) ? row(DownloadService.ADOPT, 0, false, queue)
-                        : spare ? note(getString(R.string.oldspare), R.string.uninstall, v -> uninstall())
-                        : note(getString(R.string.oldhere), R.string.adopt, v -> {
-                            DownloadService.start(this, DownloadService.ADOPT);
-                            show();
-                        }), Ui.below(this, 12));
+                list.addView(note(getString(DownloadService.problem)), Ui.below(this, 12));
             }
             for (Countries.Country n : all) {
-                if (!(n.code.equals("FR") && old && !n.here)) {         // then they are here, only in the other app
-                    list.addView(row(n.code, n.bytes, n.here, queue), Ui.below(this, 10));
-                }
+                list.addView(row(n.code, n.bytes, n.here, queue), Ui.below(this, 10));
             }
             if (offline) {
                 list.addView(Ui.text(this, getString(R.string.offline), 14, R.color.quiet, false), Ui.below(this, 14));
@@ -159,16 +134,10 @@ public class PhoneMapsActivity extends Activity {
         }
     }
 
-    /** A card with a text, and a button when there is something to do. */
-    private View note(String words, int label, View.OnClickListener action) {
+    private View note(String words) {
         LinearLayout l = Ui.card(this);
         l.setBackground(Ui.shape(this, R.color.soft, 20));
         l.addView(Ui.text(this, words, 15, R.color.ink, false));
-        if (action != null) {
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2);
-            p.topMargin = dp(12);
-            l.addView(Ui.button(this, label == R.string.uninstall ? R.drawable.ic_delete : R.drawable.ic_map, label, true, action), p);
-        }
         return l;
     }
 
@@ -221,10 +190,6 @@ public class PhoneMapsActivity extends Activity {
                     MapShop.get(this).reload();
                     show();
                 }).setNegativeButton(R.string.cancel, null).show();
-    }
-
-    private void uninstall() {
-        startActivity(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + MapShop.MAPS)));
     }
 
     private int dp(int v) {

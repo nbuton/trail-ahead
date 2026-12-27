@@ -76,14 +76,12 @@ There is room for 9.6 MB at a time. For routes, navigation and everything else, 
 
 Download the new files and do steps 1 and 2 again, over the old ones. Your routes and map areas stay in the phone app.
 
-**Coming from version 1.7 or older of the phone app?** The separate app "Cartes de France (montre)" is not needed any more. In **Watch routes**, open **Maps** → **Maps on the phone** → **Take over the maps**: nothing is downloaded again. Then uninstall the old app with the button that appears.
-
 If you built the map yourself with your own departments, don't put `OFFLINEMAP.PRG` from the release over it: it contains no departments.
 
 ## Remove
 
 - **Watch:** remove "Offline Map" and "Slope ahead" with Garmin Express on a computer, or with the Connect IQ Store app.
-- **Phone:** uninstall "Watch routes" and "Cartes de France (montre)" like any app.
+- **Phone:** uninstall "Watch routes" like any app.
 
 ## Problems
 

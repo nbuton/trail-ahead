@@ -4,7 +4,7 @@
 
 How to use Trail Ahead once the screens are on the watch and the app is on the phone. To install them, see [Installation](install.md).
 
-This guide is for the map 0.7.3, the slope screen 0.2.1 and the Android app 1.8. The names of buttons follow the language of the watch and of the phone.
+This guide is for the map 0.7.3, the slope screen 0.2.1 and the Android app 1.8.1. The names of buttons follow the language of the watch and of the phone.
 
 **Contents:** [Your first run](#your-first-run) · [Add the screens](#1-add-the-screens-to-an-activity) · [Send a route](#2-send-a-route-to-the-watch) · [The map](#3-the-map-screen) · [Navigation](#4-navigation) ([is it on?](#is-navigation-on), [turn a route off](#turn-a-route-off)) · [The slope screen](#5-the-slope-screen) · [Map areas](#6-maps-for-a-trip) · [The phone app](#7-the-phone-app) · [All settings](#8-all-settings) · [Problems](#9-when-something-does-not-work)
 

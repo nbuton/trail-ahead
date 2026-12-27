@@ -4,7 +4,7 @@
 
 Comment utiliser Trail Ahead une fois les écrans installés sur la montre et l'application sur le téléphone. Pour l'installation, voir [Installation](install.fr.md).
 
-Ce guide correspond à la carte 0.7.3, à l'écran Pente 0.2.1 et à l'application Android 1.8. Les noms des boutons suivent la langue de la montre et du téléphone.
+Ce guide correspond à la carte 0.7.3, à l'écran Pente 0.2.1 et à l'application Android 1.8.1. Les noms des boutons suivent la langue de la montre et du téléphone.
 
 **Sommaire :** [Première sortie](#première-sortie) · [Ajouter les écrans](#1-ajouter-les-écrans-à-une-activité) · [Envoyer un parcours](#2-envoyer-un-parcours-à-la-montre) · [La carte](#3-lécran-carte) · [Navigation](#4-la-navigation) ([est-elle active ?](#la-navigation-est-elle-active-), [désactiver un parcours](#désactiver-un-parcours)) · [L'écran Pente](#5-lécran-pente) · [Zones de carte](#6-des-cartes-pour-un-voyage) · [L'application](#7-lapplication-du-téléphone) · [Tous les réglages](#8-tous-les-réglages) · [Problèmes](#9-en-cas-de-problème)
 

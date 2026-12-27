@@ -18,18 +18,16 @@ import org.json.JSONObject;
 final class MapShop {
     /** The watch gives an app about 10 MB; routes and settings need a little of it. */
     static final long ROOM = 9600000;
-    /** The app that held the maps of France for versions before 1.8. It still works, and Countries.adopt takes its maps over. */
-    static final String MAPS = "fr.nicolas.gpxwatch.maps";
     /** In this app: the codes of the departments that go into the watch by cable, written by tools/build.sh. */
     static final String BUILT_IN = "builtin.txt";
     static final String STEPS = "steps.json";       // the codes of the packed maps, in this app
     private static final int NUMBER = 100000;       // more than any id in list.json
     private static final int WORLD = 1 << 25;       // width of the world in map units, see tools/pack.py of the watch app
 
-    /** Where the maps come from: folders with countries that were downloaded, and the old app with the maps of France. */
+    /** Where the maps come from: folders with the countries that were downloaded. */
     interface Files {
         InputStream open(String name) throws IOException;
-        /** The lists of the maps that there are, one for each source; see tools/map_list.py of the watch app. */
+        /** The lists of the maps that there are, one for each country; see tools/countries.py of the watch app. */
         List<InputStream> lists();
     }
 
@@ -122,18 +120,11 @@ final class MapShop {
                             return in;
                         }
                     }
-                    return old(app).open(name);
+                    throw new java.io.FileNotFoundException(name);
                 }
 
                 @Override public List<InputStream> lists() {
                     List<InputStream> l = new ArrayList<InputStream>();
-                    if (!Countries.here(app, "FR")) {
-                        try {
-                            l.add(old(app).open("list.json"));
-                        } catch (IOException e) {
-                            android.util.Log.i("gpxwatch", "no maps of France: routes still work");
-                        }
-                    }
                     for (File country : Countries.folders(app)) {
                         try {
                             l.add(Countries.file(country, "list.json"));
@@ -146,23 +137,6 @@ final class MapShop {
             }, app.getSharedPreferences("maps", Context.MODE_PRIVATE));
         }
         return instance;
-    }
-
-    /** What the old app with the maps of France holds. */
-    static Files old(final Context c) {
-        return new Files() {
-            @Override public InputStream open(String name) throws IOException {
-                try {
-                    return c.createPackageContext(MAPS, 0).getAssets().open("maps/" + name);
-                } catch (android.content.pm.PackageManager.NameNotFoundException e) {
-                    throw new IOException("the maps app is not installed", e);
-                }
-            }
-
-            @Override public List<InputStream> lists() {
-                throw new UnsupportedOperationException();
-            }
-        };
     }
 
     MapShop(Files files, SharedPreferences store) {
@@ -187,7 +161,7 @@ final class MapShop {
         return names.toString();
     }
 
-    /** Looks for the maps again; some may have been installed, downloaded or deleted since the last time. */
+    /** Looks for the maps again; some may have been downloaded or deleted since the last time. */
     synchronized void reload() {
         List<Area> found = new ArrayList<Area>();
         java.util.Set<String> codes = new java.util.HashSet<String>();

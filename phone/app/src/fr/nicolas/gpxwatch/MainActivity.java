@@ -205,7 +205,6 @@ public class MainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        MapShop.get(this).reload();         // the maps may have been installed meanwhile
         if (Library.get(this).pending() || MapShop.get(this).pending()) {
             WatchService.start(this);
         }
@@ -546,9 +545,6 @@ public class MainActivity extends Activity {
     /** Which maps are on the phone; the way to add or delete some. */
     private View onPhone() {
         StringBuilder names = new StringBuilder();
-        if (!Countries.here(this, "FR") && PhoneMapsActivity.oldApp(this)) {
-            names.append(PhoneMapsActivity.name(this, "FR"));
-        }
         for (File f : Countries.folders(this)) {
             names.append(names.length() > 0 ? ", " : "").append(PhoneMapsActivity.name(this, f.getName()));
         }

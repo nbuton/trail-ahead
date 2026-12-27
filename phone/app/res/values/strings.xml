@@ -54,7 +54,7 @@
     <string name="nofield">Not seen yet</string>
     <string name="country">%1$d MB</string>
     <string name="countryhere">%1$d MB · on the phone</string>
-    <string name="offline">The list of the other countries could not be read. Check the internet connection.</string>
+    <string name="offline">The list of the countries could not be read. Check the internet connection.</string>
     <string name="stop">Stop the download</string>
     <string name="broken">The download broke off. Start it again to go on where it was.</string>
     <string name="forget">Delete these maps from the phone: %1$s?</string>
@@ -141,12 +141,6 @@
     <string name="nospace">There is not enough room on the phone for these maps.</string>
     <string name="borders">Regions along the French border</string>
     <string name="bordersabout">25 km beyond the border, enough for the Tour du Mont Blanc. Not needed for a country that you download whole.</string>
-    <string name="adopting">Taking over the maps of France</string>
-    <string name="adopt">Take over the maps</string>
-    <string name="oldhere">The maps of France are here, in the separate app “Cartes de France (montre)”. This app can take them over without downloading them again; then you can uninstall the other one. For a moment this needs 900 MB more.</string>
-    <string name="oldspare">The app “Cartes de France (montre)” is not needed any more. Uninstalling it frees 900 MB.</string>
-    <string name="uninstall">Uninstall it</string>
-    <string name="notadopted">The maps could not be taken over. The other app still works.</string>
     <string name="keptthere">On the watch. Its maps are no longer on the phone.</string>
     <string name="mapsgone">Its maps are not on the phone. Download them to send this area.</string>
 </resources>

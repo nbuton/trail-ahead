@@ -16,8 +16,6 @@ import java.util.List;
 
 /** Downloads maps to the phone, one country after the other, also while the app is closed or the screen is off. */
 public class DownloadService extends Service {
-    /** Instead of a country: takes the maps of France over from the separate maps app. */
-    static final String ADOPT = "adopt";
     private static final int[] PAUSES = {3, 10, 20, 40, 60, 60};     // seconds, when the internet is gone; then it gives up
 
     private static final List<String> queue = new ArrayList<String>();       // the first one is on its way
@@ -118,7 +116,7 @@ public class DownloadService extends Service {
                     problem = R.string.nospace;
                 } catch (IOException e) {
                     Log.w("gpxwatch", e);
-                    problem = code.equals(ADOPT) ? R.string.notadopted : R.string.broken;
+                    problem = R.string.broken;
                 } catch (RuntimeException e) {
                     Log.w("gpxwatch", e);
                     problem = R.string.broken;
@@ -147,23 +145,12 @@ public class DownloadService extends Service {
 
     /** Returns false when it was stopped. */
     private boolean fetch(String code, final String name, final NotificationManager m) throws IOException {
-        if (code.equals(ADOPT)) {
-            return Countries.adopt(this, MapShop.old(this), p -> at((int) p, name, m));
-        }
-        Countries.Country country = null;
-        for (Countries.Country n : Countries.known(this)) {
-            if (n.code.equals(code)) {
-                country = n;
-            }
-        }
-        if (country == null) {
-            throw new IOException("unknown: " + code);
-        }
-        final long size = Math.max(1, country.bytes);
         final long[] reached = {0};
         long before = 0;
         for (int tries = 0; ; tries++) {
             try {
+                Countries.Country country = find(code);
+                final long size = Math.max(1, country.bytes);
                 return Countries.download(this, country, bytes -> {
                     reached[0] = bytes;
                     waiting = false;
@@ -195,6 +182,18 @@ public class DownloadService extends Service {
                 }
             }
         }
+    }
+
+    private Countries.Country find(String code) throws IOException {
+        for (int i = 0; i < 2; i++) {
+            for (Countries.Country n : Countries.known(this)) {
+                if (n.code.equals(code)) {
+                    return n;
+                }
+            }
+            Countries.refresh(this);            // the first download, or a new country
+        }
+        throw new IOException("unknown: " + code);
     }
 
     private boolean at(int now, String name, NotificationManager m) {

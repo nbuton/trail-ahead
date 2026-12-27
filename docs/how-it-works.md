@@ -54,8 +54,7 @@ For a whole country, `tools/whole.py CODE seconds jobs` makes the maps in pieces
 Maps are compressed without loss (`tools/codec.py`) and unpacked on the watch while drawing (`app/source/Unpacker.mc`).
 The codes in `tools/steps.json` are part of the watch app: never change them without packing and sending everything again.
 
-The maps of France come out of one file, `MapsOfFrance.apk` of release 1.0.0, so that release must stay online. `phone/app/assets/france.json` says where each map lies in it.
-To make new ones: `python3 tools/map_list.py work/maps ../phone/maps/assets/maps -` in `watch/`, then `phone/tools/build_maps.sh`, publish the file in a release, and run `phone/tools/archive.py`.
+The maps of France: `tools/departments.py` and `tools/france.py`, then `python3 tools/countries.py ../../garmin-maps FR France work/maps/*.map`.
 
 ## Switching the map off
 Use "Show map" in the settings of the field. The route and the guidance stay. A tap on the screen brings the map back.

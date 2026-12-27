@@ -33,7 +33,7 @@ To put whole departments in the watch by cable, or to change something, [build i
 ## The code
 
 - `watch/app`: the map and the guidance. `watch/slope`: the slope screen. `watch/tools`: making the maps and copying to the watch.
-- `phone/app`: the Android app. `phone/maps`: packs the maps of France into one file for the download. `phone/test`: checks on a computer.
+- `phone/app`: the Android app. `phone/test`: checks on a computer.
 - [Build it yourself](docs/build.md)
 - [How it works, and how to change it](docs/how-it-works.md)
 

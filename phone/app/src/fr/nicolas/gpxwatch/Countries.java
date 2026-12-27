@@ -1,22 +1,18 @@
 package fr.nicolas.gpxwatch;
 
 import android.content.Context;
-import java.io.BufferedOutputStream;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.io.SequenceInputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.zip.CRC32;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
 import java.util.zip.Inflater;
 import java.util.zip.InflaterInputStream;
 import org.json.JSONArray;
@@ -25,10 +21,8 @@ import org.json.JSONObject;
 
 /** Maps on the phone: France and other countries, each downloaded once, when asked for. A country is a folder with its maps and list.json. */
 final class Countries {
-    /** The address that holds countries.json and a folder for each country except France (tools/countries.py of the watch app). */
+    /** The address that holds countries.json and a folder for each country (tools/countries.py of the watch app). */
     static String home = "https://raw.githubusercontent.com/nbuton/garmin-maps/main/";
-    /** In this app: where the maps of France lie in the archive that holds them all, written by tools/archive.py. */
-    static final String FRANCE = "france.json";
     static final String BORDERS = "XB";         // the "country" with the strips along the French border
     private static final String INDEX = "countries.json", LIST = "list.json", PACKED = ".z";
     private static final int WAIT = 20000;
@@ -37,11 +31,9 @@ final class Countries {
         String code, name;
         long bytes;
         boolean here;               // on the phone
-        private String archive;     // one file with everything in it, or null when each file has its own address
-        private JSONArray list;     // with an archive: what goes into list.json
         final List<String> files = new ArrayList<String>();
         final List<Long> sizes = new ArrayList<Long>();
-        private final List<Long> starts = new ArrayList<Long>(), sums = new ArrayList<Long>();
+        private final List<Long> sums = new ArrayList<Long>();      // checksums
     }
 
     interface Progress {
@@ -66,7 +58,7 @@ final class Countries {
         List<File> l = new ArrayList<File>();
         File[] all = root(c).listFiles();
         for (File f : all == null ? new File[0] : all) {
-            if (f.getName().length() == 2 && new File(f, LIST).exists()) {
+            if (new File(f, LIST).exists()) {
                 l.add(f);
             }
         }
@@ -93,23 +85,18 @@ final class Countries {
         };
     }
 
-    /** France, and the other countries as they were the last time that the list was read. */
+    /** The countries as they were the last time that the list was read; none before the first. */
     static List<Country> known(Context c) throws IOException {
         File f = new File(root(c), INDEX);
         try {
-            List<Country> l = new ArrayList<Country>();
-            l.add(country(new JSONObject(text(c.getAssets().open(FRANCE))), c));
-            if (f.exists()) {
-                l.addAll(countries(text(new FileInputStream(f)), c));
-            }
-            return l;
+            return f.exists() ? countries(text(new FileInputStream(f)), c) : new ArrayList<Country>();
         } catch (JSONException e) {
-            f.delete();
-            throw new IOException(e);
+            f.delete();                         // from an older version of this app: it is read again
+            return new ArrayList<Country>();
         }
     }
 
-    /** Reads the list of the other countries again. Needs the internet. */
+    /** Reads the list of the countries again. Needs the internet. */
     static void refresh(Context c) throws IOException {
         String s = text(open(home + INDEX, 0).getInputStream());
         try {
@@ -149,8 +136,6 @@ final class Countries {
             throw new IOException("not a country");
         }
         n.name = o.getString("name");
-        n.archive = o.optString("archive", null);
-        n.list = o.optJSONArray("list");
         JSONArray files = o.getJSONArray("files");
         for (int i = 0; i < files.length(); i++) {
             JSONArray f = files.getJSONArray(i);
@@ -160,52 +145,10 @@ final class Countries {
             n.files.add(f.getString(0));
             n.sizes.add(f.getLong(1));
             n.bytes += f.getLong(1);
-            if (n.archive != null) {
-                n.starts.add(f.getLong(2));
-                n.sums.add(f.getLong(3));
-            }
+            n.sums.add(f.getLong(2));
         }
         n.here = here(c, n.code);
         return n;
-    }
-
-    /** A download that can jump forward; it asks the server again only when the jump is a long one. */
-    private static final class Source {
-        private HttpURLConnection h;
-        private InputStream in;
-        private String address;
-        private long at;
-
-        /** Goes to a place in the file at the address. */
-        void go(String to, long from) throws IOException {
-            if (h == null || !to.equals(address) || from < at || from - at > 1000000) {
-                close();
-                h = open(to, from);
-                address = to;
-                at = h.getResponseCode() == 206 ? from : 0;     // a server that can't go on from there sends all of it
-                in = h.getInputStream();
-            }
-            byte[] b = new byte[1 << 14];
-            while (at < from) {
-                read(b, (int) Math.min(b.length, from - at));
-            }
-        }
-
-        int read(byte[] b, int most) throws IOException {
-            int k = in.read(b, 0, most);
-            if (k <= 0) {
-                throw new IOException("broke off");
-            }
-            at += k;
-            return k;
-        }
-
-        void close() {
-            if (h != null) {
-                h.disconnect();
-                h = null;
-            }
-        }
     }
 
     /** Fetches a country; false when it was stopped. Files that are here already are kept, so a download that broke off goes on where it was. */
@@ -221,25 +164,26 @@ final class Countries {
         }
         done = 0;
         byte[] b = new byte[1 << 16];
-        Source source = new Source();
-        try {
-            for (int i = 0; i < n.files.size(); i++) {          // list.json comes last and makes the country complete
-                File to = new File(folder, n.files.get(i)), part = new File(folder, n.files.get(i) + ".part");
-                long size = n.sizes.get(i);
-                if (to.exists() && to.length() == size) {
-                    done += size;
-                    continue;
-                }
-                if (part.length() > size) {
-                    part.delete();
-                }
-                long have = part.length();
-                if (have < size) {
-                    source.go(n.archive != null ? n.archive : home + n.code + "/" + n.files.get(i), (n.archive != null ? n.starts.get(i) : 0) + have);
-                    FileOutputStream out = new FileOutputStream(part, true);
+        for (int i = 0; i < n.files.size(); i++) {          // list.json comes last and makes the country complete
+            File to = new File(folder, n.files.get(i)), part = new File(folder, n.files.get(i) + ".part");
+            long size = n.sizes.get(i);
+            if (to.exists() && to.length() == size) {
+                done += size;
+                continue;
+            }
+            if (part.length() > size) {
+                part.delete();
+            }
+            long have = part.length();
+            if (have < size) {
+                HttpURLConnection h = open(home + n.code + "/" + n.files.get(i), have);
+                try {
+                    boolean on = h.getResponseCode() == 206;        // else the server sends all of it again
+                    have = on ? have : 0;
+                    InputStream in = h.getInputStream();
+                    FileOutputStream out = new FileOutputStream(part, on);
                     try {
-                        while (have < size) {
-                            int k = source.read(b, (int) Math.min(b.length, size - have));
+                        for (int k = in.read(b); k > 0; k = in.read(b)) {
                             out.write(b, 0, k);
                             have += k;
                             if (!progress.at(done + have)) {
@@ -249,21 +193,21 @@ final class Countries {
                     } finally {
                         out.close();
                     }
+                } finally {
+                    h.disconnect();
                 }
-                if (n.archive != null && sum(part, b) != n.sums.get(i)) {
-                    part.delete();
-                    throw new IOException("damaged: " + n.files.get(i));
-                }
-                if (!part.renameTo(to)) {
-                    throw new IOException("can't save " + to);
-                }
-                done += size;
             }
-        } finally {
-            source.close();
-        }
-        if (n.list != null) {
-            finish(folder, n.list.toString().getBytes("UTF-8"));
+            if (part.length() < size) {
+                throw new IOException("broke off: " + n.files.get(i));
+            }
+            if (part.length() > size || sum(part, b) != n.sums.get(i)) {
+                part.delete();
+                throw new IOException("damaged: " + n.files.get(i));
+            }
+            if (!part.renameTo(to)) {
+                throw new IOException("can't save " + to);
+            }
+            done += size;
         }
         return true;
     }
@@ -281,82 +225,8 @@ final class Countries {
         return sum.getValue();
     }
 
-    /** Writes list.json, which makes a country complete. */
-    private static void finish(File folder, byte[] list) throws IOException {
-        File part = new File(folder, LIST + ".part");
-        FileOutputStream out = new FileOutputStream(part);
-        try {
-            out.write(list);
-        } finally {
-            out.close();
-        }
-        if (!part.renameTo(new File(folder, LIST))) {
-            throw new IOException("can't save " + LIST);
-        }
-    }
-
-    /** Copies the maps of France out of the separate maps app of earlier versions, which can go then; false when it was stopped. */
-    static boolean adopt(Context c, MapShop.Files from, Progress progress) throws IOException {
-        File folder = new File(root(c), "FR.new");
-        clear(folder);
-        delete(c, "FR");                        // what is there of a download that broke off
-        byte[] list = Library.bytes(from.open(LIST));
-        try {
-            JSONArray maps = new JSONArray(new String(list, "UTF-8"));
-            long bytes = 0, done = 0;
-            for (int i = 0; i < maps.length(); i++) {
-                bytes += maps.getJSONObject(i).getLong("bytes");
-            }
-            if (root(c).getUsableSpace() < bytes * 4 / 3 + 50000000) {      // with the other files
-                throw new NoRoom();
-            }
-            folder.mkdirs();
-            byte[] b = new byte[1 << 16];
-            for (int i = 0; i < maps.length(); i++) {
-                String code = maps.getJSONObject(i).getString("code");
-                for (String name : new String[] {code + ".geo", code + ".map"}) {
-                    boolean pack = name.endsWith(".geo");
-                    Deflater packer = new Deflater(Deflater.BEST_SPEED, true);
-                    InputStream in = from.open(name);
-                    OutputStream out = new BufferedOutputStream(new FileOutputStream(new File(folder, pack ? name + PACKED : name)), b.length);
-                    if (pack) {
-                        out = new DeflaterOutputStream(out, packer, b.length);
-                    }
-                    try {
-                        for (int k = in.read(b); k > 0; k = in.read(b)) {
-                            out.write(b, 0, k);
-                            done += pack ? 0 : k;
-                            if (!progress.at((long) (100.0 * done / bytes))) {
-                                return false;
-                            }
-                        }
-                    } finally {
-                        in.close();
-                        out.close();
-                        packer.end();
-                    }
-                }
-                if (new File(folder, code + ".map").length() != maps.getJSONObject(i).getLong("bytes")) {
-                    throw new IOException("incomplete: " + code);
-                }
-            }
-            finish(folder, list);
-            if (!folder.renameTo(new File(root(c), "FR"))) {
-                throw new IOException("can't save FR");
-            }
-            return true;
-        } catch (JSONException e) {
-            throw new IOException(e);
-        } finally {
-            clear(folder);                      // nothing is left of it when all went well
-        }
-    }
-
     static void delete(Context c, String code) {
-        clear(new File(root(c), code));
-    }
-
-    private static void clear(File folder) {
+        File folder = new File(root(c), code);
         new File(folder, LIST).delete();        // first: from now on it isn't here any more
         File[] all = folder.listFiles();
         for (File f : all == null ? new File[0] : all) {

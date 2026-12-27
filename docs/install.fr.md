@@ -76,14 +76,12 @@ Il y a de la place pour 9,6 Mo à la fois. Pour les parcours, la navigation et t
 
 Téléchargez les nouveaux fichiers et refaites les étapes 1 et 2, par-dessus les anciens. Vos parcours et vos zones restent dans l'application du téléphone.
 
-**Vous aviez la version 1.7 ou plus ancienne de l'application ?** L'application séparée « Cartes de France (montre) » ne sert plus. Dans **Parcours montre**, ouvrez **Cartes** → **Cartes sur le téléphone** → **Reprendre les cartes** : rien n'est téléchargé à nouveau. Désinstallez ensuite l'ancienne avec le bouton qui apparaît.
-
 Si vous avez fabriqué la carte vous-même avec vos départements, ne mettez pas le fichier `OFFLINEMAP.PRG` de la version publiée par-dessus : il ne contient aucun département.
 
 ## Désinstaller
 
 - **Montre :** supprimez « Carte hors ligne » et « Pente » avec Garmin Express sur un ordinateur, ou avec l'application Connect IQ Store.
-- **Téléphone :** désinstallez « Parcours montre » et « Cartes de France (montre) » comme toute application.
+- **Téléphone :** désinstallez « Parcours montre » comme toute application.
 
 ## En cas de problème
 
