@@ -21,7 +21,7 @@
     <string name="full">La montre est pleine : elle garde en détail les zones les plus proches de vous.</string>
     <string name="speed">%1$.1f ko/s, environ %2$d min restantes</string>
     <string name="room">%1$.1f Mo libres</string>
-    <string name="removing">Suppression en cours</string>
+    <string name="removing">Retrait en attente</string>
     <string name="mb">Mo</string>
     <string name="noroom">Pas assez de place. Supprimez d’abord une autre zone.</string>
     <string name="nomaps">Installez d’abord l’application « Cartes de France (montre) », puis revenez ici. Vos parcours GPX fonctionnent déjà.</string>
@@ -86,7 +86,7 @@
     <string name="renameroute">Renommer le parcours</string>
     <string name="save">Enregistrer</string>
     <string name="removeroute">Supprimer « %1$s » ?</string>
-    <string name="removeactive">Il sera aussi retiré de la montre.</string>
+    <string name="removeactive">La montre le retirera quand vous ouvrirez l’activité près du téléphone, avant de la démarrer.</string>
     <string name="removeother">Il sera supprimé de ce téléphone.</string>
     <string name="removezone">Retirer la zone « %1$s » de la montre ?</string>
     <string name="opened">%1$s, détails affichés</string>
@@ -99,4 +99,5 @@
     <string name="nomaphere">Pas de carte hors ligne ici</string>
     <string name="used">%1$.1f Mo utilisés sur %2$.1f</string>
     <string name="nozones">Aucune zone pour le moment. Ajoutez-en une avant une sortie hors des cartes de la montre.</string>
+    <string name="removehelp">Pour retirer le parcours de la montre, ouvrez-y l’activité Course ou Randonnée sans la démarrer. Garmin Connect doit être connecté à la montre.</string>
 </resources>

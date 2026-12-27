@@ -317,7 +317,7 @@ public class MainActivity extends Activity {
             turnTo(ROUTES);
             pages[ROUTES].scrollTo(0, 0);
         }
-        showBanners(library.pending() || MapShop.get(this).pending());
+        showBanners(library.pending() || MapShop.get(this).pending(), library.removing());
         StringBuilder now = new StringBuilder().append(library.active());
         for (Library.Entry e : all) {
             now.append(' ').append(e.id).append(e.name);
@@ -347,8 +347,8 @@ public class MainActivity extends Activity {
 
     private String shownBanners = "";
 
-    private void showBanners(boolean pending) {
-        String now = WatchService.portTaken + " " + (reading > 0) + " " + pending;
+    private void showBanners(boolean pending, boolean removing) {
+        String now = WatchService.portTaken + " " + (reading > 0) + " " + pending + " " + removing;
         if (now.equals(shownBanners)) {
             return;
         }
@@ -356,6 +356,8 @@ public class MainActivity extends Activity {
         banners.removeAllViews();
         if (WatchService.portTaken) {
             banners.addView(banner(R.drawable.ic_watch, R.string.port), Ui.below(this, 14));
+        } else if (removing) {
+            banners.addView(banner(R.drawable.ic_watch, R.string.removehelp), Ui.below(this, 14));
         } else if (pending) {
             banners.addView(banner(R.drawable.ic_watch, R.string.help), Ui.below(this, 14));
         }
@@ -419,6 +421,9 @@ public class MainActivity extends Activity {
                     .setMessage(library.active() == e.id ? R.string.removeactive : R.string.removeother)
                     .setPositiveButton(R.string.remove, (d, w) -> {
                         library.remove(e.id);
+                        if (library.pending()) {
+                            WatchService.start(MainActivity.this);      // the watch has to hear of it
+                        }
                         show();
                     }).setNegativeButton(R.string.cancel, null).show();
         }

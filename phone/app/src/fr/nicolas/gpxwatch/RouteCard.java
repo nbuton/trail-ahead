@@ -89,8 +89,8 @@ final class RouteCard extends LinearLayout {
         state.setVisibility(active ? VISIBLE : GONE);
         if (active) {
             boolean done = !route.sentTo.isEmpty() && (!route.map || library.there(route, true)) && (!route.slope || !slopeKnown || library.there(route, false));
-            boolean none = !route.map && !route.slope;
-            state.setText(none ? c.getString(R.string.notthere) : done ? c.getString(R.string.sent) : waiting());
+            boolean none = !route.map && !route.slope, going = library.removing(route, true) || library.removing(route, false);
+            state.setText(none ? c.getString(going ? R.string.removing : R.string.notthere) : done ? c.getString(R.string.sent) : waiting());
             state.setTextColor(c.getColor(none ? R.color.quiet : done ? R.color.accent : R.color.wait));
         }
         if (mapState != null) {
@@ -107,7 +107,7 @@ final class RouteCard extends LinearLayout {
     private void describe(TextView t, boolean map) {
         Context c = getContext();
         boolean wanted = map ? route.map : route.slope, there = library.there(route, map);
-        t.setText(!wanted ? c.getString(R.string.notthere) : there ? c.getString(R.string.sent)
+        t.setText(!wanted ? c.getString(library.removing(route, map) ? R.string.removing : R.string.notthere) : there ? c.getString(R.string.sent)
                 : !map && !library.knows(false) ? c.getString(R.string.nofield) : waiting());
         t.setTextColor(c.getColor(wanted && there ? R.color.accent : R.color.quiet));
     }

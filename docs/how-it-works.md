@@ -18,7 +18,7 @@ The Forerunner 165 seems to allow only two custom screens in one activity (found
 2. Share a GPX to "Watch routes", choose one in the app, or draw one with gpx.studio in it.
 3. Open the activity on the watch and go to the map screen. It looks for a route about every 15 seconds, and once a minute during a run.
 
-The watch keeps one route: a new one replaces it. The switches in the app say whether the map, the slope screen or both get it.
+The watch keeps one route: a new one replaces it. The phone remembers what the watch keeps, so a deleted or unticked route goes there too, at the next contact before a run. The switches in the app say whether the map, the slope screen or both get it.
 The watch asks the app through Garmin Connect at http://127.0.0.1:22223, so nothing goes over the internet.
 `phone/tools/build.sh` builds the app; `phone/test/Fake.java` plays the phone for the watch simulator, started with `phone/test/run.sh`.
 Keep the key that you sign the app with: updates of the app need it.

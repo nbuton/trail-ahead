@@ -89,6 +89,9 @@ final class Library {
     private final File folder;
     private final List<Entry> entries = new ArrayList<Entry>();
     private final java.util.Set<String> apps = new java.util.TreeSet<String>();     // MAIN and SLOPE once they have called
+    private static final int SOON = 40000;      // ms; a call so soon after the last one means that no run is going on (the watch then asks only once a minute)
+    private final java.util.Map<String, Integer> held = new java.util.TreeMap<String, Integer>();    // the route that each app on the watch keeps, also one that is deleted here
+    private final java.util.Map<String, Long> told = new java.util.HashMap<String, Long>();          // when an app was told to delete its route
     private int active;                         // the route for the watch, or 0
     long lastCall;                              // when the watch last asked for something
 
@@ -132,6 +135,19 @@ final class Library {
         if (active == 0 && !entries.isEmpty() && !activeFile().exists()) {
             active = entries.get(0).id;         // saved by an older version, which sent them all
         }
+        try {
+            for (String s : new String(bytes(new FileInputStream(heldFile())), "UTF-8").split("\n")) {
+                if (s.matches("[a-z0-9-]{1,20} [0-9]{1,10}")) {
+                    held.put(s.split(" ")[0], (int) Long.parseLong(s.split(" ")[1]));
+                }
+            }
+        } catch (IOException e) {
+            for (Entry k : entries) {           // an older version only noted it with the routes
+                for (String app : k.sentTo) {
+                    held.put(app, k.id);
+                }
+            }
+        }
     }
 
     private File appsFile() {
@@ -140,6 +156,59 @@ final class Library {
 
     private File activeFile() {
         return new File(folder.getAbsoluteFile().getParentFile(), "active.txt");
+    }
+
+    private File heldFile() {
+        return new File(folder.getAbsoluteFile().getParentFile(), "watchhas.txt");
+    }
+
+    /** Notes which route an app on the watch keeps, or null for none. */
+    private void hold(String app, Integer id) {
+        told.remove(app);
+        if (id == null ? held.remove(app) == null : id.equals(held.put(app, id))) {
+            return;
+        }
+        StringBuilder text = new StringBuilder();
+        for (java.util.Map.Entry<String, Integer> e : held.entrySet()) {
+            text.append(e.getKey()).append(' ').append(e.getValue()).append('\n');
+        }
+        try {
+            FileOutputStream f = new FileOutputStream(heldFile());
+            try {
+                f.write(text.toString().getBytes("UTF-8"));
+            } finally {
+                f.close();
+            }
+        } catch (IOException e) {
+            android.util.Log.w("gpxwatch", e);  // it is known until the app is closed
+        }
+    }
+
+    /** True when an app on the watch keeps a route that is not meant for it any more. */
+    private boolean leftover(String app) {
+        Integer id = held.get(app);
+        Entry e = find(active);
+        return id != null && (e == null || e.id != id || !e.isFor(app));
+    }
+
+    /** True while the watch still has to delete a route, and no other one takes its place. */
+    synchronized boolean removing() {
+        for (String app : held.keySet()) {
+            if (leftover(app) && waiting(app) == null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The same for one route and the apps of a kind. */
+    synchronized boolean removing(Entry e, boolean map) {
+        for (String app : held.keySet()) {
+            if (slope(app) != map && held.get(app) == e.id && leftover(app)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** The route for the watch, or 0. */
@@ -289,8 +358,11 @@ final class Library {
         return knows(map);
     }
 
-    /** True while an app on the watch lacks a route that is for it. Before the first call, any new route counts. */
+    /** True while an app on the watch lacks a route that is for it, or has one to delete. Before the first call, any new route counts. */
     synchronized boolean pending() {
+        if (removing()) {
+            return true;
+        }
         for (String app : apps) {
             if (waiting(app) != null) {
                 return true;
@@ -330,6 +402,17 @@ final class Library {
                         ids.put(k.id);
                     }
                     o.put("routes", ids);
+                    if (leftover(app)) {
+                        // the watch deletes it now, except during a run; so only a second call soon after shows that it is gone
+                        Long before = told.get(app);
+                        if (before != null && lastCall - before < SOON) {
+                            hold(app, null);
+                        } else {
+                            told.put(app, lastCall);
+                        }
+                    }
+                } else {
+                    hold(app, null);            // these versions never delete a route
                 }
                 return (main ? o.put("maps", shop.wanted()) : o).toString();
             }
@@ -340,6 +423,9 @@ final class Library {
             if (path.equals("/block")) {
                 String text = shop.block(id, part, half);
                 return text == null ? null : new JSONObject().put("points", text).put("news", waiting(MAIN) != null || shop.hasNews()).toString().replace("\\/", "/");
+            }
+            if (path.equals("/done")) {
+                hold(app, id);                  // also when the route was deleted here while it was on its way
             }
             Entry e = find(id);
             if (e == null) {

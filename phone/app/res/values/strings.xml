@@ -21,7 +21,7 @@
     <string name="full">The watch is full: it keeps the areas nearest to you in detail.</string>
     <string name="speed">%1$.1f kB/s, about %2$d min left</string>
     <string name="room">%1$.1f MB free</string>
-    <string name="removing">Being removed</string>
+    <string name="removing">Waiting to be removed</string>
     <string name="mb">MB</string>
     <string name="noroom">There is not enough room for this one. Remove another area first.</string>
     <string name="nomaps">First install the app “Cartes de France (montre)”, then come back here. Your GPX routes already work.</string>
@@ -86,7 +86,7 @@
     <string name="renameroute">Rename the route</string>
     <string name="save">Save</string>
     <string name="removeroute">Remove “%1$s”?</string>
-    <string name="removeactive">It is also removed from the watch.</string>
+    <string name="removeactive">The watch removes it the next time you open the activity near the phone, before you start.</string>
     <string name="removeother">It is removed from this phone.</string>
     <string name="removezone">Remove the area “%1$s” from the watch?</string>
     <string name="opened">%1$s, details shown</string>
@@ -99,4 +99,5 @@
     <string name="nomaphere">No offline map here</string>
     <string name="used">%1$.1f MB used of %2$.1f</string>
     <string name="nozones">No areas yet. Add one before a trip outside the maps in the watch.</string>
+    <string name="removehelp">To remove the route from the watch, open the Run or Hike activity there without starting it. Garmin Connect must be connected to the watch.</string>
 </resources>
