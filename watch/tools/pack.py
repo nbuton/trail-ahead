@@ -160,6 +160,16 @@ def cut(job):
                 s=0
                 while s<len(u)-1: w=u[s:s+255]; out.append(((cx,cy),k,w.ravel().tolist())); s+=254
     return out
+def join(g,r):
+    """Joins areas less than 2r apart. It works square by square, as one large forest at once takes several times as long."""
+    S=1<<14; b=shapely.total_bounds(g); tree=shapely.STRtree(g); out=[]
+    for x in range(int(b[0])//S,int(b[2])//S+1):
+        for y in range(int(b[1])//S,int(b[3])//S+1):
+            q=(x*S-3*r,y*S-3*r,(x+1)*S+3*r,(y+1)*S+3*r); h=shapely.clip_by_rect(g[tree.query(box(*q))],*q); h=shapely.make_valid(h[~shapely.is_empty(h)])
+            if not len(h): continue
+            h=shapely.get_parts(shapely.disjoint_subset_union_all(shapely.buffer(h,r,quad_segs=1)))
+            out.append(shapely.clip_by_rect(shapely.buffer(h,-r,quad_segs=1),x*S,y*S,(x+1)*S,(y+1)*S))
+    return shapely.get_parts(np.concatenate(out))
 def level_jobs(F,L):
     st=(1<<LEVELS[L]["cell"])/GRID; by=collections.defaultdict(list)
     for k,g,lv in F:
@@ -170,7 +180,7 @@ def level_jobs(F,L):
         if k<=POLY:
             g=shapely.make_valid(g)
             if L: # join neighbouring areas, then drop small ones and small clearings
-                r=st*(1 if L==1 else 1.5); g=shapely.get_parts(shapely.buffer(shapely.get_parts(shapely.disjoint_subset_union_all(shapely.buffer(g,r,quad_segs=1))),-r,quad_segs=1))
+                g=join(g,st*(1 if L==1 else 1.5))
                 g=np.array([shapely.Polygon(p.exterior,[i for i in p.interiors if shapely.Polygon(i).area>(9*st)**2]) for p in shapely.get_parts(g) if shapely.get_type_id(p)==3],dtype=object)
             g=g[shapely.area(g)>((4 if L==0 else 6)*st)**2]
         elif L:
