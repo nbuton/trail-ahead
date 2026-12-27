@@ -103,7 +103,9 @@ Les réglages de la carte montrent aussi le nom du parcours chargé, sous **Parc
 
 **Sur la montre**, pour la carte : ouvrez les [réglages du champ](#8-tous-les-réglages) et appuyez sur **Parcours** jusqu'à voir **Aucun**. Le parcours reste dans la montre : appuyez encore pour le remettre. Il reste désactivé aussi pour les sorties suivantes, jusqu'à ce que vous le remettiez ou en envoyiez un autre.
 
-**Depuis le téléphone**, pour la carte et l'écran Pente : ouvrez le parcours dans l'application et décochez **Carte** et **Pente**. Dans les 5 minutes, ouvrez l'activité sur la montre sans la démarrer, téléphone à côté. Le parcours disparaît des deux écrans, l'un après l'autre. Faites-le avant de supprimer un parcours de l'application, sinon il peut rester sur la montre.
+**Depuis le téléphone**, pour la carte et l'écran Pente : ouvrez le parcours dans l'application et décochez **Carte** et **Pente**. Ouvrez ensuite l'activité sur la montre sans la démarrer, téléphone à côté. Le parcours disparaît des deux écrans, l'un après l'autre. **Supprimer** fait de même et efface aussi le parcours du téléphone.
+
+*Avec une application antérieure à la 1.6.1 :* ouvrez l'activité dans les 5 minutes, et décochez les deux cases avant de supprimer un parcours, sinon il peut rester sur la montre.
 
 ### Ce que vous voyez en chemin
 
@@ -188,7 +190,7 @@ Si l'application demande « Cartes de France (montre) », installez d'abord cett
 | **Agrandir** | Ouvre la carte en plein écran |
 | **Zone** | Crée une zone de carte le long de ce parcours |
 | **Renommer** | Change le nom, 24 caractères au maximum |
-| **Supprimer** | Supprime le parcours du téléphone. S'il est sur la montre, [désactivez-le d'abord](#désactiver-un-parcours) |
+| **Supprimer** | Supprime le parcours du téléphone, et [de la montre](#désactiver-un-parcours) s'il y est |
 
 Les cases et « Renvoyer » n'apparaissent que pour le parcours choisi pour la montre.
 
@@ -202,6 +204,7 @@ Les cases et « Renvoyer » n'apparaissent que pour le parcours choisi pour la m
 | **Envoi : 40 %** | Restez près de la montre |
 | **Sur la montre** | C'est fait |
 | **Non envoyé** | La case de cet écran est décochée |
+| **Retrait en attente** (dès la 1.6.1) | Ouvrez l'activité sur la montre sans la démarrer, et le parcours y sera retiré |
 | **Écran pas encore vu** | L'écran Pente n'a jamais contacté l'application : ouvrez-le sur la montre |
 
 L'application marche sans internet, sauf pour gpx.studio et le téléchargement de cartes. Les parcours vont du téléphone à la montre par Garmin Connect, sur le téléphone lui-même.

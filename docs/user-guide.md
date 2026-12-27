@@ -103,7 +103,9 @@ The settings of the map also show the name of the loaded route under **Route**. 
 
 **On the watch**, for the map: open the [settings of the field](#8-all-settings) and press **Route** until it says **None**. The route stays on the watch: press again to bring it back. It stays off for the next runs too, until you bring it back or send another route.
 
-**From the phone**, for the map and the slope screen: open the route in the app and untick **Map** and **Slope**. Within 5 minutes, open the activity on the watch without starting it, with the phone near. The route disappears from both screens in turn. Do this before you remove a route from the app, or it can stay on the watch.
+**From the phone**, for the map and the slope screen: open the route in the app and untick **Map** and **Slope**. Then open the activity on the watch without starting it, with the phone near. The route disappears from both screens in turn. **Remove** does the same and also deletes the route from the phone.
+
+*With an app older than 1.6.1:* open the activity within 5 minutes, and untick both boxes before you remove a route, or it can stay on the watch.
 
 ### What you see on the way
 
@@ -190,7 +192,7 @@ If the app asks for "Cartes de France (montre)", install that app first: it hold
 | **Enlarge** | Opens the map on the whole screen |
 | **Map area** | Makes a map area along this route |
 | **Rename** | Changes the name, up to 24 characters |
-| **Remove** | Deletes the route from the phone. If it is on the watch, [turn it off there](#turn-a-route-off) first |
+| **Remove** | Deletes the route from the phone, and [from the watch](#turn-a-route-off) if it is there |
 
 The boxes and "Send again" are there only for the route chosen for the watch.
 
@@ -204,6 +206,7 @@ The boxes and "Send again" are there only for the route chosen for the watch.
 | **Sending: 40 %** | Stay near the watch |
 | **On the watch** | Done |
 | **Not sent** | The box of this screen is off |
+| **Waiting to be removed** (from 1.6.1) | Open the activity on the watch without starting it, and the route is removed there |
 | **Not seen yet** | The slope screen has never contacted the app: open it on the watch |
 
 The app works without internet, except for gpx.studio and the download of maps. Routes go from the phone to the watch through Garmin Connect, on the phone itself.
