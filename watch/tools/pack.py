@@ -114,11 +114,6 @@ def load(d,contour):
                 n=int(shapely.length(p)//4500)
                 for j in range(n): q=shapely.line_interpolate_point(p,(j+.5)/n,normalized=True); T.append((L_HEIGHT,q.x,q.y,str(z),(0,0)))
     print("features",len(F),"labels",len(T),"contour step",step,flush=True); return F,T
-def lines(g):
-    for p in shapely.get_parts(g):
-        t=shapely.get_type_id(p)
-        if t==1: yield p
-        elif t>3: yield from lines(p)
 def polys(g,depth=0):
     """Polygons without holes and with at most 62 points, which is what the watch can fill."""
     for p in shapely.get_parts(g):
@@ -132,33 +127,54 @@ def polys(g,depth=0):
         else: v=x1-x0>y1-y0; m=(x0+x1)/2 if v else (y0+y1)/2
         for q in((box(x0,y0,m,y1),box(m,y0,x1,y1)) if v else (box(x0,y0,x1,m),box(x0,m,x1,y1))):
             yield from polys(shapely.intersection(p,q),depth+1)
-def in_cells(ge,cb,r):
-    """Yields (column, row, part) for the cells of the range r that a shape touches. Halving keeps a large forest from being cut whole for each cell."""
-    x0,y0,x1,y1=ge.bounds; i0,i1=max(r[0],int(x0)>>cb),min(r[1],int(x1)>>cb); j0,j1=max(r[2],int(y0)>>cb),min(r[3],int(y1)>>cb)
-    if i0>=i1 and j0>=j1: yield i0,j0,ge; return
-    v=i1-i0>=j1-j0
-    if v: m=(i0+i1+1)//2<<cb; parts=(box(x0-1,y0-1,m,y1+1),(i0,(m>>cb)-1,j0,j1)),(box(m,y0-1,x1+1,y1+1),(m>>cb,i1,j0,j1))
-    else: m=(j0+j1+1)//2<<cb; parts=(box(x0-1,y0-1,x1+1,m),(i0,i1,j0,(m>>cb)-1)),(box(x0-1,m,x1+1,y1+1),(i0,i1,m>>cb,j1))
-    for side,q in parts:
-        try: g=shapely.intersection(ge,side)
-        except shapely.errors.GEOSException: g=shapely.intersection(shapely.make_valid(ge),side)
-        if not g.is_empty: yield from in_cells(g,cb,q)
+def in_cells(g,cb):
+    """Cuts shapes along the cells they touch; returns the parts with their columns and rows, in the order of the shapes. Halving keeps a large
+    forest from being cut whole for each cell. All shapes are halved together, as one call per shape spends most of its time in Python."""
+    g=np.asarray(g,dtype=object); order=np.arange(len(g),dtype=float); half=.5; r=np.tile(np.array([0,1<<25,0,1<<25]),(len(g),1)); done=[]
+    while len(g):
+        b=shapely.bounds(g); t=b.astype(np.int64)>>cb
+        r=np.stack([np.maximum(r[:,0],t[:,0]),np.minimum(r[:,1],t[:,2]),np.maximum(r[:,2],t[:,1]),np.minimum(r[:,3],t[:,3])],1)
+        w,h=r[:,1]-r[:,0],r[:,3]-r[:,2]; one=(w<=0)&(h<=0); done.append((g[one],r[one,0],r[one,2],order[one]))
+        g,b,r,order,v=g[~one],b[~one],r[~one],order[~one],(w>=h)[~one]
+        if not len(g): break
+        m=np.where(v,r[:,0]+r[:,1]+1,r[:,2]+r[:,3]+1)//2; edge=m<<cb; x0,y0,x1,y1=(b+[-1,-1,1,1]).T
+        first=shapely.box(x0,y0,np.where(v,edge,x1),np.where(v,y1,edge)); second=shapely.box(np.where(v,edge,x0),np.where(v,y0,edge),x1,y1)
+        r1,r2=r.copy(),r.copy(); r1[v,1]=m[v]-1; r1[~v,3]=m[~v]-1; r2[v,0]=m[v]; r2[~v,2]=m[~v]
+        g=np.concatenate([clip(g,first),clip(g,second)]); r=np.concatenate([r1,r2]); order=np.concatenate([order,order+half]); half/=2
+        ok=~shapely.is_empty(g); g,r,order=g[ok],r[ok],order[ok]
+    g,x,y,order=(np.concatenate(q) for q in zip(*done)); i=np.argsort(order,kind="stable"); return g[i],x[i],y[i]
+def clip(g,sides):
+    try: return shapely.intersection(g,sides)
+    except shapely.errors.GEOSException: pass
+    out=np.empty(len(g),dtype=object)
+    for i,(a,b) in enumerate(zip(g,sides)):
+        try: out[i]=shapely.intersection(a,b)
+        except shapely.errors.GEOSException: out[i]=shapely.intersection(shapely.make_valid(a),b)
+    return out
 def cut(job):
     """Cut some features of one kind into cells; returns (cell, kind, points)."""
-    L,k,gs=job; cb=LEVELS[L]["cell"]; size=1<<cb; st=size/GRID; out=[]
-    for ge in gs:
-        for cx,cy,q in in_cells(ge,cb,(0,1<<25,0,1<<25)):
-            X,Y=cx<<cb,cy<<cb
-            for p in (polys(q) if k<=POLY else lines(q)):
-                a=shapely.get_coordinates(p.exterior)[:-1] if k<=POLY else shapely.get_coordinates(p)
-                u=np.clip(np.rint((a-[X,Y])/st),0,GRID).astype(int)
-                u=u[np.r_[True,(np.diff(u.astype(int),axis=0)!=0).any(1)]]
-                if len(u)<(3 if k<=POLY else 2): continue
-                if k<=POLY:
-                    w=u; ar=abs(np.dot(w[:,0],np.roll(w[:,1],1))-np.dot(w[:,1],np.roll(w[:,0],1)))/2
-                    if ar<6: continue
-                s=0
-                while s<len(u)-1: w=u[s:s+255]; out.append(((cx,cy),k,w.ravel().tolist())); s+=254
+    L,k,gs=job; cb=LEVELS[L]["cell"]; st=(1<<cb)/GRID; g,cx,cy=in_cells(gs,cb); area=k<=POLY
+    while True:
+        g,i=shapely.get_parts(g,return_index=True); cx,cy=cx[i],cy[i]; t=shapely.get_type_id(g)
+        if not (t>3).any(): break
+    ok=(t==3)&(shapely.area(g)>0) if area else t==1; g,cx,cy=g[ok],cx[ok],cy[ok]
+    if area:
+        hard=(shapely.get_num_interior_rings(g)>0)|(shapely.get_num_coordinates(g)>62)
+        if hard.any():
+            q=[list(polys(p)) if h else [p] for p,h in zip(g,hard)]; i=np.repeat(np.arange(len(g)),[len(p) for p in q])
+            g=np.array([p for l in q for p in l],dtype=object); cx,cy=cx[i],cy[i]
+    if not len(g): return []
+    a,i=shapely.get_coordinates(g,return_index=True)
+    if area: ok=np.r_[i[1:]==i[:-1],False]; a,i=a[ok],i[ok]       # without the closing point
+    u=np.clip(np.rint((a-np.stack([cx<<cb,cy<<cb],1)[i])/st),0,GRID).astype(int)
+    ok=np.r_[True,(i[1:]!=i[:-1])|(u[1:]!=u[:-1]).any(1)]; u,i=u[ok],i[ok]
+    n=np.bincount(i,minlength=len(g)); end=np.cumsum(n); start=end-n; good=n>=(3 if area else 2)
+    if area:
+        nx=np.arange(1,len(u)+1); nx[end[n>0]-1]=start[n>0]; w=u[nx]
+        good&=np.abs(np.bincount(i,u[:,0]*w[:,1]-u[:,1]*w[:,0],minlength=len(g)))/2>=6
+    out=[]; flat=u.ravel().tolist()
+    for x,y,s,e in zip(cx[good].tolist(),cy[good].tolist(),start[good].tolist(),end[good].tolist()):
+        while s<e-1: out.append(((x,y),k,flat[2*s:2*min(s+255,e)])); s+=254
     return out
 def join(g,r):
     """Joins areas less than 2r apart. It works square by square, as one large forest at once takes several times as long."""
