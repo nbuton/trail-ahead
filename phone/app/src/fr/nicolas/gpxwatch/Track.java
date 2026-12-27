@@ -7,8 +7,15 @@ final class Track {
     final double left, top, right, bottom, length, low, high;
 
     Track(Library.Entry e) {
-        byte[] b = e.points;
-        int n = b.length / Route.POINT, scale = e.about.optInt("s", 1), unit = e.about.optInt("u", 1), x0 = e.about.optInt("x0"), y0 = e.about.optInt("y0");
+        this(e.points, e.about.optInt("s", 1), e.about.optInt("u", 1), e.about.optInt("x0"), e.about.optInt("y0"));
+    }
+
+    Track(Route r) {
+        this(r.points, r.scale, r.unit, r.x0, r.y0);
+    }
+
+    private Track(byte[] b, int scale, int unit, int x0, int y0) {
+        int n = b.length / Route.POINT;
         x = new double[n];
         y = new double[n];
         at = new double[n];

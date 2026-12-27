@@ -20,7 +20,18 @@ final class Ways {
     /** One way inside a cell. */
     static final class Way {
         final double[] x, y;
-        Way(double[] x, double[] y) { this.x = x; this.y = y; }
+        private double left = 1e12, top = 1e12, right = -1e12, bottom = -1e12;
+
+        Way(double[] x, double[] y) {
+            this.x = x;
+            this.y = y;
+            for (int i = 0; i < x.length; i++) {
+                left = Math.min(left, x[i]);
+                right = Math.max(right, x[i]);
+                top = Math.min(top, y[i]);
+                bottom = Math.max(bottom, y[i]);
+            }
+        }
     }
 
     private final Map<Long, List<Way>> cells = new HashMap<Long, List<Way>>();
@@ -121,14 +132,17 @@ final class Ways {
         return cells.containsKey(key(cx, cy));
     }
 
-    /** The ways of the cells within a distance of a place. */
+    /** The ways that may come within a distance of a place. */
     List<Way> near(double x, double y, double units) {
         List<Way> l = new ArrayList<Way>();
         for (int i = (int) (x - units) >> CELL; i <= (int) (x + units) >> CELL; i++) {
             for (int j = (int) (y - units) >> CELL; j <= (int) (y + units) >> CELL; j++) {
                 List<Way> c = cells.get(key(i, j));
-                if (c != null) {
-                    l.addAll(c);
+                for (int k = 0; c != null && k < c.size(); k++) {
+                    Way w = c.get(k);
+                    if (w.left <= x + units && w.right >= x - units && w.top <= y + units && w.bottom >= y - units) {
+                        l.add(w);
+                    }
                 }
             }
         }

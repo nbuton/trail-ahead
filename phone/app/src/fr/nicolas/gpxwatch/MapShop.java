@@ -86,6 +86,7 @@ final class MapShop {
     private final List<Zone> zones = new ArrayList<Zone>();
     private final List<String> cable = new ArrayList<String>();
     private String known = "";      // the maps found last time
+    private final java.util.Map<String, java.lang.ref.SoftReference<MapData>> data = new java.util.HashMap<String, java.lang.ref.SoftReference<MapData>>();   // by code
     private Area open;              // the area whose header is in memory
     private JSONObject header;
     private long[] starts;
@@ -204,6 +205,9 @@ final class MapShop {
             }
             areas.clear();
             zones.clear();
+            synchronized (data) {
+                data.clear();
+            }
             open = null;
             areas.addAll(found);
             JSONArray l = new JSONArray(store.getString("zones", "[]"));
@@ -648,10 +652,23 @@ final class MapShop {
         List<MapData> l = new ArrayList<MapData>();
         for (Area a : areas) {
             if (a.south < north && a.north > south && a.west < east && a.east > west) {
-                l.add(new MapData(files.open(a.code + ".geo")));
+                l.add(data(a));
             }
         }
         return l;
+    }
+
+    /** Junctions and heights of a map; kept as long as there is memory for them. */
+    MapData data(Area a) throws IOException {
+        synchronized (data) {
+            java.lang.ref.SoftReference<MapData> kept = data.get(a.code);
+            MapData d = kept == null ? null : kept.get();
+            if (d == null) {
+                d = new MapData(files.open(a.code + ".geo"));
+                data.put(a.code, new java.lang.ref.SoftReference<MapData>(d));
+            }
+            return d;
+        }
     }
 
     /** Takes the watch's report: id.version.percent of each map, and "full" when it has no room. */

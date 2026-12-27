@@ -1,0 +1,23 @@
+package fr.nicolas.gpxwatch;
+import java.awt.*; import java.awt.image.*; import java.io.*; import java.util.*; import java.util.List;
+/** Ways on foot between places: "Find out.png 49.41,2.82 49.35,2.90 [short]" draws one; "Find 49.41,2.82 25 40" tries 40 pairs of junctions within 25 km. */
+public class Find {
+  static final MapShop shop=MapShop.get(new android.content.Context()); static final Cells cells=new Cells(shop); static final Router router=new Router(shop,cells);
+  static double[] place(String s){ String[] p=s.split(","); return new double[]{Double.parseDouble(p[0]),Double.parseDouble(p[1])}; }
+  static double metres(double[] a,double[] b){ double q=Math.cos(Math.toRadians((a[0]+b[0])/2)); return 111195*Math.hypot(a[0]-b[0],(a[1]-b[1])*q); }
+  static double length(List<double[]> l){ double d=0; for(int i=1;i<l.size();i++) d+=metres(l.get(i-1),l.get(i)); return d; }
+  static double jump(List<double[]> l){ double d=0; for(int i=1;i<l.size();i++) d=Math.max(d,metres(l.get(i-1),l.get(i))); return d; }
+  public static void main(String[] a) throws Exception { if(a[0].endsWith(".png")) draw(a); else many(a); }
+  static void draw(String[] a) throws Exception { double[] s=place(a[1]),t=place(a[2]); long at=System.currentTimeMillis(); List<double[]> l=router.find(s[0],s[1],t[0],t[1],a.length<4);
+    long ms=System.currentTimeMillis()-at; at=System.currentTimeMillis(); Route r=Route.planned("x",l,shop);
+    System.out.printf("%.0f m, straight %.0f m, %d points, longest step %.0f m, %d ms; prepared: %d m, +%d m, %d ms, forks %d bytes%n",length(l),metres(s,t),l.size(),jump(l),ms,r.length,r.up,System.currentTimeMillis()-at,r.forks.length);
+    double left=1e12,top=1e12,right=0,bottom=0; for(double[] p:l){ double x=MapShop.x(p[1]),y=MapShop.y(p[0]); left=Math.min(left,x); right=Math.max(right,x); top=Math.min(top,y); bottom=Math.max(bottom,y); }
+    double m=.08*Math.max(right-left,bottom-top)+100; left-=m; top-=m; right+=m; bottom+=m; int W=1100; double k=W/Math.max(right-left,bottom-top); BufferedImage im=new BufferedImage(W,W,1); Graphics2D g=im.createGraphics(); g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON); g.setColor(Color.WHITE); g.fillRect(0,0,W,W);
+    for(int pass=0;pass<2;pass++) for(Cells.Cell c:cells.in(0,left,top,right,bottom)) for(int i=0;c.kinds!=null&&i<c.kinds.length;i++){ int kind=c.kinds[i]; if(pass==0?kind!=7&&kind!=4:kind<11) continue; short[] p=c.points[i]; int n=p.length/2; int[] x=new int[n],y=new int[n]; for(int j=0;j<n;j++){ x[j]=(int)((c.x+p[2*j]*c.size/510-left)*k); y[j]=(int)((c.y+p[2*j+1]*c.size/510-top)*k); }
+      g.setColor(kind==7||kind==11?new Color(140,190,240):kind==4?new Color(215,235,205):kind==12?Color.BLACK:kind<16?new Color(190,120,60):kind<18?new Color(170,170,170):kind==21?new Color(200,60,60):new Color(240,170,60)); g.setStroke(new BasicStroke(kind<16?1:kind<18?1.3f:2.4f)); if(pass==0) g.fillPolygon(x,y,n); else g.drawPolyline(x,y,n); }
+    g.setColor(new Color(180,0,220,170)); g.setStroke(new BasicStroke(5)); for(int i=1;i<l.size();i++) g.drawLine((int)((MapShop.x(l.get(i-1)[1])-left)*k),(int)((MapShop.y(l.get(i-1)[0])-top)*k),(int)((MapShop.x(l.get(i)[1])-left)*k),(int)((MapShop.y(l.get(i)[0])-top)*k));
+    g.setColor(Color.BLUE); for(double[] p:new double[][]{s,t}) g.fillOval((int)((MapShop.x(p[1])-left)*k)-6,(int)((MapShop.y(p[0])-top)*k)-6,12,12); javax.imageio.ImageIO.write(im,"png",new File(a[0])); }
+  static void many(String[] a) throws Exception { double[] c=place(a[0]); double far=Double.parseDouble(a[1])*1000; int n=Integer.parseInt(a[2]); List<double[]> js=new ArrayList<>(); double d=far/111195,q=d/Math.cos(Math.toRadians(c[0])); for(MapData m:shop.dataFor(c[0]-d,c[1]-q,c[0]+d,c[1]+q)) for(int i=0;i<m.lat.length;i++){ double[] p={m.lat[i],m.lon[i]}; if(metres(p,c)<far) js.add(p); }
+    Random r=new Random(5); int none=0; List<Double> ratio=new ArrayList<>(); long most=0,sum=0; for(int i=0;i<n;i++){ double[] s=js.get(r.nextInt(js.size())),t=js.get(r.nextInt(js.size())); long at=System.nanoTime(); try{ List<double[]> l=router.find(s[0],s[1],t[0],t[1],false); double w=length(l)/Math.max(1,metres(s,t)); ratio.add(w); if(w>1.8||jump(l)>800) System.out.printf("  ratio %.2f, %.0f m straight, jump %.0f: %.5f,%.5f %.5f,%.5f%n",w,metres(s,t),jump(l),s[0],s[1],t[0],t[1]); }catch(Router.NoWay e){ none++; System.out.printf("  none: %.5f,%.5f %.5f,%.5f%n",s[0],s[1],t[0],t[1]); } long ms=(System.nanoTime()-at)/1000000; most=Math.max(most,ms); sum+=ms; }
+    Collections.sort(ratio); System.out.printf("%d pairs, %d without a way, ratio median %.2f, 90%% %.2f, most %.2f; ms mean %d most %d%n",n,none,ratio.get(ratio.size()/2),ratio.get(ratio.size()*9/10),ratio.get(ratio.size()-1),sum/n,most); }
+}

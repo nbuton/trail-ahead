@@ -20,6 +20,7 @@ final class Cells {
     private static final int KEEP = 6000000;        // numbers in memory, 2 bytes each
 
     static final class Cell {
+        int map;                                    // which map it comes from; along a border two of them have the same place
         double x, y, size;                          // left, top and width in map units
         int[] kinds;                                // of the shapes, in drawing order
         short[][] points;                           // x, y, x, y ... of each, 0 to 510 across the cell
@@ -123,6 +124,7 @@ final class Cells {
                 for (int[] want : e.getValue()) {
                     Integer from = where.get(want[0]);
                     Cell c = from == null ? new Cell() : unpack(b, from, want[1], want[2], bits);   // a place without anything is remembered too
+                    c.map = p.number;
                     cells.put(id(p, level, want[0]), c);
                     c.numbers += 32;
                     numbers += c.numbers;

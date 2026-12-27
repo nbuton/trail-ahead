@@ -37,17 +37,21 @@ final class Route {
             throw new IOException(e);
         }
         List<double[]> raw = g.track.size() > 0 ? g.track : g.route;
+        return planned(g.name == null || g.name.trim().isEmpty() ? fileName.replaceAll("(?i)\\.gpx$", "") : g.name, raw, shop);
+    }
+
+    /** A route from points {latitude, longitude, height}; without heights (NaN) they come from the maps. */
+    static Route planned(String name, List<double[]> points, MapShop shop) throws IOException {
         List<double[]> p = new ArrayList<double[]>();
-        for (double[] v : raw) {
+        for (double[] v : points) {
             double[] last = p.isEmpty() ? null : p.get(p.size() - 1);
             if (last == null || last[0] != v[0] || last[1] != v[1]) {
                 p.add(v);
             }
         }
         if (p.size() < 2) {
-            throw new IOException("No route in this file");
+            throw new IOException("No route here");
         }
-        String name = g.name == null || g.name.trim().isEmpty() ? fileName.replaceAll("(?i)\\.gpx$", "") : g.name;
         Route r = new Route();
         r.name = shortName(name);
         double south = 90, north = -90, west = 180, east = -180;

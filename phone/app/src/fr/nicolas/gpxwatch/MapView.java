@@ -22,7 +22,7 @@ import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** A route on the offline map. Still in the list; with moving and zooming on its own screen. */
+/** A route on the offline map. Still in the list; with moving and zooming on its own screen, and where a route is planned. */
 final class MapView extends View {
     private static final double CLOSEST = .25, FARTHEST = 1500;     // map units per dp
     private static final float MORE = 1.3f;     // the drawn map is larger than the screen, so that moving shows no empty edge at once
@@ -38,7 +38,14 @@ final class MapView extends View {
         boolean known;                          // there is a map here
     }
 
-    private final Track track;
+    /** Hears of a tap on the map. */
+    interface Tap {
+        void at(double lat, double lon);
+    }
+
+    private Track track;                        // null while a route is planned and there is none yet
+    private Tap tap;
+    private double[] start, end;                // chosen places without a route, in map units, or null
     private final int id;
     private final boolean moves;
     private final float dp;
@@ -67,10 +74,7 @@ final class MapView extends View {
         id = e.id;
         dp = getResources().getDisplayMetrics().density;
         night = Ui.night(c);
-        for (int i = 0; i < track.x.length; i++) {
-            float px = (float) (track.x[i] - track.left), py = (float) (track.y[i] - track.top);
-            if (i == 0) { shape.moveTo(px, py); } else { shape.lineTo(px, py); }
-        }
+        trace();
         setContentDescription(e.name);
         pad(20, 20, 20, 20);
         if (moves) {
@@ -78,7 +82,47 @@ final class MapView extends View {
         }
     }
 
-    private static synchronized Cells cells(Context c) {
+    /** A map to plan a route on, around a place at first. */
+    MapView(Context c, double lat, double lon, Tap tap) {
+        super(c);
+        this.tap = tap;
+        moves = true;
+        id = 0;
+        dp = getResources().getDisplayMetrics().density;
+        night = Ui.night(c);
+        setContentDescription(c.getString(R.string.planmap));
+        listen(c);
+        look(lat, lon);
+    }
+
+    /** Moves to a place, with the streets around it. */
+    void look(double lat, double lon) {
+        x = MapShop.x(lon);
+        y = MapShop.y(lat);
+        scale = 12 / dp;
+        moved = true;
+        request();
+        invalidate();
+    }
+
+    /** The chosen places {latitude, longitude}, and the route between them; each can be null. */
+    void plan(double[] from, double[] to, Track route) {
+        start = from == null ? null : new double[] {MapShop.x(from[1]), MapShop.y(from[0])};
+        end = to == null ? null : new double[] {MapShop.x(to[1]), MapShop.y(to[0])};
+        track = route;
+        trace();
+        invalidate();
+    }
+
+    private void trace() {
+        shape.rewind();
+        for (int i = 0; track != null && i < track.x.length; i++) {
+            float px = (float) (track.x[i] - track.left), py = (float) (track.y[i] - track.top);
+            if (i == 0) { shape.moveTo(px, py); } else { shape.lineTo(px, py); }
+        }
+    }
+
+    static synchronized Cells cells(Context c) {
         if (cells == null) {
             cells = new Cells(MapShop.get(c));
         }
@@ -99,7 +143,7 @@ final class MapView extends View {
     /** Shows the whole route. */
     void fit() {
         double w = getWidth() - padLeft - padRight, h = getHeight() - padTop - padBottom;
-        if (w <= 0 || h <= 0) {
+        if (w <= 0 || h <= 0 || track == null) {
             return;
         }
         moved = false;
@@ -234,7 +278,15 @@ final class MapView extends View {
             matrix.postTranslate(screenX(picture.x) - picture.image.getWidth() * k / 2, screenY(picture.y) - picture.image.getHeight() * k / 2);
             canvas.drawBitmap(picture.image, matrix, paint);
         }
-        drawRoute(canvas);
+        if (track != null) {
+            drawRoute(canvas);
+        }
+        if (end != null) {
+            dot(canvas, screenX(end[0]), screenY(end[1]), 9, 0xFFD32F2F);
+        }
+        if (start != null) {
+            dot(canvas, screenX(start[0]), screenY(start[1]), 9, 0xFF2E9E4F);
+        }
         drawNotes(canvas);
     }
 
@@ -379,6 +431,13 @@ final class MapView extends View {
                 flingX = flingY = 0;
                 scroller.fling(0, 0, (int) -vx, (int) -vy, -100000, 100000, -100000, 100000);
                 postInvalidateOnAnimation();
+                return true;
+            }
+
+            @Override public boolean onSingleTapConfirmed(MotionEvent e) {
+                if (tap != null) {
+                    tap.at(MapShop.lat(y + (e.getY() - getHeight() / 2f) * scale), MapShop.lon(x + (e.getX() - getWidth() / 2f) * scale));
+                }
                 return true;
             }
 

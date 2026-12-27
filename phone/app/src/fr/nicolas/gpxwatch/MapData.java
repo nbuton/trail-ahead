@@ -4,6 +4,8 @@ import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.ByteBuffer;
+import java.nio.FloatBuffer;
 
 /** Path junctions and coarse heights of the installed map, written by tools/pack.py --out. */
 final class MapData {
@@ -24,14 +26,17 @@ final class MapData {
             dy = d.readDouble();
             lon = new float[n];
             lat = new float[n];
+            byte[] b = new byte[8 * n];             // at once: number by number takes seconds in a city
+            d.readFully(b);
+            FloatBuffer f = ByteBuffer.wrap(b).asFloatBuffer();
             for (int i = 0; i < n; i++) {
-                lon[i] = d.readFloat();
-                lat[i] = d.readFloat();
+                lon[i] = f.get(2 * i);
+                lat[i] = f.get(2 * i + 1);
             }
             heights = new short[rows * columns];
-            for (int i = 0; i < heights.length; i++) {
-                heights[i] = d.readShort();
-            }
+            b = new byte[2 * heights.length];
+            d.readFully(b);
+            ByteBuffer.wrap(b).asShortBuffer().get(heights);
         } finally {
             d.close();
         }
@@ -60,7 +65,8 @@ final class MapData {
         return !Double.isNaN(height(la, lo)) && junctionNear(la, lo, 3000);
     }
 
-    private int firstFrom(double la) {
+    /** The number of the first junction at this latitude or north of it. */
+    int firstFrom(double la) {
         int a = 0, b = lat.length;
         while (a < b) {
             int m = (a + b) >>> 1;

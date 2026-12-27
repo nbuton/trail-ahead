@@ -5,5 +5,5 @@ set -e
 cd "$(dirname "$0")/.."
 S=app/src/fr/nicolas/gpxwatch
 mkdir -p build/test
-javac -nowarn -encoding UTF-8 -Xlint:-options -source 8 -target 8 -cp "$JSON_JAR" -d build/test $(find test/shim -name '*.java') $S/{Route,Library,MapShop,MapData,Places,Ways,Forks,Countries}.java test/*.java
+javac -nowarn -encoding UTF-8 -Xlint:-options -source 8 -target 8 -cp "$JSON_JAR" -d build/test $(find test/shim -name '*.java') $S/{Route,Library,MapShop,MapData,Places,Ways,Forks,Countries,Cells,Router}.java test/*.java
 exec java -Dfile.encoding=UTF-8 -cp "build/test:$JSON_JAR" fr.nicolas.gpxwatch."$@"

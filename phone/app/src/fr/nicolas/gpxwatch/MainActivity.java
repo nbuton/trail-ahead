@@ -9,18 +9,13 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.database.Cursor;
-import android.location.Location;
-import android.location.LocationListener;
-import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.OpenableColumns;
-import android.text.Editable;
 import android.text.InputFilter;
-import android.text.TextWatcher;
 import android.text.format.DateUtils;
 import android.transition.AutoTransition;
 import android.transition.TransitionManager;
@@ -48,7 +43,6 @@ import org.json.JSONException;
 /** Two pages: the routes and whether the watch has them, and the zones of the map on the watch. Takes GPX files too. */
 public class MainActivity extends Activity {
     private static final int CHOOSE = 1;
-    private static final int LOCATE = 1;
     private static final int[] DISTANCES = {5, 10, 15, 20, 25, 30, 40};  // km around a point
     private static final int[] MARGINS = {1, 2, 3, 5, 10, 15, 20};      // km on both sides of a route
     private static final int LARGEST = 40 * 1000 * 1000;    // bytes
@@ -76,8 +70,7 @@ public class MainActivity extends Activity {
     private String shownMaps = "";
     private String shown = "";
     private int reading;
-    private AlertDialog search;         // open while a place is chosen
-    private static Places places;       // read when first needed
+    private final Here here = new Here(this);
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -181,8 +174,8 @@ public class MainActivity extends Activity {
     /** Asks what to add to the page that is shown. */
     private void add() {
         if (page == ROUTES) {
-            Ui.sheet(this, R.string.addroute, new int[][] {{R.drawable.ic_file, R.string.choose, R.string.chooseabout}, {R.drawable.ic_edit, R.string.studio, R.string.studioabout}},
-                    this::chooseFile, () -> startActivity(new Intent(this, StudioActivity.class)));
+            Ui.sheet(this, R.string.addroute, new int[][] {{R.drawable.ic_route, R.string.plan, R.string.planabout}, {R.drawable.ic_file, R.string.choose, R.string.chooseabout},
+                    {R.drawable.ic_edit, R.string.studio, R.string.studioabout}}, () -> startActivity(new Intent(this, PlanActivity.class)), this::chooseFile, () -> startActivity(new Intent(this, StudioActivity.class)));
         } else if (!MapShop.get(this).installed()) {
             Ui.sheet(this, R.string.addzone, new int[][] {{R.drawable.ic_download, R.string.countries, R.string.countriesabout}}, this::showCountries);
         } else {
@@ -710,128 +703,21 @@ public class MainActivity extends Activity {
 
     /** Asks for the middle of a zone: a town, coordinates or where the phone is. */
     private void choosePlace() {
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(20), dp(12), dp(20), 0);
-        final EditText input = new EditText(this);
-        input.setHint(R.string.place);
-        input.setSingleLine(true);
-        box.addView(input);
-        box.addView(Ui.button(this, R.drawable.ic_here, R.string.here, false, v -> locate(true)), Ui.below(this, 10));
-        final LinearLayout found = new LinearLayout(this);
-        found.setOrientation(LinearLayout.VERTICAL);
-        box.addView(found);
-        ScrollView scroll = new ScrollView(this);
-        scroll.addView(box);
-        input.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
-            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
-            @Override public void afterTextChanged(Editable s) {
-                found.removeAllViews();
-                if (places == null) {
-                    return;                 // still being read; the text is looked up again afterwards
-                }
-                for (final Places.Place p : places.find(s.toString(), 8)) {
-                    TextView t = Ui.text(MainActivity.this, p.department == null ? p.name : p.name + " (" + p.department + ")", 17, R.color.ink, false);
-                    t.setPadding(dp(4), dp(11), dp(4), dp(11));
-                    t.setBackground(Ui.touchable(MainActivity.this, 0, 10));
-                    t.setOnClickListener(new View.OnClickListener() {
-                        @Override public void onClick(View v) {
-                            chooseDistance(p.name, new double[] {p.lat}, new double[] {p.lon});
-                        }
-                    });
-                    found.addView(t);
-                }
-            }
-        });
-        search = new AlertDialog.Builder(this).setTitle(R.string.zone).setView(scroll).setNegativeButton(R.string.cancel, null).show();
-        if (places == null) {
-            new Thread(new Runnable() {
-                @Override public void run() {
-                    try {
-                        final Places p = new Places(getAssets().open("places.txt"));
-                        handler.post(new Runnable() {
-                            @Override public void run() {
-                                places = p;
-                                input.setText(input.getText());
-                                input.setSelection(input.length());
-                            }
-                        });
-                    } catch (IOException e) {
-                        Log.w("gpxwatch", e);
-                    }
-                }
-            }).start();
-        }
-    }
-
-    /** Finds out where the phone is, after asking for permission if it may still be asked for. */
-    private void locate(boolean ask) {
-        boolean fine = checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
-        if (!fine && checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            if (ask) {
-                requestPermissions(new String[] {Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, LOCATE);
-            } else {
+        PlaceSearch.show(this, R.string.zone, () -> here.find(10, l -> {
+            if (l == null) {
                 Toast.makeText(this, R.string.nohere, Toast.LENGTH_LONG).show();
+            } else {
+                chooseDistance(getString(R.string.herename), new double[] {l.getLatitude()}, new double[] {l.getLongitude()});
             }
-            return;
-        }
-        final LocationManager m = (LocationManager) getSystemService(LOCATION_SERVICE);
-        Location best = null;
-        for (String p : m.getProviders(true)) {
-            Location l = m.getLastKnownLocation(p);
-            if (l != null && (best == null || l.getTime() > best.getTime())) {
-                best = l;
-            }
-        }
-        if (best != null && System.currentTimeMillis() - best.getTime() < 10 * 60 * 1000) {
-            chooseDistance(getString(R.string.herename), new double[] {best.getLatitude()}, new double[] {best.getLongitude()});
-            return;
-        }
-        List<String> on = m.getProviders(true);
-        String provider = on.contains(LocationManager.NETWORK_PROVIDER) ? LocationManager.NETWORK_PROVIDER
-                : fine && on.contains(LocationManager.GPS_PROVIDER) ? LocationManager.GPS_PROVIDER : null;
-        if (provider == null) {
-            Toast.makeText(this, R.string.nohere, Toast.LENGTH_LONG).show();
-            return;
-        }
-        final boolean[] done = {false};
-        final LocationListener listener = new LocationListener() {
-            @Override public void onLocationChanged(Location l) {
-                m.removeUpdates(this);
-                if (!done[0] && !isDestroyed()) {
-                    done[0] = true;
-                    chooseDistance(getString(R.string.herename), new double[] {l.getLatitude()}, new double[] {l.getLongitude()});
-                }
-            }
-            @Override public void onProviderEnabled(String p) { }
-            @Override public void onProviderDisabled(String p) { }
-            @Override public void onStatusChanged(String p, int status, Bundle extras) { }
-        };
-        m.requestLocationUpdates(provider, 0, 0, listener, Looper.getMainLooper());
-        handler.postDelayed(new Runnable() {
-            @Override public void run() {
-                m.removeUpdates(listener);
-                if (!done[0] && !isDestroyed()) {
-                    done[0] = true;
-                    Toast.makeText(MainActivity.this, R.string.nohere, Toast.LENGTH_LONG).show();
-                }
-            }
-        }, 20000);
+        }), null, p -> chooseDistance(p.name, new double[] {p.lat}, new double[] {p.lon}));
     }
 
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
-        if (request == LOCATE) {
-            locate(false);
-        }
+        here.answered(request);
     }
 
     /** Shows how large the zone would be for some distances, and adds the one that is tapped. */
     private void chooseDistance(final String name, final double[] lat, final double[] lon) {
-        if (search != null) {
-            search.dismiss();
-            search = null;
-        }
         Toast.makeText(this, R.string.measuring, Toast.LENGTH_SHORT).show();
         final MapShop shop = MapShop.get(this);
         new Thread(new Runnable() {

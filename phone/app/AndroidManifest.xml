@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.nicolas.gpxwatch" android:versionCode="8" android:versionName="1.6.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.nicolas.gpxwatch" android:versionCode="9" android:versionName="1.7">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33"/>
-    <!-- INTERNET is needed to answer the watch on 127.0.0.1, and to show gpx.studio when a route is drawn there -->
+    <!-- INTERNET is needed to answer the watch on 127.0.0.1, to show gpx.studio when a route is drawn there, and to look up an address -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <!-- only when "my position" is tapped, for the centre of a zone -->
+    <!-- for the start of a simple route, and when "my position" is tapped -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <queries>
@@ -42,6 +42,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".MapActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden"/>
+        <activity android:name=".PlanActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden"/>
         <activity android:name=".StudioActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density"/>
         <service android:name=".WatchService" android:exported="false"/>
     </application>
