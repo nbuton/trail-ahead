@@ -4,7 +4,7 @@
 
 How to use Trail Ahead once the screens are on the watch and the app is on the phone. To install them, see [Installation](install.md).
 
-This guide is for the map 0.7.4, the slope screen 0.2.2 and the Android app 1.8.2. It describes the buttons and menus of the Forerunner 165; on the [other watches](watches.md) they can differ. The names of buttons follow the language of the watch and of the phone.
+This guide is for the map 0.7.4, the slope screen 0.2.2 and the Android app 1.8.3. It describes the buttons and menus of the Forerunner 165; on the [other watches](watches.md) they can differ. The names of buttons follow the language of the watch and of the phone.
 
 **Contents:** [Your first run](#your-first-run) · [Add the screens](#1-add-the-screens-to-an-activity) · [Send a route](#2-send-a-route-to-the-watch) · [The map](#3-the-map-screen) · [Navigation](#4-navigation) ([is it on?](#is-navigation-on), [turn a route off](#turn-a-route-off)) · [The slope screen](#5-the-slope-screen) · [Map areas](#6-maps-for-a-trip) · [The phone app](#7-the-phone-app) · [All settings](#8-all-settings) · [Problems](#9-when-something-does-not-work)
 
@@ -193,7 +193,7 @@ Without maps on the phone, GPX routes still work, but without a map behind them 
 
 There is room for **9.6 MB** of areas. To make room, tap the bin next to an area. It also disappears from the watch the next time the watch is connected.
 
-**Other countries, and making room on the phone.** **Maps** → **Maps on the phone** lists France, the other countries and what is on the phone. The arrow downloads a country, the bin deletes it. Ready now: Germany, Belgium, Luxembourg, Switzerland, Italy and Spain. "Regions along the French border" holds 25 km beyond the border, enough for the Tour du Mont Blanc; you don't need it for a country that you download whole. The search for a town also finds places in the countries on the phone.
+**Other countries, and making room on the phone.** **Maps** → **Maps on the phone** lists France, the other countries and what is on the phone. The arrow downloads a country, the bin deletes it. Ready now: Germany, Belgium, Luxembourg, Switzerland, Italy and Spain. The French overseas territories are separate downloads, most of them only a few MB: Guadeloupe, Martinique, French Guiana, Réunion, Mayotte, Saint Martin, Saint Barthélemy, Saint Pierre and Miquelon, New Caledonia, French Polynesia, and Wallis and Futuna. "Regions along the French border" holds 25 km beyond the border, enough for the Tour du Mont Blanc; you don't need it for a country that you download whole. The search for a town also finds places in the countries on the phone.
 
 If you delete a country, the areas that are complete on the watch stay there. To send others from it, download it again.
 

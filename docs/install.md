@@ -67,7 +67,7 @@ More details are in the [user guide](user-guide.md#1-add-the-screens-to-an-activ
 
 At first the map screen is empty. The maps go to the phone first, once, and from there you send the places that you need to the watch.
 
-1. In **Watch routes**, open **Maps** and tap **Download France** (900 MB, over Wi-Fi if you can), or **Other countries**. You can close the app meanwhile. For only the slope you don't need any maps, if your GPX files contain heights.
+1. In **Watch routes**, open **Maps** and tap **Download France** (900 MB, over Wi-Fi if you can), or **Other countries**, which also lists the French overseas territories. You can close the app meanwhile. For only the slope you don't need any maps, if your GPX files contain heights.
 2. Tap **Add**, then **Around a point**. Choose a place and a distance. Begin with a small one: the transfer takes 2 to 3 minutes per MB.
 3. Keep the phone near, with Garmin Connect connected. Open the activity on the watch, without starting it, and stay on the map screen until the app says **On the watch**.
 

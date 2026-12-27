@@ -14,7 +14,7 @@ inside the Hike and Run activities of <b>Garmin watches that have no maps</b>.
 
 ![A fork on the watch, a route in the Android app, and a climb on the watch](docs/images/hero-en.png)
 
-> Still being tested. Used on a real **Forerunner 165**; [27 other watches](docs/watches.md), such as the vívoactive 5, Venu 3 and Forerunner 265, were tested only in Garmin's simulator. You need an **Android** phone. There are maps of France, Germany, Belgium, Luxembourg, Switzerland, Italy and Spain.
+> Still being tested. Used on a real **Forerunner 165**; [27 other watches](docs/watches.md), such as the vívoactive 5, Venu 3 and Forerunner 265, were tested only in Garmin's simulator. You need an **Android** phone. There are maps of France with its overseas territories, Germany, Belgium, Luxembourg, Switzerland, Italy and Spain.
 > This is a personal project. It is not made or endorsed by Garmin.
 > Don't rely on it alone for your safety: the map does not know every path.
 

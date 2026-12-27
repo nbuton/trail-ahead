@@ -67,7 +67,7 @@ Plus de détails dans le [guide d'utilisation](user-guide.fr.md#1-ajouter-les-é
 
 Au début, l'écran carte est vide. Les cartes vont d'abord sur le téléphone, une seule fois, et de là vous envoyez à la montre les endroits dont vous avez besoin.
 
-1. Dans **Parcours montre**, ouvrez **Cartes** et touchez **Télécharger la France** (900 Mo, en Wi-Fi si possible), ou **Autres pays**. Vous pouvez fermer l'application pendant ce temps. Pour la pente seule, aucune carte n'est nécessaire si vos GPX contiennent les altitudes.
+1. Dans **Parcours montre**, ouvrez **Cartes** et touchez **Télécharger la France** (900 Mo, en Wi-Fi si possible), ou **Autres pays**, où se trouvent aussi les outre-mer. Vous pouvez fermer l'application pendant ce temps. Pour la pente seule, aucune carte n'est nécessaire si vos GPX contiennent les altitudes.
 2. Touchez **Ajouter**, puis **Autour d'un point**. Choisissez un lieu et une distance. Commencez petit : le transfert prend 2 à 3 minutes par Mo.
 3. Gardez le téléphone à côté, avec Garmin Connect connecté. Ouvrez l'activité sur la montre, sans la démarrer, et restez sur l'écran carte jusqu'à ce que l'application indique **Sur la montre**.
 

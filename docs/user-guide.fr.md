@@ -4,7 +4,7 @@
 
 Comment utiliser Trail Ahead une fois les écrans installés sur la montre et l'application sur le téléphone. Pour l'installation, voir [Installation](install.fr.md).
 
-Ce guide correspond à la carte 0.7.4, à l'écran Pente 0.2.2 et à l'application Android 1.8.2. Il décrit les boutons et les menus de la Forerunner 165 ; sur les [autres montres](watches.fr.md), ils peuvent être différents. Les noms des boutons suivent la langue de la montre et du téléphone.
+Ce guide correspond à la carte 0.7.4, à l'écran Pente 0.2.2 et à l'application Android 1.8.3. Il décrit les boutons et les menus de la Forerunner 165 ; sur les [autres montres](watches.fr.md), ils peuvent être différents. Les noms des boutons suivent la langue de la montre et du téléphone.
 
 **Sommaire :** [Première sortie](#première-sortie) · [Ajouter les écrans](#1-ajouter-les-écrans-à-une-activité) · [Envoyer un parcours](#2-envoyer-un-parcours-à-la-montre) · [La carte](#3-lécran-carte) · [Navigation](#4-la-navigation) ([est-elle active ?](#la-navigation-est-elle-active-), [désactiver un parcours](#désactiver-un-parcours)) · [L'écran Pente](#5-lécran-pente) · [Zones de carte](#6-des-cartes-pour-un-voyage) · [L'application](#7-lapplication-du-téléphone) · [Tous les réglages](#8-tous-les-réglages) · [Problèmes](#9-en-cas-de-problème)
 
@@ -193,7 +193,7 @@ Sans cartes sur le téléphone, les GPX marchent, mais sans fond de carte et san
 
 Il y a **9,6 Mo** de place pour les zones. Pour en libérer, touchez la corbeille à côté d'une zone. Elle disparaît aussi de la montre à sa prochaine connexion.
 
-**Les autres pays, et la place sur le téléphone.** **Cartes** → **Cartes sur le téléphone** montre la France, les autres pays et ce qui est sur le téléphone. La flèche télécharge un pays, la corbeille le supprime. Pays prêts : l'Allemagne, la Belgique, le Luxembourg, la Suisse, l'Italie et l'Espagne. « Régions frontalières de la France » contient 25 km au-delà de la frontière, assez pour le Tour du Mont-Blanc ; c'est inutile pour un pays téléchargé en entier. La recherche d'une ville trouve aussi les lieux des pays présents sur le téléphone.
+**Les autres pays, et la place sur le téléphone.** **Cartes** → **Cartes sur le téléphone** montre la France, les autres pays et ce qui est sur le téléphone. La flèche télécharge un pays, la corbeille le supprime. Pays prêts : l'Allemagne, la Belgique, le Luxembourg, la Suisse, l'Italie et l'Espagne. Les outre-mer se téléchargent séparément, presque tous en quelques Mo : la Guadeloupe, la Martinique, la Guyane, La Réunion, Mayotte, Saint-Martin, Saint-Barthélemy, Saint-Pierre-et-Miquelon, la Nouvelle-Calédonie, la Polynésie française, et Wallis-et-Futuna. « Régions frontalières de la France » contient 25 km au-delà de la frontière, assez pour le Tour du Mont-Blanc ; c'est inutile pour un pays téléchargé en entier. La recherche d'une ville trouve aussi les lieux des pays présents sur le téléphone.
 
 Si vous supprimez un pays, les zones complètes sur la montre y restent. Pour en envoyer d'autres, téléchargez-le à nouveau.
 

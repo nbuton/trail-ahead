@@ -232,7 +232,7 @@ def route_data(d,step):
     for l in shapely.from_wkb(pq.read_table(d+"/segment.parquet",columns=["geometry"])["geometry"].to_numpy(zero_copy_only=False)):
         q=np.round(shapely.get_coordinates(l),6).tolist()
         for i,v in enumerate(q): c[tuple(v)]+=1 if i in(0,len(q)-1) else 2
-    j=np.array([v for v,n in c.items() if n>=3],dtype="f4"); j=j[np.lexsort((j[:,0],j[:,1]))]
+    j=np.array([v for v,n in c.items() if n>=3],dtype="f4").reshape(-1,2); j=j[np.lexsort((j[:,0],j[:,1]))]
     return dict(junctions=j,heights=np.rint(z).astype("i2"),origin=np.array([T.c+e*T.a,T.f+e*T.e,w*T.a,w*T.e]))
 def encode(job): c,fs,labels,ts=job; return c,codec.encode(fs,labels,ts)
 def save(o,idx,bl):

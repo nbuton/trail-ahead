@@ -40,6 +40,11 @@ public class PhoneMapsActivity extends Activity {
                 : new Locale("", code).getDisplayCountry(c.getResources().getConfiguration().getLocales().get(0));
     }
 
+    /** At least 1: a small island has less. */
+    private static long megabytes(long bytes) {
+        return Math.max(1, bytes / 1000000);
+    }
+
     /** Starts a download; asks first when it would use up mobile data. */
     static void download(final Activity a, final String code, long bytes) {
         ConnectivityManager net = a.getSystemService(ConnectivityManager.class);
@@ -47,7 +52,7 @@ public class PhoneMapsActivity extends Activity {
             DownloadService.start(a, code);
             return;
         }
-        new AlertDialog.Builder(a).setTitle(name(a, code)).setMessage(a.getString(R.string.metered, bytes / 1000000))
+        new AlertDialog.Builder(a).setTitle(name(a, code)).setMessage(a.getString(R.string.metered, megabytes(bytes)))
                 .setPositiveButton(R.string.download, (d, w) -> DownloadService.start(a, code)).setNegativeButton(R.string.cancel, null).show();
     }
 
@@ -149,8 +154,8 @@ public class PhoneMapsActivity extends Activity {
         LinearLayout line = Ui.row(this);
         LinearLayout words = Ui.column(this);
         words.addView(Ui.text(this, name(this, code), 16, R.color.ink, true));
-        String size = getString(R.string.country, bytes / 1000000);
-        TextView state = Ui.text(this, waits ? getString(R.string.queued) : here ? getString(R.string.countryhere, bytes / 1000000) : size, 14,
+        String size = getString(R.string.country, megabytes(bytes));
+        TextView state = Ui.text(this, waits ? getString(R.string.queued) : here ? getString(R.string.countryhere, megabytes(bytes)) : size, 14,
                 here ? R.color.accent : R.color.quiet, false);
         state.setTag(code);
         words.addView(state);
@@ -184,7 +189,7 @@ public class PhoneMapsActivity extends Activity {
     }
 
     private void delete(final String code, long bytes) {
-        new AlertDialog.Builder(this).setTitle(getString(R.string.forget, name(this, code))).setMessage(getString(R.string.forgetabout, bytes / 1000000))
+        new AlertDialog.Builder(this).setTitle(getString(R.string.forget, name(this, code))).setMessage(getString(R.string.forgetabout, megabytes(bytes)))
                 .setPositiveButton(R.string.remove, (d, w) -> {
                     Countries.delete(this, code);
                     MapShop.get(this).reload();

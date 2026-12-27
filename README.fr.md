@@ -14,7 +14,7 @@ dans les activités Randonnée et Course des <b>montres Garmin sans cartes</b>.
 
 ![Une bifurcation sur la montre, un parcours dans l'application Android et une montée sur la montre](docs/images/hero-fr.png)
 
-> Encore en test. Utilisé sur une vraie **Forerunner 165** ; [27 autres montres](docs/watches.fr.md), comme les vívoactive 5, Venu 3 et Forerunner 265, ont été essayées seulement dans le simulateur de Garmin. Il faut un téléphone **Android**. Il y a des cartes de la France, de l’Allemagne, de la Belgique, du Luxembourg, de la Suisse, de l’Italie et de l’Espagne.
+> Encore en test. Utilisé sur une vraie **Forerunner 165** ; [27 autres montres](docs/watches.fr.md), comme les vívoactive 5, Venu 3 et Forerunner 265, ont été essayées seulement dans le simulateur de Garmin. Il faut un téléphone **Android**. Il y a des cartes de la France et de ses outre-mer, de l’Allemagne, de la Belgique, du Luxembourg, de la Suisse, de l’Italie et de l’Espagne.
 > C'est un projet personnel. Il n'est ni fait ni approuvé par Garmin.
 > Ne comptez pas seulement dessus pour votre sécurité : la carte ne connaît pas tous les chemins.
 
