@@ -42,7 +42,8 @@ def table(d,n,B):
         c[c]=~shapely.contains(E,g[c]); g[c]=shapely.intersection(shapely.make_valid(g[c]),E)
     for i in np.flatnonzero(shapely.get_type_id(g)==7): g[i]=shapely.union_all([p for p in shapely.get_parts(g[i]) if shapely.get_type_id(p)==3])
     k=~shapely.is_empty(g); g=g[k]; r=[a for a,q in zip(r,k) if q]; return r,project(g),shapely.get_type_id(g)
-def name(r): return ((r.get("names") or {}).get("primary") or "").replace("\u02bb","'").replace("\u02bc","'").replace("\u2019","'").strip()       # the font of the watch has only the plain apostrophe
+PLAIN=str.maketrans("\u02bb\u02bc\u2019\u0268\u0197\u1e37\u1e36","'''iIlL")      # letters that the font of the watch lacks, or that look the same
+def name(r): return ((r.get("names") or {}).get("primary") or "").translate(PLAIN).strip()
 def contours(d,B,step):
     import rasterio, rasterio.merge, contourpy
     from scipy.ndimage import gaussian_filter
