@@ -19,7 +19,7 @@ public class Phone {
     android.content.Context.Memory mem = new android.content.Context.Memory(); MapShop m = new MapShop(files, mem); int maps = 0;
     for (MapShop.Area r : m.all()) { m.data(r); maps++; } check(maps + " maps can be read", maps == 97);
     MapShop.Zone z = m.measure("Zone", new double[] {45.92}, new double[] {6.87}, 10); check("zone " + z.bytes() + " bytes", m.add(z));
-    for (MapShop.Area p : z.parts) m.report(p.id + "." + p.version + ".100"); String wanted = m.wanted().toString(); check("on the watch: " + wanted, !m.pending() && wanted.length() > 4);
+    StringBuilder all = new StringBuilder(); for (MapShop.Area p : z.parts) all.append(p.id).append(".").append(p.version).append(".100,"); m.report(all.toString()); String wanted = m.wanted().toString(); check("on the watch: " + wanted, !m.pending() && wanted.length() > 4);
     File folder = new File(c.getFilesDir(), "countries/FR"), away = new File(c.getFilesDir(), "away"); folder.renameTo(away);
     m.reload(); check("France gone: the watch keeps the zone", m.all().isEmpty() && m.zones().get(0).missing() && m.wanted().toString().equals(wanted) && !m.pending());
     m = new MapShop(files, mem); check("also after a restart", m.wanted().toString().equals(wanted) && m.zones().get(0).percent() == 100);
