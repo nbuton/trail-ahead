@@ -255,6 +255,7 @@ L'application marche sans internet, sauf pour gpx.studio, la recherche d'adresse
 | Problème | À essayer |
 |---|---|
 | L'application reste sur **En attente de la montre** | Vérifiez que Garmin Connect est connecté à la montre et que l'activité est ouverte sur l'écran carte. Dans les réglages de la carte, appuyez sur **Téléphone** pour chercher tout de suite. Si cela ne suffit pas, quittez l'activité et rouvrez-la. |
+| Les réglages de la carte affichent **Tél. : erreur -300** | Le téléphone n'a pas répondu à temps. Ce n'est pas un problème si l'application n'a rien à envoyer : elle arrête d'écouter environ 5 minutes après le dernier envoi. Si un parcours est en attente, ouvrez l'application, vérifiez Garmin Connect et appuyez encore sur **Téléphone**. |
 | L'écran Pente affiche **Pas de GPX** | Restez une minute sur cet écran, téléphone à côté. Dans l'application, vérifiez que la case **Pente** est cochée. |
 | **Pas de carte ici** | Cet endroit n'est pas sur la montre : envoyez une [zone](#6-des-cartes-pour-un-voyage). |
 | Le parcours est là, mais aucun dessin de bifurcation | Le téléphone n'avait pas la carte de cet endroit quand vous avez ajouté le GPX. Installez ou téléchargez la carte, puis supprimez le GPX et ajoutez-le à nouveau. |

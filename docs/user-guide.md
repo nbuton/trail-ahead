@@ -257,6 +257,7 @@ The app works without internet, except for gpx.studio, the search for an address
 | Problem | What to try |
 |---|---|
 | The app stays on **Waiting for the watch** | Check that Garmin Connect is connected to the watch and that the activity is open on the map screen. In the settings of the map, press **Phone** to look at once. If it still fails, leave the activity and open it again. |
+| The settings of the map say **Phone: error -300** | The phone did not answer in time. This is no problem when the app has nothing to send: it stops listening about 5 minutes after the last transfer. If a route is waiting, open the app, check Garmin Connect and press **Phone** again. |
 | The slope screen says **No GPX yet** | Stay on this screen for a minute with the phone near. In the app, check that the **Slope** box is on. |
 | **No map here** | This place is not on the watch: send a [map area](#6-maps-for-a-trip). |
 | The route is there, but no drawings of forks | The phone had no map of this place when you added the GPX. Install or download the map, then remove the GPX and add it again. |
