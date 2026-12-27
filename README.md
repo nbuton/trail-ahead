@@ -1,18 +1,51 @@
-# Trail Ahead
+<p align="center"><img src="docs/images/logo.png" width="112" alt="Trail Ahead logo"></p>
 
-**User guide: [English](docs/user-guide.md) · [Français](docs/user-guide.fr.md)**
+<h1 align="center">Trail Ahead</h1>
 
-Two extra data screens for the Run and Hike activities of a Garmin watch, without internet, and an Android app to manage them:
+<p align="center">
+Offline maps, guidance along a route and the climbs ahead,<br>
+inside the Run and Hike activities of a <b>Garmin Forerunner 165</b>.
+</p>
 
-- **Offline map**: a detailed map with paths, terrain and zoom, and guidance along a GPX route.
-- **Slope**: the profile of the whole route, then each climb in detail from 200 m before it starts. Below it, up to three values of your choice, such as pace, distance and
-  heart rate.
+<p align="center">
+<b>English</b> · <a href="README.fr.md">Français</a><br>
+<a href="docs/install.md"><b>Install it</b></a> · <a href="docs/user-guide.md">User guide</a> · <a href="https://github.com/nbuton/trail-ahead/releases/latest">Latest release</a>
+</p>
 
-**The Android app** shows your GPX routes on the offline map with their profile, sends one to the watch, cuts map areas around a point or along a route, finds a simple way from one place to another without internet, and has gpx.studio built in.
+![A fork on the watch, a route in the Android app, and a climb on the watch](docs/images/hero-en.png)
 
-> Still being tested. Made only for the **Forerunner 165** (not the Music), an **Android** phone. There are maps of France and of some neighbouring countries.
+> Still being tested. Made only for the **Forerunner 165** (not the Music) and an **Android** phone. There are maps of France and of some neighbouring countries.
 > This is a personal project. It is not made or endorsed by Garmin.
 > Don't rely on it alone for your safety: the map does not know every path.
+
+## The offline map
+
+<img align="right" src="docs/images/guidance-en.gif" width="300" alt="Animation: the map follows the runner and shows the right path at a fork">
+
+A detailed map with paths, terrain and zoom, as an extra screen of your normal activity. No phone or internet is needed on the way.
+
+- **It works without a route**, and shows where you are.
+- **With a GPX route it guides you.** Before a fork it draws the paths and shows the right one in pink.
+- **It warns you** when you move away from the route, and shows the way back.
+- Day and night colours, and six zooms from 300 m to 10 km.
+
+<br clear="right">
+
+![The map while running, a wider view, and the night colours at a fork](docs/images/map-views-en.png)
+
+## The slope screen
+
+The profile of the whole route, then each climb in detail from 200 m before it starts: gradient, length, and what is left. Below it are up to three values of your choice, such as pace, distance and heart rate.
+
+<p align="center"><img src="docs/images/slope-en.png" width="640" alt="The whole route, and one climb"></p>
+
+## The Android app
+
+It shows your GPX routes on the offline map with their profile, and sends one to the watch. It finds a simple way from one place to another without internet, cuts map areas around a point or along a route, and has gpx.studio built in.
+
+![A route with its profile, the same route on the large map, a simple route, and the map areas on the watch](docs/images/phone-app-en.png)
+
+*The pictures come from the watch simulator and from the app running on a computer, with made-up routes and values. The watch and the phone around them are drawn.*
 
 ## What do you want to install?
 

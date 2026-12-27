@@ -95,9 +95,9 @@ The map shows roads, paths, forests, water, contour lines and names. It turns wi
 
 There is nothing to switch on: when a route is on the watch, the map screen guides you along it. If you start in the middle of the route, or leave it and come back further on, it finds your place again.
 
-![Route 40 m away, slightly left at a fork, and a turn to the right](images/map-guidance.png)
+![Route 40 m away, slightly left at a fork, and a turn to the left](images/map-guidance-en.png)
 
-*These pictures come from the watch simulator set to French. From left to right: "Route 40 m away", "Slightly left, known path 1 of 2" and "Turn right".*
+*Pictures from the watch simulator. From left to right: you are moving away from the route, a fork is near, a turn is near.*
 
 ### Is navigation on?
 
@@ -199,9 +199,9 @@ If you delete a country, the areas that are complete on the watch stay there. To
 
 ## 7. The phone app
 
-![The Routes and Maps pages](images/phone-app-fr.png)
+![A route, the large map, a simple route, and the Maps page](images/phone-app-en.png)
 
-*The app in French: the Routes page and the Maps page.*
+*From left to right: a route on the Routes page, the same route on the large map, a [simple route](#simple-route), and the Maps page.*
 
 **Routes page.** Tap a route to open its details, and again to close them. Only one is open at a time. The details show the route on the map, its profile, the number of climbs and turns, and the lowest and highest points.
 

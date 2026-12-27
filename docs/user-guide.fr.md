@@ -95,7 +95,7 @@ La carte montre les routes, les chemins, les forêts, l'eau, les courbes de nive
 
 Il n'y a rien à activer : dès qu'un parcours est sur la montre, l'écran carte vous guide. Si vous partez du milieu du parcours, ou si vous le quittez pour le reprendre plus loin, la montre retrouve votre place.
 
-![Tracé à 40 m, un peu à gauche à une bifurcation, et un virage à droite](images/map-guidance.png)
+![Tracé à 40 m, un peu à gauche à une bifurcation, et un virage à gauche](images/map-guidance-fr.png)
 
 *Images du simulateur de la montre. De gauche à droite : vous vous écartez du parcours, une bifurcation approche, un virage approche.*
 
@@ -157,7 +157,7 @@ Il a besoin d'un parcours sur la montre, et passe tout seul d'une vue à l'autre
 
 ![Le parcours entier, et une montée](images/slope-fr.png)
 
-*Images du simulateur, ici sans les trois valeurs sous le profil.*
+*Images du simulateur de la montre, avec des valeurs inventées.*
 
 - **Parcours entier** (à gauche) : le D+ fait sur le total, le profil avec un point à votre position, ce qu'il reste, et la distance jusqu'à la prochaine montée. Ce qui est fait est en gris.
 - **Montée** (à droite), de 200 m avant une montée jusqu'à son sommet : le profil de cette montée, sa pente moyenne et sa longueur, son D+ et sa pente maximale, et ce qu'il reste. Le grand chiffre est la pente des **100 prochains mètres**. Avant le début de la montée, vous voyez à la place à quelle distance elle est.
@@ -199,7 +199,9 @@ Si vous supprimez un pays, les zones complètes sur la montre y restent. Pour en
 
 ## 7. L'application du téléphone
 
-![Les pages Parcours et Cartes](images/phone-app-fr.png)
+![Un parcours, la grande carte, un itinéraire simple et la page Cartes](images/phone-app-fr.png)
+
+*De gauche à droite : un parcours dans la page Parcours, le même en grand sur la carte, un [itinéraire simple](#itinéraire-simple) et la page Cartes.*
 
 **Page Parcours.** Touchez un parcours pour ouvrir ses détails, et encore une fois pour les fermer. Un seul est ouvert à la fois. Les détails montrent le parcours sur la carte, son profil, le nombre de montées et de virages, et les altitudes minimale et maximale.
 

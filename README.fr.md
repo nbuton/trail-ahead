@@ -1,0 +1,66 @@
+<p align="center"><img src="docs/images/logo.png" width="112" alt="Logo de Trail Ahead"></p>
+
+<h1 align="center">Trail Ahead</h1>
+
+<p align="center">
+Des cartes hors ligne, le guidage sur un parcours et les montées à venir,<br>
+dans les activités Course et Randonnée d'une <b>Garmin Forerunner 165</b>.
+</p>
+
+<p align="center">
+<a href="README.md">English</a> · <b>Français</b><br>
+<a href="docs/install.fr.md"><b>Installer</b></a> · <a href="docs/user-guide.fr.md">Guide d'utilisation</a> · <a href="https://github.com/nbuton/trail-ahead/releases/latest">Dernière version</a>
+</p>
+
+![Une bifurcation sur la montre, un parcours dans l'application Android et une montée sur la montre](docs/images/hero-fr.png)
+
+> Encore en test. Fait seulement pour la **Forerunner 165** (pas la Music) et un téléphone **Android**. Il y a des cartes de la France et de quelques pays voisins.
+> C'est un projet personnel. Il n'est ni fait ni approuvé par Garmin.
+> Ne comptez pas seulement dessus pour votre sécurité : la carte ne connaît pas tous les chemins.
+
+## La carte hors ligne
+
+<img align="right" src="docs/images/guidance-fr.gif" width="300" alt="Animation : la carte suit le coureur et montre le bon chemin à une bifurcation">
+
+Une carte détaillée avec les chemins, le relief et le zoom, comme écran en plus dans votre activité habituelle. Pas besoin de téléphone ni d'internet en route.
+
+- **Elle marche sans parcours**, et montre où vous êtes.
+- **Avec un parcours GPX, elle vous guide.** Avant une bifurcation, elle dessine les chemins et montre le bon en rose.
+- **Elle vous prévient** quand vous vous écartez du parcours, et montre comment y revenir.
+- Couleurs de jour et de nuit, et six zooms de 300 m à 10 km.
+
+<br clear="right">
+
+![La carte pendant la course, une vue plus large et les couleurs de nuit à une bifurcation](docs/images/map-views-fr.png)
+
+## L'écran Pente
+
+Le profil de tout le parcours, puis chaque montée en détail dès 200 m avant son début : pente, longueur et ce qu'il reste. En dessous, jusqu'à trois valeurs au choix, comme l'allure, la distance et la fréquence cardiaque.
+
+<p align="center"><img src="docs/images/slope-fr.png" width="640" alt="Le parcours entier, et une montée"></p>
+
+## L'application Android
+
+Elle montre vos parcours GPX sur la carte hors ligne avec leur profil, et en envoie un à la montre. Elle trouve un itinéraire simple d'un endroit à un autre sans internet, découpe des zones de carte autour d'un point ou le long d'un parcours, et contient gpx.studio.
+
+![Un parcours avec son profil, le même en grand sur la carte, un itinéraire simple et les zones de carte sur la montre](docs/images/phone-app-fr.png)
+
+*Les images viennent du simulateur de la montre et de l'application lancée sur un ordinateur, avec des parcours et des valeurs inventés. La montre et le téléphone autour sont dessinés.*
+
+## Que voulez-vous installer ?
+
+| Choix | Sur la montre | Sur le téléphone |
+|---|---|---|
+| **Seulement la carte** | `OFFLINEMAP.PRG` | `WatchRoutes.apk` |
+| **Seulement la pente** | `PENTE.PRG` | `WatchRoutes.apk` |
+| **Les deux** | les deux fichiers | `WatchRoutes.apk` |
+
+Les fichiers sont dans la [dernière version](https://github.com/nbuton/trail-ahead/releases/latest). Il n'y a rien à compiler, et n'importe quel ordinateur avec un port USB convient.
+
+**[Installation pas à pas](docs/install.fr.md)**, puis le [guide d'utilisation](docs/user-guide.fr.md) pour la navigation, les zones de carte et les réglages.
+
+La [compilation](docs/build.md), le [fonctionnement du code](docs/how-it-works.md) et la [licence](README.md#licence) sont décrits en anglais.
+
+## Données
+
+© contributeurs OpenStreetMap et Overture Maps Foundation (ODbL). Altitudes : Copernicus DEM.
