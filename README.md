@@ -3,8 +3,8 @@
 <h1 align="center">Trail Ahead</h1>
 
 <p align="center">
-Offline maps, guidance along a route and the climbs ahead,<br>
-inside the Run and Hike activities of a <b>Garmin Forerunner 165</b>.
+Offline maps and guidance for hiking, running and trail running,<br>
+inside the Hike and Run activities of a <b>Garmin Forerunner 165</b>.
 </p>
 
 <p align="center">

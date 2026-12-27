@@ -3,8 +3,8 @@
 <h1 align="center">Trail Ahead</h1>
 
 <p align="center">
-Des cartes hors ligne, le guidage sur un parcours et les montées à venir,<br>
-dans les activités Course et Randonnée d'une <b>Garmin Forerunner 165</b>.
+Cartes hors ligne et guidage pour la randonnée, la course et le trail,<br>
+dans les activités Randonnée et Course d'une <b>Garmin Forerunner 165</b>.
 </p>
 
 <p align="center">
