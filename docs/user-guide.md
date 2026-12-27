@@ -44,6 +44,17 @@ During the activity, go from one screen to the other with **UP** and **DOWN**.
 
 A new route is chosen for the watch by itself. For an older one, open it in the list and tap **Put on the watch**.
 
+**Then let the watch fetch it:**
+
+1. The phone is near, and Garmin Connect is connected to the watch.
+2. Open the activity on the watch and stay on the map screen. Before the start, the watch looks for a route about every 15 seconds.
+3. The map shows the progress, then **Route received**, and the watch vibrates. The slope screen fetches the route separately.
+4. In the app, the route now says **On the watch**.
+
+It also works during a run, but the watch then looks only once a minute, or less if the phone did not answer.
+
+**The watch holds one route at a time.** A new one takes the place of the old one. The others stay in the phone app.
+
 ### Simple route
 
 For an everyday route from one place to another, on the maps in the phone.
@@ -57,17 +68,6 @@ It works without internet. Only **Search for the address** needs it: the text yo
 The two places can be up to 60 km apart in a straight line.
 
 **The maps don't say which ways are private or closed**, so look at the route before you go. For a loop or a route through places of your choice, use gpx.studio.
-
-**Then let the watch fetch it:**
-
-1. The phone is near, and Garmin Connect is connected to the watch.
-2. Open the activity on the watch and stay on the map screen. Before the start, the watch looks for a route about every 15 seconds.
-3. The map shows the progress, then **Route received**, and the watch vibrates. The slope screen fetches the route separately.
-4. In the app, the route now says **On the watch**.
-
-It also works during a run, but the watch then looks only once a minute, or less if the phone did not answer.
-
-**The watch holds one route at a time.** A new one takes the place of the old one. The others stay in the phone app.
 
 ## 3. The map screen
 

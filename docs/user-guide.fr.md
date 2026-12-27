@@ -44,6 +44,17 @@ Pendant l'activité, passez d'un écran à l'autre avec **UP** et **DOWN**.
 
 Un nouveau parcours est automatiquement choisi pour la montre. Pour un ancien, ouvrez-le dans la liste et touchez **Mettre sur la montre**.
 
+**Laissez ensuite la montre le récupérer :**
+
+1. Le téléphone est à côté et Garmin Connect est connecté à la montre.
+2. Ouvrez l'activité sur la montre et restez sur l'écran carte. Avant le départ, la montre cherche un parcours environ toutes les 15 secondes.
+3. La carte affiche l'avancement, puis **Parcours reçu**, et la montre vibre. L'écran Pente récupère le parcours de son côté.
+4. Dans l'application, le parcours indique maintenant **Sur la montre**.
+
+Cela marche aussi pendant une course, mais la montre ne cherche alors qu'une fois par minute, ou moins si le téléphone n'a pas répondu.
+
+**La montre garde un seul parcours à la fois.** Le nouveau remplace l'ancien. Les autres restent dans l'application.
+
 ### Itinéraire simple
 
 Pour un trajet du quotidien d'un endroit à un autre, sur les cartes du téléphone.
@@ -57,17 +68,6 @@ Cela marche sans internet. Seul **Chercher l'adresse** en a besoin : le texte ta
 Les deux endroits peuvent être éloignés de 60 km au maximum, à vol d'oiseau.
 
 **Les cartes n'indiquent pas les chemins privés ou fermés** : regardez le parcours avant de partir. Pour une boucle ou un parcours qui passe par des endroits choisis, utilisez gpx.studio.
-
-**Laissez ensuite la montre le récupérer :**
-
-1. Le téléphone est à côté et Garmin Connect est connecté à la montre.
-2. Ouvrez l'activité sur la montre et restez sur l'écran carte. Avant le départ, la montre cherche un parcours environ toutes les 15 secondes.
-3. La carte affiche l'avancement, puis **Parcours reçu**, et la montre vibre. L'écran Pente récupère le parcours de son côté.
-4. Dans l'application, le parcours indique maintenant **Sur la montre**.
-
-Cela marche aussi pendant une course, mais la montre ne cherche alors qu'une fois par minute, ou moins si le téléphone n'a pas répondu.
-
-**La montre garde un seul parcours à la fois.** Le nouveau remplace l'ancien. Les autres restent dans l'application.
 
 ## 3. L'écran carte
 
