@@ -37,6 +37,11 @@ To put whole departments in the watch by cable, or to change something, [build i
 - [Build it yourself](docs/build.md)
 - [How it works, and how to change it](docs/how-it-works.md)
 
+## Licence
+
+The code is under the [GNU General Public License, version 3](LICENSE): you may use, change and share it, and versions that you distribute must stay open source under the same licence.
+The map data has its own licence, below.
+
 ## Data
 
 © OpenStreetMap contributors and Overture Maps Foundation (ODbL). Heights: Copernicus DEM.
