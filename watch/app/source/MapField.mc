@@ -23,7 +23,7 @@ class MapField extends WatchUi.DataField {
     private var _track as Track = new Track();
     private var _fix as Boolean = false;
     private var _dark as Boolean = false;
-    private var _zoomedUntil as Number = 0; // the new zoom is shown until then
+    private var _zoomedUntil as Number?;    // the new zoom is shown until then
     private var _sunAt as Number = 0;
     private var _w as Number = 390;
     private var _h as Number = 390;
@@ -199,7 +199,7 @@ class MapField extends WatchUi.DataField {
             drawLeft(dc, nav as Navigator, theme);
         }
         var news = Phone.news();
-        if (System.getTimer() < _zoomedUntil) {
+        if (before(_zoomedUntil)) {
             banner(dc, "Zoom " + Settings.zoomName(), null, 0x333333);
         } else if (news != null) {
             banner(dc, news, null, 0x0A7A3B);
