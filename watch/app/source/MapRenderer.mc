@@ -8,14 +8,17 @@ import Toybox.System;
 // runs long enough for the watch to stop the data field. The finished bitmap is then shown,
 // turned to the running direction if wanted, until the runner nears its edge.
 class MapRenderer {
-    const MARGIN = 72;          // extra pixels around the screen
-    const DRIFT = 45;           // pixels the runner may move from the middle before a redraw
     // The watch calls compute() and onUpdate() once a second each; both draw one step.
     const STEP_MS = 350;        // time spent drawing per call
-    const STEP_POINTS = 3600;   // and the most points drawn per call (the watch allows 240000 instructions)
-    const REACH = 265;          // pixels from the middle that can come into view before the next redraw
     const MAX_KEPT = 2200;      // points of roads, and one more number for each, kept until their edges are drawn
     const MAX_LABELS = 30;
+
+    // The sizes depend on the watch. They were chosen on a screen 390 pixels wide.
+    private var MARGIN as Number;       // extra pixels around the screen
+    private var DRIFT as Number;        // pixels the runner may move from the middle before a redraw
+    private var REACH as Number;        // pixels from the middle that can come into view before the next redraw
+    private var STEP_POINTS as Number;  // the most points drawn per call
+    private var _screen as Number;      // the width of the screen, or 0 when it is not round
 
     private var _store as MapStore;
     private var _w as Number = 0;
@@ -52,6 +55,12 @@ class MapRenderer {
 
     function initialize(store as MapStore) {
         _store = store;
+        var s = System.getDeviceSettings();
+        MARGIN = 72 * s.screenWidth / 390;
+        DRIFT = 45 * s.screenWidth / 390;
+        REACH = (s.screenHeight * 0.58).toNumber() + 39 * s.screenWidth / 390;
+        STEP_POINTS = work(3600, 1500);
+        _screen = s.screenShape == System.SCREEN_SHAPE_ROUND ? s.screenWidth : 0;
     }
 
     function resize(w as Number, h as Number) as Void {
@@ -172,8 +181,8 @@ class MapRenderer {
         _jobs = [] as Array<Array>;
         _job = 0;
         var reach = REACH * upp;
-        if (_w < 390) {
-            reach = bw;             // small layouts are not round
+        if (_w < _screen || _screen == 0) {
+            reach = bw > bh ? bw : bh;      // small layouts are not round
         }
         for (var i = 0; i < _store.sources.size(); i++) {
             var source = _store.sources[i];

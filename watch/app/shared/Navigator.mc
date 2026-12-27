@@ -6,7 +6,6 @@ import Toybox.Math;
 class Navigator {
     const OFF_ROUTE = 40;           // metres
     const BACK_ON_ROUTE = 25;
-    const SCAN = 500;               // route points checked per second when searching the whole route
 
     var route as Route;
     var index as Number = 0;        // the runner is between points index and index + 1
@@ -19,6 +18,7 @@ class Navigator {
     var turn as Number = 0;         // next entry in route.turns
     var part as Float = 0.0;        // how much of the way from point index to the next one is done
 
+    private var _most as Number;    // route points checked per second when searching the whole route
     private var _offFor as Number = 0;
     private var _scanAt as Number = 0;
     private var _scanBest as Float = 1.0e12;
@@ -33,6 +33,7 @@ class Navigator {
 
     function initialize(r as Route) {
         route = r;
+        _most = work(500, 150);
     }
 
     function left() as Number {
@@ -99,7 +100,7 @@ class Navigator {
 
     // Searches the whole route over several calls, for the start and after a detour or a shortcut.
     private function scan(x as Number, y as Number, mpu as Float) as Void {
-        var to = _scanAt + SCAN;
+        var to = _scanAt + _most;
         nearest(x, y, _scanAt, to);
         // prefer the earlier place where the route passes twice
         if (Math.sqrt(_c) * mpu + 10 < Math.sqrt(_scanBest) * mpu) {

@@ -19,12 +19,14 @@ copy=yes; only=()
 for a in "$@"; do if [ "$a" = "--build-only" ]; then copy=no; else only+=("$a"); fi; done
 [ ${#only[@]} -gt 0 ] || only=($(python3 -c "import json; print(*[s['folder'] for s in json.load(open('$sets'))])"))
 
+device="${DEVICE:-fr165}"      # another watch: DEVICE=vivoactive5, for example, with --build-only
+[ $copy = no ] || [ "$device" = fr165 ] || stop "Files for another watch are only built: add --build-only."
 mkdir -p build
 for s in "${only[@]}"; do
     echo "Building $s, about a minute"
     python3 tools/sets.py $sets maps build/sets "$s"
     "$java" -Dfile.encoding=UTF-8 -Djava.awt.headless=true -Xmx8g -jar "$sdk/bin/monkeybrains.jar" \
-        -f "build/sets/$s/monkey.jungle" -d fr165 -y "$key" -o "build/$s.prg" -r > "build/$s.log" 2>&1 \
+        -f "build/sets/$s/monkey.jungle" -d "$device" -y "$key" -o "build/$s.prg" -r > "build/$s.log" 2>&1 \
         || { grep ERROR "build/$s.log"; stop "The build failed."; }
     ls -lh "build/$s.prg" | awk '{print "Built, " $5}'
 done

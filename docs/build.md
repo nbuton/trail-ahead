@@ -9,7 +9,7 @@ from the phone first. The watch may refuse too: then remove the screen there fir
 ## 1. Prepare the computer (Mac)
 
 1. Install Java and libusb: `brew install openjdk@21 libusb`.
-2. Install [Garmin's Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/), then the Forerunner 165 device in its SDK Manager.
+2. Install [Garmin's Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/), then the device of your watch in its SDK Manager (Forerunner 165, or see [another watch](#5-for-another-watch)).
 3. Make your signing key and keep it: the watch only accepts updates signed with the same key. Put it in the folder of this repository, or in the
    folder that contains it. Git ignores it.
 
@@ -63,3 +63,20 @@ KEYPASS=… tools/build.sh my-key.jks WatchRoutes.apk
 ```
 
 For map areas and for the forks along a route, the app also needs maps: download them in the app. How they are made is in [How it works](how-it-works.md). For only the slope you don't need them if the GPX contains heights.
+
+## 5. For another watch
+
+The [release](watches.md) has files for every supported watch. To build your own, add the watch in Garmin's SDK Manager and give its name in Garmin's SDK (the names are in `watch/watches.json`):
+
+```
+cd watch
+DEVICE=vivoactive5 "./Update maps.command" --build-only
+```
+
+This writes `build/carte.prg` and `build/pente.prg`. Copy them to `GARMIN/Apps` on the watch as `OFFLINEMAP.PRG` and `PENTE.PRG`. The script
+copies files by itself only to a Forerunner 165.
+
+## 6. All files of a release
+
+`python3 tools/release.py "$sdk/bin/monkeybrains.jar" developer_key.der out` builds the zip of every watch, the two files for the Forerunner 165 that older links use, and `SHA256SUMS.txt`.
+`$sdk` is the folder of Garmin's SDK. The script also checks that the docs link to every zip. Add `WatchRoutes.apk` to the release yourself.

@@ -6,7 +6,7 @@ It takes about 15 minutes, without any programming.
 
 **You need:**
 
-- A Garmin **Forerunner 165**. The files are made for this watch only, not for the Forerunner 165 Music or other models.
+- One of the [supported Garmin watches](watches.md). Only the Forerunner 165 was tested on a real watch, the others in Garmin's simulator.
 - An **Android** phone (Android 8 or later) with Garmin Connect, already paired with the watch. There is no iPhone version.
 - A computer and the USB cable of the watch, once for the installation.
 
@@ -18,16 +18,17 @@ It takes about 15 minutes, without any programming.
 | **Only the slope** | `PENTE.PRG` | `WatchRoutes.apk` |
 | **Both** | both files | `WatchRoutes.apk` |
 
-You can start with one and add the other later. The Forerunner 165 seems to allow two custom data screens per activity, so both fit.
+The two files for the watch are in the zip of your model. A few watches [can only have the slope](watches.md#good-to-know).
+
+You can start with one and add the other later. The Forerunner 165 allows two custom data screens per activity, so both fit. Other models may differ.
 
 ## 1. Put the screens on the watch
 
-On the computer, download what you chose:
+1. On the computer, download the zip of **your exact model** from the [list of watches](watches.md).
+2. Unzip it: double-click it on a Mac, or right-click it and choose **Extract All** on Windows. The watch can't read the zip itself.
+3. Inside are `OFFLINEMAP.PRG` (map) and `PENTE.PRG` (slope). Take the ones you want.
 
-- Map: [OFFLINEMAP.PRG](https://github.com/nbuton/trail-ahead/releases/latest/download/OFFLINEMAP.PRG)
-- Slope: [PENTE.PRG](https://github.com/nbuton/trail-ahead/releases/latest/download/PENTE.PRG)
-
-Then connect the watch with its cable, and copy the files:
+Then connect the watch with its cable, and copy these files:
 
 **Windows**
 
@@ -37,7 +38,7 @@ Then connect the watch with its cable, and copy the files:
 
 **Mac**
 
-1. A Mac does not show the watch by itself. Install the free app [OpenMTP](https://openmtp.ganeshrvel.com/).
+1. If the watch appears in the Finder, open it there and go to step 3. Most models don't: then install the free app [OpenMTP](https://openmtp.ganeshrvel.com/).
 2. Close Garmin Express and other programs that use the watch, then open OpenMTP.
 3. In the storage of the watch, open the folder `GARMIN`, then `Apps`, and copy the files there.
 
@@ -54,7 +55,7 @@ You then have the app **Watch routes**.
 
 ## 3. Add the screens to your activity
 
-On the watch, once for each activity (Run, Hike…):
+On the watch, once for each activity (Run, Hike…). These are the buttons and menus of the Forerunner 165; other models can differ:
 
 1. Hold **UP** → **Activities & Apps** → your activity → its settings → **Data Screens** → **Add New** → **Custom Data**.
 2. Take the layout with **one field**, then **Connect IQ Fields** → **Offline Map**.
@@ -88,7 +89,7 @@ If you built the map yourself with your own departments, don't put `OFFLINEMAP.P
 | Problem | What to try |
 |---|---|
 | The computer does not show the watch | Unlock the watch, unplug it and plug it in again. Use the original cable: some only charge. |
-| "Offline Map" is not in the list on the watch | Check that you copied the file to `GARMIN/Apps`, that the watch is a Forerunner 165 (not the Music), and restart it. |
+| "Offline Map" is not in the list on the watch | Check that you copied the file to `GARMIN/Apps`, that it came from the zip of your exact model, and restart the watch. |
 | Android refuses to install over an app that is there | It has another signature, for example because you built it yourself. Uninstall it first; its routes are then lost. |
 | The map stays empty | Send a map area (step 4). Before the GPS fix, the watch shows the first area that it has. |
 

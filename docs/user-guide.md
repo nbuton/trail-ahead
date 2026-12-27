@@ -4,7 +4,7 @@
 
 How to use Trail Ahead once the screens are on the watch and the app is on the phone. To install them, see [Installation](install.md).
 
-This guide is for the map 0.7.3, the slope screen 0.2.1 and the Android app 1.8.1. The names of buttons follow the language of the watch and of the phone.
+This guide is for the map 0.7.4, the slope screen 0.2.2 and the Android app 1.8.2. It describes the buttons and menus of the Forerunner 165; on the [other watches](watches.md) they can differ. The names of buttons follow the language of the watch and of the phone.
 
 **Contents:** [Your first run](#your-first-run) · [Add the screens](#1-add-the-screens-to-an-activity) · [Send a route](#2-send-a-route-to-the-watch) · [The map](#3-the-map-screen) · [Navigation](#4-navigation) ([is it on?](#is-navigation-on), [turn a route off](#turn-a-route-off)) · [The slope screen](#5-the-slope-screen) · [Map areas](#6-maps-for-a-trip) · [The phone app](#7-the-phone-app) · [All settings](#8-all-settings) · [Problems](#9-when-something-does-not-work)
 
@@ -29,7 +29,7 @@ On the watch:
 5. The watch asks whether you want to change the settings of the field. You can say no: the usual settings are fine to begin with.
 6. Do the same for **Slope ahead**.
 
-The Forerunner 165 seems to allow **two custom screens per activity**. If "Custom Data" is not offered, remove a custom screen first. Do this for every activity in which you want the screens.
+The Forerunner 165 allows **two custom screens per activity**; other models may differ. If "Custom Data" is not offered, remove a custom screen first. Do this for every activity in which you want the screens.
 
 During the activity, go from one screen to the other with **UP** and **DOWN**.
 
@@ -87,7 +87,7 @@ The map shows roads, paths, forests, water, contour lines and names. It turns wi
 
 **Zoom by touch.** Tap the map near the left or right edge. Once **−** and **+** are shown, a tap on the left third zooms out and a tap on the right third zooms in; the middle does nothing. If they never appear, each tap goes to the next zoom. There are six: about 300 m, 600 m, 1.2 km, 2.4 km, 5 km and 10 km across. Drawing the map again can take a few seconds.
 
-**Without touch**, use **Zoom +** and **Zoom −** in the [settings of the field](#8-all-settings).
+**Without touch**, for example on the Forerunner 255, use **Zoom +** and **Zoom −** in the [settings of the field](#8-all-settings).
 
 **Save battery.** Turn off **Show map** in the settings of the field. The screen turns black but keeps your route, the distance left and all directions. A tap on the screen brings the map back.
 

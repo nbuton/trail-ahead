@@ -27,10 +27,21 @@ class MapField extends WatchUi.DataField {
     private var _sunAt as Number = 0;
     private var _w as Number = 390;
     private var _h as Number = 390;
+    private var _u as Float;            // the size of the drawings: 1 on a screen 390 pixels wide
+    private var _screen as Number;      // height of the whole screen
+    private var _touch as Boolean;
+    private var _plain as Boolean = false;  // the watch has no fonts of any size, only its own few
     private var _fonts as Array<FontType> = [] as Array<FontType>;
 
     function initialize() {
         DataField.initialize();
+        var screen = System.getDeviceSettings();
+        _u = screen.screenWidth / 390.0;
+        _screen = screen.screenHeight;
+        _touch = screen.isTouchScreen;
+        if (!screen.requiresBurnInProtection) {
+            MapStyle.PALETTES[0] = MapStyle.FEW_COLORS;     // not an AMOLED screen, so one with 64 colours
+        }
         _store = new MapStore();
         _map = new MapRenderer(_store);
         Maps.load(_store);
@@ -160,7 +171,7 @@ class MapField extends WatchUi.DataField {
         var night = !on || Settings.theme == Settings.THEME_NIGHT || (Settings.theme == Settings.THEME_AUTO && _dark);
         var theme = night ? 1 : 0;
         var nav = _nav;
-        var big = _h > 300;             // small layouts only get the map
+        var big = _h > _screen * 0.77;             // small layouts only get the map
         var guided = nav != null && nav.found && _fix && big;
         var card = guided && showsFork(nav as Navigator, _guide as Guide);
         var zoom = zoomNow();
@@ -185,14 +196,14 @@ class MapField extends WatchUi.DataField {
         drawScale(dc, theme, zoom);
         if (big) {
             if (Settings.places) {
-                drawButton(dc, 27, _h / 2, false);
-                drawButton(dc, _w - 27, _h / 2, true);
+                drawButton(dc, dp(27), _h / 2, false);
+                drawButton(dc, _w - dp(27), _h / 2, true);
             }
             if (turning) {
                 drawNorth(dc, angle);
             }
         }
-        if (_w < 300) {
+        if (_w < 300 * _u) {
             return;             // no room for messages
         }
         if (guided) {
@@ -234,10 +245,10 @@ class MapField extends WatchUi.DataField {
         }
         var center = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(_w / 2, _h / 2 - (_h > 150 ? 18 : 0), Graphics.FONT_TINY, WatchUi.loadResource(Rez.Strings.MapOff) as String, center);
-        if (_h > 150) {
+        dc.drawText(_w / 2, _h / 2 - (_h > dp(150) ? dp(18) : 0), Graphics.FONT_TINY, WatchUi.loadResource(Rez.Strings.MapOff) as String, center);
+        if (_h > dp(150) && _touch) {
             dc.setColor(0x777777, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(_w / 2, _h / 2 + 20, Graphics.FONT_XTINY, WatchUi.loadResource(Rez.Strings.TapOn) as String, center);
+            dc.drawText(_w / 2, _h / 2 + dp(20), Graphics.FONT_XTINY, WatchUi.loadResource(Rez.Strings.TapOn) as String, center);
         }
     }
 
@@ -248,7 +259,7 @@ class MapField extends WatchUi.DataField {
         var cos = Math.cos(angle) / upp;
         var sin = Math.sin(angle) / upp;
         dc.setColor(MapStyle.PALETTES[1][MapStyle.ROUTE], Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(6);
+        dc.setPenWidth(dp(6));
         var i = nav.index > 10 ? nav.index - 10 : 0;
         var end = i + 150 < r.count ? i + 150 : r.count;
         var px = 0.0;
@@ -267,11 +278,17 @@ class MapField extends WatchUi.DataField {
         }
     }
 
+    // A length in pixels that suits this watch.
+    private function dp(n as Numeric) as Number {
+        return (n * _u + 0.5).toNumber();
+    }
+
     private function loadFonts() as Void {
         // place, place, hamlet, peak, water, wood, road, height
         var sizes = [26, 23, 21, 21, 21, 21, 19, 18];
         for (var i = 0; i < sizes.size(); i++) {
-            var f = Graphics has :getVectorFont ? Graphics.getVectorFont({:face => ["RobotoCondensedBold", "RobotoCondensedRegular"], :size => sizes[i]}) : null;
+            var f = Graphics has :getVectorFont ? Graphics.getVectorFont({:face => ["RobotoCondensedBold", "RobotoCondensedRegular"], :size => dp(sizes[i])}) : null;
+            _plain = f == null;
             _fonts.add(f != null ? f : Graphics.FONT_XTINY);
         }
     }
@@ -282,7 +299,7 @@ class MapField extends WatchUi.DataField {
         var cos = Math.cos(angle);
         var sin = Math.sin(angle);
         var colors = MapStyle.TEXTS[theme];
-        var used = [[sx - 14, sy - 18, sx + 14, sy + 14], [0, _h / 2 - 20, 47, _h / 2 + 20], [_w - 47, _h / 2 - 20, _w, _h / 2 + 20]] as Array<Array<Numeric> >;
+        var used = [[sx - dp(14), sy - dp(18), sx + dp(14), sy + dp(14)], [0, _h / 2 - dp(20), dp(47), _h / 2 + dp(20)], [_w - dp(47), _h / 2 - dp(20), _w, _h / 2 + dp(20)]] as Array<Array<Numeric> >;
         for (var i = 0; i < list.size() && used.size() < 14; i++) {
             var l = list[i];
             var dx = ((l[1] as Number) - _x).toFloat() / upp;
@@ -336,23 +353,23 @@ class MapField extends WatchUi.DataField {
     private function drawPosition(dc as Dc, x as Number, y as Number, a as Float) as Void {
         if (!_fix) {
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(x, y, 9);
+            dc.fillCircle(x, y, dp(9));
             dc.setColor(0x777777, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(x, y, 6);
+            dc.fillCircle(x, y, dp(6));
             return;
         }
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        arrow(dc, x, y, a, 23);
+        arrow(dc, x, y, a, dp(23));
         dc.setColor(0xE01020, Graphics.COLOR_TRANSPARENT);
-        arrow(dc, x, y, a, 17);
+        arrow(dc, x, y, a, dp(17));
     }
 
     // A small N on the edge of the screen that points north.
     private function drawNorth(dc as Dc, angle as Float) as Void {
-        var x = _w / 2 - (_w / 2 - 16) * Math.sin(angle);
-        var y = _h / 2 - (_h / 2 - 16) * Math.cos(angle);
+        var x = _w / 2 - (_w / 2 - dp(16)) * Math.sin(angle);
+        var y = _h / 2 - (_h / 2 - dp(16)) * Math.cos(angle);
         dc.setColor(0xC01818, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x, y, 13);
+        dc.fillCircle(x, y, dp(13));
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, y, _fonts[2], "N", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
@@ -361,25 +378,25 @@ class MapField extends WatchUi.DataField {
         var z = Settings.zoom;
         var on = plus ? z > 0 : z < MapStyle.ZOOMS.size() - 1;
         dc.setColor(0x333333, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x, y, 20);
+        dc.fillCircle(x, y, dp(20));
         dc.setColor(on ? Graphics.COLOR_WHITE : 0x777777, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(x - 9, y - 2, 19, 4);
+        dc.fillRectangle(x - dp(9), y - dp(2), dp(19), dp(4));
         if (plus) {
-            dc.fillRectangle(x - 2, y - 9, 4, 19);
+            dc.fillRectangle(x - dp(2), y - dp(9), dp(4), dp(19));
         }
     }
 
     private function drawScale(dc as Dc, theme as Number, zoom as Number) as Void {
         var upp = MapStyle.ZOOMS[zoom][1];
         var meters = [50, 100, 200, 500, 1000, 2000][zoom];
-        var px = (meters / (_mpu * upp)).toNumber();
+        var wide = (meters / (_mpu * upp)).toNumber();
         var y = (_h * 0.93).toNumber();
         var colors = MapStyle.TEXTS[theme];
         dc.setColor(colors[5], Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(_w / 2 - px / 2 - 2, y - 2, px + 4, 7);
+        dc.fillRectangle(_w / 2 - wide / 2 - 2, y - 2, wide + 4, 7);
         dc.setColor(colors[0], Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(_w / 2 - px / 2, y, px, 3);
-        dc.drawText(_w / 2, y - 13, _fonts[6], distance(meters), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.fillRectangle(_w / 2 - wide / 2, y, wide, 3);
+        dc.drawText(_w / 2, y - (_plain ? dc.getFontHeight(_fonts[6]) / 2 : dp(13)), _fonts[6], distance(meters), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     private function distance(m as Number) as String {
@@ -392,8 +409,8 @@ class MapField extends WatchUi.DataField {
     private function banner(dc as Dc, text as String, angle as Float?, color as Number) as Void {
         var font = Graphics.FONT_TINY;
         var size = dc.getTextDimensions(text, font);
-        var icon = angle == null ? 0 : 40;
-        var w = size[0] + icon + 32;
+        var icon = angle == null ? 0 : dp(40);
+        var w = size[0] + icon + dp(32);
         var h = size[1] + 8;
         var x = _w / 2 - w / 2;
         // low enough for the corners to stay on the round screen
@@ -406,9 +423,9 @@ class MapField extends WatchUi.DataField {
         dc.fillRoundedRectangle(x, y, w, h, h / 2);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         if (angle != null) {
-            arrow(dc, x + 32, y + h / 2, angle, 17);
+            arrow(dc, x + dp(32), y + h / 2, angle, dp(17));
         }
-        dc.drawText(x + 16 + icon, y + h / 2, font, text, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(x + dp(16) + icon, y + h / 2, font, text, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     // What to do next: the way back, a drawing of the fork just ahead, or how far the next turn is.
@@ -447,26 +464,29 @@ class MapField extends WatchUi.DataField {
         var y = (h * 0.62).toNumber();
         var size = h * 0.4;
         dc.setColor(0x8C949C, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(8);
+        dc.setPenWidth(dp(8));
         for (var i = 1; i <= guide.wrongWays(); i++) {
             var w = Math.toRadians(guide.angle(i));
             var wx = x + size * Math.sin(w);
             var wy = y - size * Math.cos(w);
             dc.drawLine(x, y, wx, wy);
-            dc.fillCircle(wx, wy, 4);
+            dc.fillCircle(wx, wy, dp(4));
         }
         dc.setColor(0xFF40FF, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(15);
-        dc.drawLine(x, h - 8, x, y);
-        dc.fillCircle(x, y, 7);
+        dc.setPenWidth(dp(15));
+        dc.drawLine(x, h - dp(8), x, y);
+        dc.fillCircle(x, y, dp(7));
         var a = Math.toRadians(guide.angle(0));
         var sin = Math.sin(a);
         var cos = Math.cos(a);
-        var tx = x + (size - 14) * sin;
-        var ty = y - (size - 14) * cos;
+        var tx = x + (size - dp(14)) * sin;
+        var ty = y - (size - dp(14)) * cos;
+        var long = dp(24);
+        var side = dp(18);
+        var back = dp(3);
         dc.drawLine(x, y, tx, ty);
-        dc.fillPolygon([[tx + 24 * sin, ty - 24 * cos], [tx + 18 * cos - 3 * sin, ty + 18 * sin + 3 * cos],
-            [tx - 18 * cos - 3 * sin, ty - 18 * sin + 3 * cos]] as Array<Point2D>);
+        dc.fillPolygon([[tx + long * sin, ty - long * cos], [tx + side * cos - back * sin, ty + side * sin + back * cos],
+            [tx - side * cos - back * sin, ty - side * sin + back * cos]] as Array<Point2D>);
         var left = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         var d = guide.ahead();
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
@@ -476,7 +496,11 @@ class MapField extends WatchUi.DataField {
         if (n > 1) {
             // only a help: there may be paths that the map does not know, so the direction comes first
             dc.setColor(0xB0B8C0, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(_w * 0.53, h * 0.85, _fonts[4], Lang.format(WatchUi.loadResource(Rez.Strings.NumberOne) as String, [guide.choice(), n]), left);
+            var which = Lang.format(WatchUi.loadResource(Rez.Strings.NumberOne) as String, [guide.choice(), n]);
+            if (dc.getTextWidthInPixels(which, _fonts[4]) > _w * 0.44) {
+                which = guide.choice() + " / " + n;     // the font of this watch is too wide
+            }
+            dc.drawText(_w * 0.53, h * 0.85, _fonts[4], which, left);
         }
     }
 
@@ -499,10 +523,13 @@ class MapField extends WatchUi.DataField {
     private function drawLeft(dc as Dc, nav as Navigator, theme as Number) as Void {
         var text = distance(nav.left());
         var y = (_h * 0.835).toNumber();
+        if (_plain) {                   // the text of the scale is taller
+            y = (_h * 0.93).toNumber() - dc.getFontHeight(_fonts[6]) - dp(15);
+        }
         var center = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
-        var w = dc.getTextWidthInPixels(text, _fonts[0]) + 24;
+        var w = dc.getTextWidthInPixels(text, _fonts[0]) + dp(24);
         dc.setColor(MapStyle.PALETTES[theme][MapStyle.ROUTE], Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(_w / 2 - w / 2, y - 15, w, 30, 15);
+        dc.fillRoundedRectangle(_w / 2 - w / 2, y - dp(15), w, dp(30), dp(15));
         dc.setColor(theme == 0 ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
         dc.drawText(_w / 2, y, _fonts[0], text, center);
     }
@@ -511,27 +538,28 @@ class MapField extends WatchUi.DataField {
         var text = distance(d);
         var font = Graphics.FONT_TINY;
         var size = dc.getTextDimensions(text, font);
-        var w = size[0] + 84;
-        var h = 50;
+        var w = size[0] + dp(84);
+        var h = dp(50);
         var x = _w / 2 - w / 2;
         var y = (_h * 0.05).toNumber();
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(x - 2, y - 2, w + 4, h + 4, 27);
+        dc.fillRoundedRectangle(x - 2, y - 2, w + 4, h + 4, h / 2 + 2);
         dc.setColor(0x1058B0, Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(x, y, w, h, 25);
+        dc.fillRoundedRectangle(x, y, w, h, h / 2);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         // a stem from below, then the new direction
         var a = Math.toRadians(degrees);
-        var cx = x + 36;
+        var cx = x + dp(36);
         var cy = y + h / 2 + 2;
-        var tx = cx + 14 * Math.sin(a);
-        var ty = cy - 14 * Math.cos(a);
-        dc.setPenWidth(6);
-        dc.drawLine(cx, y + h - 6, cx, cy);
+        var tx = cx + dp(14) * Math.sin(a);
+        var ty = cy - dp(14) * Math.cos(a);
+        var tip = dp(9);
+        dc.setPenWidth(dp(6));
+        dc.drawLine(cx, y + h - dp(6), cx, cy);
         dc.drawLine(cx, cy, tx, ty);
-        dc.fillCircle(cx, cy, 3);
-        dc.fillPolygon([[tx + 9 * Math.sin(a), ty - 9 * Math.cos(a)],
-            [tx + 9 * Math.cos(a), ty + 9 * Math.sin(a)], [tx - 9 * Math.cos(a), ty - 9 * Math.sin(a)]] as Array<Point2D>);
-        dc.drawText(x + 66, y + h / 2, font, text, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.fillCircle(cx, cy, dp(3));
+        dc.fillPolygon([[tx + tip * Math.sin(a), ty - tip * Math.cos(a)],
+            [tx + tip * Math.cos(a), ty + tip * Math.sin(a)], [tx - tip * Math.cos(a), ty - tip * Math.sin(a)]] as Array<Point2D>);
+        dc.drawText(x + dp(66), y + h / 2, font, text, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 }

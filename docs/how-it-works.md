@@ -10,8 +10,14 @@ See also [Installation](install.md) and [Build it yourself](build.md).
   Under the profile are up to three values, chosen in the same menu: pace, average pace, speed, distance, heart rate, time or altitude.
   At first they are pace, distance and heart rate.
 
-The Forerunner 165 seems to allow only two custom screens in one activity (found on the watch), so there is one slope screen. The code for both is in `watch/app/` and
+The Forerunner 165 allows only two custom screens in one activity (found on the watch), so there is one slope screen. The code for both is in `watch/app/` and
 `watch/slope/`, with the route code in `watch/app/shared/`.
+
+## Different watches
+`watch/watches.json` gives the file name of each watch, and the two `manifest.xml` list the ones that can be built; [Supported watches](watches.md) says what was tried. The drawings were made on a screen 390 pixels wide:
+`dp()` in `MapField.mc` turns those pixels into the ones of the watch. Screens with 64 colours get their own palette (`FEW` in `tools/style.py`). The Forerunner 255 and 255S
+allow half as many instructions per call, so `work()` in `shared/Clock.mc` gives them less to do at a time; too much and the watch stops the field.
+To add a watch, put it in the manifest and in `watches.json`, and try it in the simulator. The map uses 130 to 145 KB of memory and more in dense cities, the slope about 30 KB.
 
 ## Send a GPX from an Android phone
 1. Install "Watch routes" on the phone (source in `phone/`), and download the maps in it.

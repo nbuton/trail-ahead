@@ -7,6 +7,9 @@ DAY=dict(land="#F7F3E6",town="#E0D9D3",grass="#D9EBBE",scrub="#C6DDA0",forest="#
  path="#C2442D",white="#FFFFFF",tertiary="#FFF29A",secondary="#FFD861",primary="#FFAE4A",motorway="#F0705A",case="#80796F",route="#B000D8")
 NIGHT=dict(land="#000000",town="#2A2724",grass="#10260F",scrub="#1A2A0C",forest="#0D3A16",water="#12518A",height="#6B4C22",track="#C98F52",
  path="#FF8A4A",white="#A8A8A8",tertiary="#D9CB72",secondary="#F0C040",primary="#FF9A30",motorway="#FF6A55",case="#5C5C62",route="#FF40FF")
+# By day on a screen that shows only 64 colours, such as the Forerunner 255's: each part of a colour is 00, 55, AA or FF.
+FEW=dict(land="#FFFFFF",town="#AAAAAA",grass="#FFFFAA",scrub="#AAFFAA",forest="#55AA55",water="#00AAFF",height="#FFAA55",track="#AA5500",
+ path="#AA0000",white="#FFFFFF",tertiary="#FFFF55",secondary="#FFAA00",primary="#FF5500",motorway="#FF0000",case="#555555",route="#AA00FF")
 KIND=dict(industry="town",sand="tertiary",wetland="scrub",contour="height",index="height",stream="water",river="water",rail="case",foot="path",service="white",minor="white")
 TEXT=dict(day=dict(text="#1E1E1E",halo="#FFFFFF",tw="#14619E",tf="#2F6B22",tr="#5A3A00",th="#7A5220"),
  night=dict(text="#FFFFFF",halo="#000000",tw="#7CC4FF",tf="#8FD67C",tr="#FFD98A",th="#B98C50"))
@@ -21,6 +24,7 @@ def monkeyc(kinds,poly):
     s+=f"    const LAST_AREA = {poly};\n    const ROUTE = {SLOTS.index('route')};\n    const CASE = {SLOTS.index('case')};\n"
     s+="    const ZOOMS = ["+", ".join(f"[{a}, {b}]" for a,b in ZOOMS)+"] as Array<Array<Number> >;\n"
     s+="    const PALETTES = [\n"+",\n".join("        ["+", ".join(h(t[k]) for k in SLOTS)+"]" for t in(DAY,NIGHT))+"\n    ] as Array<Array<Number> >;\n"
+    s+="    // the first palette on a screen with only 64 colours\n    const FEW_COLORS = ["+", ".join(h(FEW[k]) for k in SLOTS)+"] as Array<Number>;\n"
     s+="    // palette slot of each feature kind\n    const SLOT = ["+", ".join(str(SLOTS.index(KIND.get(k,k))) for k in kinds)+"] as Array<Number>;\n"
     s+="    // line width of each kind (after the areas) per zoom; 0 is hidden\n    const WIDTHS = [\n"+",\n".join("        ["+", ".join(str(WIDTH[k][z]) for k in kinds[poly+1:])+"]" for z in range(len(ZOOMS)))+"\n    ] as Array<Array<Number> >;\n"
     s+="    const FIRST_CASED = "+str(min(kinds.index(k) for k in CASED))+";\n"

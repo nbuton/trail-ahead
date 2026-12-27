@@ -252,7 +252,7 @@ module Maps {
         }
         var l = _looking as Array<Array<Number> >;
         var most = full ? SWAP : PICKS;
-        var left = LOOK;
+        var left = work(LOOK, LOOK * 2 / 5);
         while (_lookAt[0] < sources.size()) {
             var s = sources[_lookAt[0]];
             var end = s.start(1);

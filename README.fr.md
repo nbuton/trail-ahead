@@ -4,7 +4,7 @@
 
 <p align="center">
 Cartes hors ligne et guidage pour la randonnée, la course et le trail,<br>
-dans les activités Randonnée et Course d'une <b>Garmin Forerunner 165</b>.
+dans les activités Randonnée et Course des <b>montres Garmin sans cartes</b>.
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@ dans les activités Randonnée et Course d'une <b>Garmin Forerunner 165</b>.
 
 ![Une bifurcation sur la montre, un parcours dans l'application Android et une montée sur la montre](docs/images/hero-fr.png)
 
-> Encore en test. Fait seulement pour la **Forerunner 165** (pas la Music) et un téléphone **Android**. Il y a des cartes de la France, de l’Allemagne, de la Belgique, du Luxembourg, de la Suisse, de l’Italie et de l’Espagne.
+> Encore en test. Utilisé sur une vraie **Forerunner 165** ; [27 autres montres](docs/watches.fr.md), comme les vívoactive 5, Venu 3 et Forerunner 265, ont été essayées seulement dans le simulateur de Garmin. Il faut un téléphone **Android**. Il y a des cartes de la France, de l’Allemagne, de la Belgique, du Luxembourg, de la Suisse, de l’Italie et de l’Espagne.
 > C'est un projet personnel. Il n'est ni fait ni approuvé par Garmin.
 > Ne comptez pas seulement dessus pour votre sécurité : la carte ne connaît pas tous les chemins.
 
@@ -48,6 +48,8 @@ Elle montre vos parcours GPX sur la carte hors ligne avec leur profil, et en env
 *Les images viennent du simulateur de la montre et de l'application lancée sur un ordinateur, avec des parcours et des valeurs inventés. La montre et le téléphone autour sont dessinés.*
 
 ## Que voulez-vous installer ?
+
+**Cherchez d'abord votre montre dans la [liste des montres compatibles](docs/watches.fr.md).** Chaque modèle a son propre fichier, un zip qui contient les fichiers ci-dessous.
 
 | Choix | Sur la montre | Sur le téléphone |
 |---|---|---|

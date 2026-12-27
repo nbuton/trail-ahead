@@ -4,7 +4,7 @@
 
 Comment utiliser Trail Ahead une fois les écrans installés sur la montre et l'application sur le téléphone. Pour l'installation, voir [Installation](install.fr.md).
 
-Ce guide correspond à la carte 0.7.3, à l'écran Pente 0.2.1 et à l'application Android 1.8.1. Les noms des boutons suivent la langue de la montre et du téléphone.
+Ce guide correspond à la carte 0.7.4, à l'écran Pente 0.2.2 et à l'application Android 1.8.2. Il décrit les boutons et les menus de la Forerunner 165 ; sur les [autres montres](watches.fr.md), ils peuvent être différents. Les noms des boutons suivent la langue de la montre et du téléphone.
 
 **Sommaire :** [Première sortie](#première-sortie) · [Ajouter les écrans](#1-ajouter-les-écrans-à-une-activité) · [Envoyer un parcours](#2-envoyer-un-parcours-à-la-montre) · [La carte](#3-lécran-carte) · [Navigation](#4-la-navigation) ([est-elle active ?](#la-navigation-est-elle-active-), [désactiver un parcours](#désactiver-un-parcours)) · [L'écran Pente](#5-lécran-pente) · [Zones de carte](#6-des-cartes-pour-un-voyage) · [L'application](#7-lapplication-du-téléphone) · [Tous les réglages](#8-tous-les-réglages) · [Problèmes](#9-en-cas-de-problème)
 
@@ -29,7 +29,7 @@ Sur la montre :
 5. La montre demande « Modifier les paramètres du champ de données ? ». Vous pouvez répondre non : les réglages de départ conviennent pour commencer.
 6. Faites de même pour **Pente**.
 
-La Forerunner 165 semble accepter **deux écrans personnalisés par activité**. Si « Données personnalisées » n'est pas proposé, supprimez d'abord un écran personnalisé. Faites cet ajout pour chaque activité où vous voulez ces écrans.
+La Forerunner 165 accepte **deux écrans personnalisés par activité** ; d'autres modèles peuvent être différents. Si « Données personnalisées » n'est pas proposé, supprimez d'abord un écran personnalisé. Faites cet ajout pour chaque activité où vous voulez ces écrans.
 
 Pendant l'activité, passez d'un écran à l'autre avec **UP** et **DOWN**.
 
@@ -87,7 +87,7 @@ La carte montre les routes, les chemins, les forêts, l'eau, les courbes de nive
 
 **Zoomer au toucher.** Touchez la carte près du bord gauche ou droit. Une fois **−** et **+** affichés, le tiers gauche dézoome et le tiers droit zoome ; le milieu ne fait rien. S'ils n'apparaissent jamais, chaque appui passe au zoom suivant. Il y en a six : environ 300 m, 600 m, 1,2 km, 2,4 km, 5 km et 10 km de large. La carte peut mettre quelques secondes à se redessiner.
 
-**Sans toucher l'écran**, utilisez **Zoom +** et **Zoom −** dans les [réglages du champ](#8-tous-les-réglages).
+**Sans toucher l'écran**, par exemple sur la Forerunner 255, utilisez **Zoom +** et **Zoom −** dans les [réglages du champ](#8-tous-les-réglages).
 
 **Économiser la batterie.** Désactivez **Afficher la carte** dans les réglages du champ. L'écran devient noir, mais garde votre parcours, la distance restante et toutes les indications. Un appui sur l'écran fait revenir la carte.
 

@@ -4,7 +4,7 @@
 
 <p align="center">
 Offline maps and guidance for hiking, running and trail running,<br>
-inside the Hike and Run activities of a <b>Garmin Forerunner 165</b>.
+inside the Hike and Run activities of <b>Garmin watches that have no maps</b>.
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@ inside the Hike and Run activities of a <b>Garmin Forerunner 165</b>.
 
 ![A fork on the watch, a route in the Android app, and a climb on the watch](docs/images/hero-en.png)
 
-> Still being tested. Made only for the **Forerunner 165** (not the Music) and an **Android** phone. There are maps of France, Germany, Belgium, Luxembourg, Switzerland, Italy and Spain.
+> Still being tested. Used on a real **Forerunner 165**; [27 other watches](docs/watches.md), such as the vívoactive 5, Venu 3 and Forerunner 265, were tested only in Garmin's simulator. You need an **Android** phone. There are maps of France, Germany, Belgium, Luxembourg, Switzerland, Italy and Spain.
 > This is a personal project. It is not made or endorsed by Garmin.
 > Don't rely on it alone for your safety: the map does not know every path.
 
@@ -49,6 +49,8 @@ It shows your GPX routes on the offline map with their profile, and sends one to
 
 ## What do you want to install?
 
+**First look for your watch in the [list of supported watches](docs/watches.md).** Each model has its own file, a zip with the files below.
+
 | Choice | On the watch | On the phone |
 |---|---|---|
 | **Only the map** | `OFFLINEMAP.PRG` | `WatchRoutes.apk` |
@@ -65,7 +67,7 @@ To put whole departments in the watch by cable, or to change something, [build i
 
 ## The code
 
-- `watch/app`: the map and the guidance. `watch/slope`: the slope screen. `watch/tools`: making the maps and copying to the watch.
+- `watch/watches.json`: the names of the watches. `watch/app`: the map and the guidance. `watch/slope`: the slope screen. `watch/tools`: making the maps and copying to the watch.
 - `phone/app`: the Android app. `phone/test`: checks on a computer.
 - [Build it yourself](docs/build.md)
 - [How it works, and how to change it](docs/how-it-works.md)

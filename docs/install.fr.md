@@ -6,7 +6,7 @@ Comptez environ 15 minutes, sans aucune programmation.
 
 **Il vous faut :**
 
-- Une Garmin **Forerunner 165**. Les fichiers sont faits pour cette montre seulement, pas pour la Forerunner 165 Music ni d'autres modèles.
+- Une des [montres Garmin compatibles](watches.fr.md). Seule la Forerunner 165 a été essayée en vrai, les autres dans le simulateur de Garmin.
 - Un téléphone **Android** (Android 8 ou plus récent) avec Garmin Connect, déjà associé à la montre. Il n'y a pas de version iPhone.
 - Un ordinateur et le câble USB de la montre, une fois pour l'installation.
 
@@ -18,16 +18,17 @@ Comptez environ 15 minutes, sans aucune programmation.
 | **Seulement la pente** | `PENTE.PRG` | `WatchRoutes.apk` |
 | **Les deux** | les deux fichiers | `WatchRoutes.apk` |
 
-Vous pouvez commencer par l'un et ajouter l'autre plus tard. La Forerunner 165 semble accepter deux écrans personnalisés par activité, donc les deux tiennent.
+Les deux fichiers pour la montre sont dans le zip de votre modèle. Quelques montres [n'ont droit qu'à la pente](watches.fr.md#bon-à-savoir).
+
+Vous pouvez commencer par l'un et ajouter l'autre plus tard. La Forerunner 165 accepte deux écrans personnalisés par activité, donc les deux tiennent. D'autres modèles peuvent être différents.
 
 ## 1. Mettre les écrans sur la montre
 
-Sur l'ordinateur, téléchargez ce que vous avez choisi :
+1. Sur l'ordinateur, téléchargez le zip de **votre modèle exact** dans la [liste des montres](watches.fr.md).
+2. Décompressez-le : double-clic sur un Mac, ou clic droit puis **Extraire tout** sous Windows. La montre ne sait pas lire le zip lui-même.
+3. Il contient `OFFLINEMAP.PRG` (carte) et `PENTE.PRG` (pente). Prenez ceux que vous voulez.
 
-- Carte : [OFFLINEMAP.PRG](https://github.com/nbuton/trail-ahead/releases/latest/download/OFFLINEMAP.PRG)
-- Pente : [PENTE.PRG](https://github.com/nbuton/trail-ahead/releases/latest/download/PENTE.PRG)
-
-Branchez ensuite la montre avec son câble, et copiez les fichiers :
+Branchez ensuite la montre avec son câble, et copiez ces fichiers :
 
 **Windows**
 
@@ -37,7 +38,7 @@ Branchez ensuite la montre avec son câble, et copiez les fichiers :
 
 **Mac**
 
-1. Un Mac n'affiche pas la montre tout seul. Installez l'application gratuite [OpenMTP](https://openmtp.ganeshrvel.com/).
+1. Si la montre apparaît dans le Finder, ouvrez-la et passez à l'étape 3. La plupart des modèles n'y sont pas : installez alors l'application gratuite [OpenMTP](https://openmtp.ganeshrvel.com/).
 2. Fermez Garmin Express et les autres programmes qui utilisent la montre, puis ouvrez OpenMTP.
 3. Dans la mémoire de la montre, ouvrez le dossier `GARMIN`, puis `Apps`, et copiez-y les fichiers.
 
@@ -54,7 +55,7 @@ Vous avez alors l'application **Parcours montre**.
 
 ## 3. Ajouter les écrans à votre activité
 
-Sur la montre, une fois pour chaque activité (Course, Randonnée…) :
+Sur la montre, une fois pour chaque activité (Course, Randonnée…). Ce sont les boutons et les menus de la Forerunner 165 ; d'autres modèles peuvent être différents :
 
 1. Maintenez **UP** → activités et applications → votre activité → ses paramètres → écrans de données → ajouter → **Données personnalisées**.
 2. Prenez la disposition à **un seul champ**, puis **Champs Connect IQ** → **Carte hors ligne**.
@@ -88,7 +89,7 @@ Si vous avez fabriqué la carte vous-même avec vos départements, ne mettez pas
 | Problème | À essayer |
 |---|---|
 | L'ordinateur n'affiche pas la montre | Déverrouillez la montre, débranchez-la et rebranchez-la. Prenez le câble d'origine : certains ne font que charger. |
-| « Carte hors ligne » n'est pas dans la liste sur la montre | Vérifiez que le fichier a été copié dans `GARMIN/Apps`, que la montre est une Forerunner 165 (pas la Music), et redémarrez-la. |
+| « Carte hors ligne » n'est pas dans la liste sur la montre | Vérifiez que le fichier a été copié dans `GARMIN/Apps`, qu'il vient du zip de votre modèle exact, et redémarrez la montre. |
 | Android refuse d'installer par-dessus une application déjà là | Elle a une autre signature, par exemple parce que vous l'avez fabriquée vous-même. Désinstallez-la d'abord ; ses parcours sont alors perdus. |
 | La carte reste vide | Envoyez une zone (étape 4). Avant le signal GPS, la montre montre la première zone qu'elle contient. |
 
