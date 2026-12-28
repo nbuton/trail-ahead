@@ -1,0 +1,261 @@
+[
+ {
+  "id": "fr165",
+  "name": "Forerunner 165",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "fr165m",
+  "name": "Forerunner 165 Music",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "fr170",
+  "name": "Forerunner 170",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "fr170m",
+  "name": "Forerunner 170 Music",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "fr255",
+  "name": "Forerunner 255",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "fr255m",
+  "name": "Forerunner 255 Music",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "fr255s",
+  "name": "Forerunner 255S",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "fr255sm",
+  "name": "Forerunner 255S Music",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "fr265",
+  "name": "Forerunner 265",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "fr265s",
+  "name": "Forerunner 265S",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "fr57042mm",
+  "name": "Forerunner 570, 42 mm",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "fr57047mm",
+  "name": "Forerunner 570, 47 mm",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "fr70",
+  "name": "Forerunner 70",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "venu2",
+  "name": "Venu 2",
+  "limit": 31000000,
+  "sizes": [
+   400,
+   1000,
+   1400
+  ]
+ },
+ {
+  "id": "venu2plus",
+  "name": "Venu 2 Plus",
+  "limit": 31000000,
+  "sizes": [
+   400,
+   1000,
+   1400
+  ]
+ },
+ {
+  "id": "venu2s",
+  "name": "Venu 2S",
+  "limit": 31000000,
+  "sizes": [
+   400,
+   1000,
+   1400
+  ]
+ },
+ {
+  "id": "venu3",
+  "name": "Venu 3",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "venu3s",
+  "name": "Venu 3S",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "venu441mm",
+  "name": "Venu 4, 41 mm",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "venu445mm",
+  "name": "Venu 4, 45 mm",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "venusq2",
+  "name": "Venu Sq 2",
+  "limit": 31000000,
+  "sizes": [
+   400,
+   1000,
+   1400
+  ]
+ },
+ {
+  "id": "venusq2m",
+  "name": "Venu Sq 2 Music",
+  "limit": 31000000,
+  "sizes": [
+   400,
+   1000,
+   1400
+  ]
+ },
+ {
+  "id": "vivoactive5",
+  "name": "v\u00edvoactive 5",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ },
+ {
+  "id": "vivoactive6",
+  "name": "v\u00edvoactive 6",
+  "limit": 65000000,
+  "sizes": [
+   400,
+   1000,
+   1800,
+   2800
+  ]
+ }
+]
