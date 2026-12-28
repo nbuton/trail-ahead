@@ -71,13 +71,18 @@ At first the map screen is empty. The maps go to the phone first, once, and from
 2. Tap **Add**, then **Around a point**. Choose a place and a distance. Begin with a small one: the transfer takes 2 to 3 minutes per MB.
 3. Keep the phone near, with Garmin Connect connected. Open the activity on the watch, without starting it, and stay on the map screen until the app says **On the watch**.
 
-There is room for 9.6 MB at a time. For routes, navigation and everything else, see the [user guide](user-guide.md).
+**Or by USB cable:** whole regions, up to about 60 MB, that stay on the watch.
+
+1. On the computer, open the [map page](https://nbuton.github.io/trail-ahead/), choose your watch and your regions, and tap **Make the file**.
+2. Copy the `OFFLINEMAP.PRG` that it makes to the watch as in step 1, in place of the one from the zip.
+
+Both work together. By phone there is room for 9.6 MB at a time. For routes, navigation and everything else, see the [user guide](user-guide.md).
 
 ## Update
 
 Download the new files and do steps 1 and 2 again, over the old ones. Your routes and map areas stay in the phone app.
 
-If you built the map yourself with your own departments, don't put `OFFLINEMAP.PRG` from the release over it: it contains no departments.
+If you chose regions on the [map page](https://nbuton.github.io/trail-ahead/), make a new file there instead of taking `OFFLINEMAP.PRG` from the zip, which contains no regions. If the areas or the route sent by the phone are missing afterwards, send them again from the app.
 
 ## Remove
 
@@ -91,6 +96,7 @@ If you built the map yourself with your own departments, don't put `OFFLINEMAP.P
 | The computer does not show the watch | Unlock the watch, unplug it and plug it in again. Use the original cable: some only charge. |
 | "Offline Map" is not in the list on the watch | Check that you copied the file to `GARMIN/Apps`, that it came from the zip of your exact model, and restart the watch. |
 | Android refuses to install over an app that is there | It has another signature, for example because you built it yourself. Uninstall it first; its routes are then lost. |
+| The new map file changes nothing on the watch | The name must be exactly `OFFLINEMAP.PRG`, not `OFFLINEMAP (1).PRG`. If that is not it, remove "Offline Map" as described above, and copy the file again. |
 | The map stays empty | Send a map area (step 4). Before the GPS fix, the watch shows the first area that it has. |
 
 Other problems are in the [user guide](user-guide.md#9-when-something-does-not-work).

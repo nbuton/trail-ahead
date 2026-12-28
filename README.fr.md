@@ -61,6 +61,8 @@ Les fichiers sont dans la [dernière version](https://github.com/nbuton/trail-ah
 
 **[Installation pas à pas](docs/install.fr.md)**, puis le [guide d'utilisation](docs/user-guide.fr.md) pour la navigation, les zones de carte et les réglages.
 
+**Des régions entières, toujours sur la montre :** [choisissez-les sur cette page](https://nbuton.github.io/trail-ahead/?lang=fr) et copiez le fichier par câble USB. Il y a jusqu'à environ 60 Mo, en plus des 10 Mo de zones du téléphone, et rien à installer ni à compiler.
+
 La [compilation](docs/build.md), le [fonctionnement du code](docs/how-it-works.md) et la [licence](README.md#licence) sont décrits en anglais.
 
 ## Données

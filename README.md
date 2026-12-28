@@ -63,11 +63,12 @@ The files are in the [latest release](https://github.com/nbuton/trail-ahead/rele
 
 Then see the [user guide](docs/user-guide.md) ([en français](docs/user-guide.fr.md)) for navigation, map areas and the settings.
 
-To put whole departments in the watch by cable, or to change something, [build it yourself](docs/build.md).
+**Whole regions that are always on the watch:** [choose them on this page](https://nbuton.github.io/trail-ahead/) and copy the file by USB cable. That gives up to about 60 MB, besides the 10 MB for areas from the phone, and there is nothing to install or build. To change something in the code, [build it yourself](docs/build.md).
 
 ## The code
 
 - `watch/watches.json`: the names of the watches. `watch/app`: the map and the guidance. `watch/slope`: the slope screen. `watch/tools`: making the maps and copying to the watch.
+- `web`: the page that puts regions into the map file.
 - `phone/app`: the Android app. `phone/test`: checks on a computer.
 - [Build it yourself](docs/build.md)
 - [How it works, and how to change it](docs/how-it-works.md)

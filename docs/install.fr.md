@@ -71,13 +71,18 @@ Au début, l'écran carte est vide. Les cartes vont d'abord sur le téléphone, 
 2. Touchez **Ajouter**, puis **Autour d'un point**. Choisissez un lieu et une distance. Commencez petit : le transfert prend 2 à 3 minutes par Mo.
 3. Gardez le téléphone à côté, avec Garmin Connect connecté. Ouvrez l'activité sur la montre, sans la démarrer, et restez sur l'écran carte jusqu'à ce que l'application indique **Sur la montre**.
 
-Il y a de la place pour 9,6 Mo à la fois. Pour les parcours, la navigation et tout le reste, voir le [guide d'utilisation](user-guide.fr.md).
+**Ou par câble USB :** des régions entières, jusqu'à environ 60 Mo, qui restent sur la montre.
+
+1. Sur l'ordinateur, ouvrez la [page des cartes](https://nbuton.github.io/trail-ahead/?lang=fr), choisissez votre montre et vos régions, et cliquez sur **Fabriquer le fichier**.
+2. Copiez sur la montre le fichier `OFFLINEMAP.PRG` obtenu, comme à l'étape 1, à la place de celui du zip.
+
+Les deux marchent ensemble. Par le téléphone, il y a de la place pour 9,6 Mo à la fois. Pour les parcours, la navigation et tout le reste, voir le [guide d'utilisation](user-guide.fr.md).
 
 ## Mettre à jour
 
 Téléchargez les nouveaux fichiers et refaites les étapes 1 et 2, par-dessus les anciens. Vos parcours et vos zones restent dans l'application du téléphone.
 
-Si vous avez fabriqué la carte vous-même avec vos départements, ne mettez pas le fichier `OFFLINEMAP.PRG` de la version publiée par-dessus : il ne contient aucun département.
+Si vous avez choisi des régions sur la [page des cartes](https://nbuton.github.io/trail-ahead/?lang=fr), refaites-y un fichier au lieu de prendre `OFFLINEMAP.PRG` dans le zip, qui ne contient aucune région. Si les zones ou le parcours envoyés par le téléphone manquent ensuite, renvoyez-les depuis l'application.
 
 ## Désinstaller
 
@@ -91,6 +96,7 @@ Si vous avez fabriqué la carte vous-même avec vos départements, ne mettez pas
 | L'ordinateur n'affiche pas la montre | Déverrouillez la montre, débranchez-la et rebranchez-la. Prenez le câble d'origine : certains ne font que charger. |
 | « Carte hors ligne » n'est pas dans la liste sur la montre | Vérifiez que le fichier a été copié dans `GARMIN/Apps`, qu'il vient du zip de votre modèle exact, et redémarrez la montre. |
 | Android refuse d'installer par-dessus une application déjà là | Elle a une autre signature, par exemple parce que vous l'avez fabriquée vous-même. Désinstallez-la d'abord ; ses parcours sont alors perdus. |
+| Le nouveau fichier de carte ne change rien sur la montre | Le nom doit être exactement `OFFLINEMAP.PRG`, pas `OFFLINEMAP (1).PRG`. Sinon, supprimez « Carte hors ligne » comme indiqué plus haut, et copiez le fichier de nouveau. |
 | La carte reste vide | Envoyez une zone (étape 4). Avant le signal GPS, la montre montre la première zone qu'elle contient. |
 
 Les autres problèmes sont dans le [guide d'utilisation](user-guide.fr.md#9-en-cas-de-problème).

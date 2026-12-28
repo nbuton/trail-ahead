@@ -1,16 +1,16 @@
 # Build it yourself
 
 You don't need this to use Trail Ahead: the [release](https://github.com/nbuton/trail-ahead/releases/latest) has ready-made files, see [Installation](install.md).
-Build it to put whole departments in the watch by cable, or to change something.
+To put whole regions in the watch, use the [map page](https://nbuton.github.io/trail-ahead/). Build it yourself to change something.
 
 **Going from the release to your own build:** the phone only accepts an app over another one with the same signature, so remove the released app
-from the phone first. The watch may refuse too: then remove the screen there first.
+from the phone first. The Forerunner 165 accepts a map signed with another key; if your watch refuses, remove the screen there first.
 
 ## 1. Prepare the computer (Mac)
 
 1. Install Java and libusb: `brew install openjdk@21 libusb`.
 2. Install [Garmin's Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/), then the device of your watch in its SDK Manager (Forerunner 165, or see [another watch](#5-for-another-watch)).
-3. Make your signing key and keep it: the watch only accepts updates signed with the same key. Put it in the folder of this repository, or in the
+3. Make your signing key and keep it. Put it in the folder of this repository, or in the
    folder that contains it. Git ignores it.
 
    ```

@@ -87,6 +87,16 @@ The watch gives the app 10 MB for received maps. A larger department can still b
 of all of it and the detailed parts nearest to you and along the route, and exchanges far parts for near ones as you move, while the
 phone is near.
 
+## The map page
+
+`web/` is a page without a server part. `tools/templates.py` compiles the map app with empty places instead of maps, for every watch and in a few sizes, because each place costs
+about 18 bytes of the watch's memory. In the browser, `web/mapfile.js` puts the chosen `.map` files of garmin-maps into those places and signs the file with
+a key that it makes and keeps there. The result has the same content as what Garmin's compiler makes from the same maps. After every change of the watch app,
+make the templates again; the page and `templates/` are in the branch `gh-pages`.
+
+Five watches (Venu 2, 2 Plus, 2S, Sq 2 and Sq 2 Music) keep the list of places in the app's own memory, so they get at most 31 MB. For 11 of the 24 watches,
+these five included, Garmin's files don't give a limit for the size of an app; the others allow 64 MB.
+
 ## Several departments in the watch, by cable
 
 `my-sets.json`, or else `sets.json`, lists the map apps and their departments. Garmin allows 64 MB per app, about 48 MB of `.map` files, so a long list needs several apps. Each has its own id, which must never change, and its own data field on the watch.
