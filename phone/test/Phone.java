@@ -6,7 +6,7 @@ public class Phone {
   static void check(String what, boolean ok) { System.out.println((ok ? "ok     " : "FAILED ") + what); if (!ok) System.exit(1); }
   static Countries.Country france() throws IOException { for (Countries.Country n : Countries.known(c)) if (n.code.equals("FR")) return n; return null; }
   static MapShop.Files files = new MapShop.Files() {
-    public InputStream open(String n) throws IOException { if (n.equals("steps.json")) return new FileInputStream("app/assets/" + n); if (n.equals("builtin.txt")) return new ByteArrayInputStream(new byte[0]);
+    public InputStream open(String n) throws IOException { if (n.equals("steps.json")) return new FileInputStream("app/assets/" + n);
       for (File f : Countries.folders(c)) { InputStream in = Countries.file(f, n); if (in != null) return in; } throw new FileNotFoundException(n); }
     public List<InputStream> lists() { List<InputStream> l = new ArrayList<>(); try { for (File f : Countries.folders(c)) l.add(Countries.file(f, "list.json")); } catch (IOException e) { throw new RuntimeException(e); } return l; } };
   public static void main(String[] a) throws Exception {

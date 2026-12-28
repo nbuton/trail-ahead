@@ -7,7 +7,6 @@
 # personal: routes, and which departments you build in
 *.gpx
 /watch/my-sets.json
-/phone/app/assets/builtin.txt
 # maps and other generated files
 /watch/maps/
 /watch/work/

@@ -86,7 +86,6 @@ class RouteLink {
 
     private function ask(path as String, params as Dictionary, answer as Symbol) as Void {
         params["app"] = WatchUi.loadResource(Rez.Strings.AppKey);
-        params["f"] = 1;
         _askedAt = System.getTimer();
         Communications.makeWebRequest(URLS[_url] + path, params as Dictionary<Object, Object>, {
             :method => Communications.HTTP_REQUEST_METHOD_GET,

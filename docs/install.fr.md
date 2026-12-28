@@ -101,7 +101,7 @@ Pour les parcours, la navigation et tout le reste, voir le [guide d'utilisation]
 
 ## Mettre à jour
 
-Téléchargez les nouveaux fichiers et refaites les étapes 1 et 2, par-dessus les anciens. Vos parcours et vos zones restent dans l'application du téléphone.
+Téléchargez les nouveaux fichiers et refaites les étapes 1 et 2, par-dessus les anciens. Mettez toujours à jour **la montre et le téléphone ensemble** : une version récente de l'un peut mal marcher avec une ancienne version de l'autre. Ne désinstallez pas l'application, sinon ses parcours et ses cartes sont perdus. Vos parcours et vos zones restent dans l'application du téléphone.
 
 Si vous avez choisi des régions sur la [page des cartes](https://nbuton.github.io/trail-ahead/?lang=fr), refaites-y un fichier au lieu de prendre `OFFLINEMAP.PRG` dans le zip, qui ne contient aucune région. Si les zones ou le parcours envoyés par le téléphone manquent ensuite, renvoyez-les depuis l'application.
 

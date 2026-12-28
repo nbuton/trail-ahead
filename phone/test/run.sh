@@ -1,5 +1,5 @@
 #!/bin/bash
-# Runs one of the checks on a computer, without Android: test/run.sh Check route.gpx, test/run.sh Fake folder - route.gpx ...
+# Runs one of the checks on a computer, without Android: test/run.sh Check route.gpx, test/run.sh Fake folder route.gpx ...
 # Needs Java 8 or later, JSON_JAR, the path of an org.json library, and in $PHONE/countries/FR the maps of France, as the folder FR of
 # https://github.com/nbuton/garmin-maps (test/run.sh Phone downloads them).
 set -e

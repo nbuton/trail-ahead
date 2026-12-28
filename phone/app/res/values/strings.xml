@@ -29,7 +29,6 @@
     <string name="mb">MB</string>
     <string name="noroom">There is not enough room for this one. Remove another area first.</string>
     <string name="nomaps">First download the maps, in the “Maps” tab.</string>
-    <string name="cable">already on the watch by cable</string>
     <string name="zone">Around a point</string>
     <string name="place">Town, village or coordinates (45.92, 6.87)</string>
     <string name="here">My position</string>

@@ -36,10 +36,5 @@ for s in "${only[@]}"; do
     echo "Copying $s to the watch as $file"
     python3 tools/send.py "build/$s.prg" "$file" || stop "$s was not updated."
 done
-# maps that are no longer made
-for old in CARTEALN.PRG CARTEALS.PRG; do
-    [ ${#only[@]} -gt 1 ] || break
-    python3 tools/send.py --remove "$old" || stop "$old was not removed."
-done
 echo; echo "Done. Unplug the watch and open the activity."
 if [ -t 0 ]; then read -r -p "Press Enter to close."; fi

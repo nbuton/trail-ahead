@@ -91,7 +91,7 @@ final class Countries {
         try {
             return f.exists() ? countries(text(new FileInputStream(f)), c) : new ArrayList<Country>();
         } catch (JSONException e) {
-            f.delete();                         // from an older version of this app: it is read again
+            f.delete();                         // it can't be used: it is read again
             return new ArrayList<Country>();
         }
     }

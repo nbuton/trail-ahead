@@ -3,9 +3,6 @@
 # ANDROID_JAR and BUILD_TOOLS point into Google's Android SDK; KEYPASS is the password of the key.
 set -e
 cd "$(dirname "$0")/.."
-# the departments that are in the watch by cable, which the app then leaves out of its zones
-sets=../watch/sets.json; [ -f ../watch/my-sets.json ] && sets=../watch/my-sets.json
-python3 -c "import json, sys; print(*[c for s in json.load(open(sys.argv[1])) for c in s.get('maps', [])])" $sets > app/assets/builtin.txt
 rm -rf build; mkdir -p build/gen build/classes build/dex
 "$BUILD_TOOLS/aapt2" compile --dir app/res -o build/res.zip
 "$BUILD_TOOLS/aapt2" link -o build/raw.apk -I "$ANDROID_JAR" --manifest app/AndroidManifest.xml -A app/assets --java build/gen build/res.zip

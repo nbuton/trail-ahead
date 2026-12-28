@@ -1,7 +1,7 @@
 """Builds the files of a release for every watch: python3 tools/release.py monkeybrains.jar developer_key.der out [seconds] [watch ...]
 
 `out` gets a zip for each watch, named as in watches.json, with OFFLINEMAP.PRG and PENTE.PRG in it. Watches with too little memory for the map get
-only PENTE.PRG. The two files for the Forerunner 165 are also there by themselves, for older links, and SHA256SUMS.txt lists everything once
+only PENTE.PRG. SHA256SUMS.txt lists everything once
 all watches are done. Nothing has departments built in (sets.json). A watch that is done is left out the next time, so it can stop after some seconds and go on later; use an empty folder for a new version.
 Every watch needs its device files from Garmin's SDK Manager. JAVA is the java to use."""
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, zipfile
@@ -33,15 +33,13 @@ def main(jar, key, out, seconds=1e9, *only):
                 "-f", os.path.join(work, s["folder"], "monkey.jungle"), "-d", d, "-y", key, "-o", prg, "-r"], capture_output=True, text=True)
             if r.returncode or not os.path.exists(prg): raise SystemExit(f"{d} {s['folder']} failed\n{r.stdout}{r.stderr}")
             files.append((prg, s["file"]))
-        if d == "fr165":
-            for prg, name in files: shutil.copy(prg, os.path.join(out, name))
         with zipfile.ZipFile(z + ".part", "w", zipfile.ZIP_DEFLATED) as f:
             for prg, name in files: f.write(prg, name)
         os.replace(z + ".part", z)
         print(d, " ".join(name for _, name in files), flush=True)
     shutil.rmtree(work)
     if not left and not only:
-        done = sorted(zips | {s["file"] for s in sets})
+        done = sorted(zips)
         with open(os.path.join(out, "SHA256SUMS.txt"), "w") as f:
             for n in done: f.write(hashlib.sha256(open(os.path.join(out, n), "rb").read()).hexdigest() + "  " + n + "\n")
     print("done" if not left else f"{left} watches left, run it again")

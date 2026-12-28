@@ -29,7 +29,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
-import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.io.ByteArrayInputStream;
@@ -501,21 +500,12 @@ public class MainActivity extends Activity {
         }
         // the rows are made again only when other ones must be shown, so that a switch never disappears under a finger
         StringBuilder now = new StringBuilder().append(code).append(shop.version());
-        for (MapShop.Area a : shop.all()) {
-            now.append(' ').append(a.chosen).append(a.percent >= 0);
-        }
         for (MapShop.Zone z : shop.zones()) {
             now.append(' ').append(z.number).append(z.chosen());
         }
         if (!now.toString().equals(shownMaps)) {
             shownMaps = now.toString();
             buildMaps(shop);
-        }
-        for (MapShop.Area a : shop.all()) {
-            TextView t = maps.findViewWithTag(a.code);
-            if (t != null) {
-                describe(t, a);
-            }
         }
         for (MapShop.Zone z : shop.zones()) {
             TextView t = maps.findViewWithTag("zone" + z.number);
@@ -620,26 +610,6 @@ public class MainActivity extends Activity {
         if (shop.zones().isEmpty() && shop.installed()) {
             LinearLayout card = Ui.card(this);
             card.addView(Ui.text(this, getString(R.string.nozones), 15, R.color.quiet, false));
-            maps.addView(card, Ui.below(this, 10));
-        }
-        for (final MapShop.Area a : shop.all()) {
-            if (!a.chosen && a.percent < 0) {
-                continue;                   // whole departments can't be added any more, but those from before can go
-            }
-            LinearLayout card = row(a.name + " (" + a.code + ")", a.code);
-            Switch on = new Switch(this);
-            on.setChecked(a.chosen);
-            on.setContentDescription(a.name);
-            on.setOnCheckedChangeListener((v, checked) -> {
-                if (!shop.choose(a, checked)) {
-                    Toast.makeText(this, R.string.noroom, Toast.LENGTH_LONG).show();
-                } else if (shop.pending()) {
-                    WatchService.start(this);
-                }
-                shownMaps = "";
-                show();
-            });
-            card.addView(on);
             maps.addView(card, Ui.below(this, 10));
         }
     }
@@ -757,28 +727,20 @@ public class MainActivity extends Activity {
         }).setNegativeButton(R.string.cancel, null).show();
     }
 
-    /** Size of a department and how much of it is on the watch. */
-    private void describe(TextView t, MapShop.Area a) {
-        describe(t, a.bytes, a.chosen, a.percent, a.cable);
-    }
-
+    /** Size of a zone and how much of it is on the watch. */
     private void describe(TextView t, MapShop.Zone z) {
         if (z.missing() && z.chosen()) {
             t.setText(z.percent() >= 100 ? R.string.keptthere : R.string.mapsgone);
             t.setTextColor(getColor(R.color.quiet));
             return;
         }
-        describe(t, z.bytes(), z.chosen(), z.percent(), false);
-    }
-
-    private void describe(TextView t, long bytes, boolean chosen, int percent, boolean cable) {
-        String size = String.format(Locale.getDefault(), "%.1f", bytes / 1e6) + " " + getString(R.string.mb);
-        if (!chosen) {
-            t.setText(percent >= 0 ? getString(R.string.removing) : cable ? size + " · " + getString(R.string.cable) : size);
+        int percent = z.percent();
+        if (!z.chosen()) {
+            t.setText(R.string.removing);
         } else {
-            t.setText(size + " · " + (percent >= 100 ? getString(R.string.sent) : percent >= 0 ? percent + " %" : getString(R.string.waiting)));
+            t.setText(String.format(Locale.getDefault(), "%.1f", z.bytes() / 1e6) + " " + getString(R.string.mb) + " · " + (percent >= 100 ? getString(R.string.sent) : percent >= 0 ? percent + " %" : getString(R.string.waiting)));
         }
-        t.setTextColor(getColor(chosen && percent >= 100 ? R.color.accent : R.color.quiet));
+        t.setTextColor(getColor(z.chosen() && percent >= 100 ? R.color.accent : R.color.quiet));
     }
 
     private int dp(int v) {

@@ -18,8 +18,6 @@ import org.json.JSONObject;
 final class MapShop {
     /** The watch gives an app about 10 MB; routes and settings need a little of it. */
     static final long ROOM = 9600000;
-    /** In this app: the codes of the departments that go into the watch by cable, written by tools/build.sh. */
-    static final String BUILT_IN = "builtin.txt";
     static final String STEPS = "steps.json";       // the codes of the packed maps, in this app
     private static final int NUMBER = 100000;       // more than any id in list.json
     private static final int WORLD = 1 << 25;       // width of the world in map units, see tools/pack.py of the watch app
@@ -112,7 +110,7 @@ final class MapShop {
             final Context app = c.getApplicationContext();
             instance = new MapShop(new Files() {
                 @Override public InputStream open(String name) throws IOException {
-                    if (name.equals(STEPS) || name.equals(BUILT_IN)) {
+                    if (name.equals(STEPS)) {
                         return app.getAssets().open(name);
                     }
                     for (File country : Countries.folders(app)) {
@@ -143,16 +141,8 @@ final class MapShop {
     MapShop(Files files, SharedPreferences store) {
         this.files = files;
         this.store = store;
-        if (told()) {
-            for (String s : fixed()) {
-                cable.add(s.split("\\|")[0]);
-            }
-        } else {
-            try {
-                cable.addAll(java.util.Arrays.asList(new String(Library.bytes(files.open(BUILT_IN)), "UTF-8").trim().split("\\s+")));
-            } catch (IOException e) {
-                android.util.Log.w("gpxwatch", e);      // then none are left out of the zones
-            }
+        for (String s : fixed()) {
+            cable.add(s.split("\\|")[0]);
         }
         reload();
     }
@@ -168,19 +158,11 @@ final class MapShop {
         return s.isEmpty() ? new ArrayList<String>() : java.util.Arrays.asList(s.split("\n"));
     }
 
-    /** Their names. Until the watch has told, those that this app was built with. */
+    /** Their names; none until the watch has told. */
     synchronized List<String> builtIn() {
         List<String> names = new ArrayList<String>();
-        if (told()) {
-            for (String s : fixed()) {
-                names.add(s.substring(s.indexOf('|') + 1));
-            }
-        } else {
-            for (Area a : areas) {
-                if (a.cable) {
-                    names.add(a.code + " " + a.name);
-                }
-            }
+        for (String s : fixed()) {
+            names.add(s.substring(s.indexOf('|') + 1));
         }
         return names;
     }
@@ -234,8 +216,6 @@ final class MapShop {
                     a.north = o.getDouble("north");
                     a.east = o.getDouble("east");
                     a.south = o.getDouble("south");
-                    a.chosen = store.getBoolean("chosen" + a.id, false);
-                    a.percent = store.getInt("percent" + a.id, -1);
                     a.cable = cable.contains(a.code);
                     now.append(a.code).append(a.version).append(' ');
                     codes.add(a.country);
@@ -261,7 +241,12 @@ final class MapShop {
             JSONArray l = new JSONArray(store.getString("zones", "[]"));
             boolean other = false;
             for (int i = 0; i < l.length(); i++) {
-                Zone z = zone(l.getJSONObject(i), codes);
+                Zone z = null;
+                try {
+                    z = zone(l.getJSONObject(i), codes);
+                } catch (JSONException e) {
+                    android.util.Log.w("gpxwatch", e);      // the watch deletes one that can't be read
+                }
                 if (z != null) {
                     zones.add(z);
                     other |= z.moved;
@@ -307,9 +292,9 @@ final class MapShop {
         return new ArrayList<Zone>(zones);
     }
 
-    /** Departments and parts of zones: everything that the watch sees as a map. */
+    /** The parts of all zones: each is a map for the watch. */
     private List<Area> every() {
-        List<Area> l = new ArrayList<Area>(areas);
+        List<Area> l = new ArrayList<Area>();
         for (Zone z : zones) {
             l.addAll(z.parts);
         }
@@ -344,7 +329,8 @@ final class MapShop {
         return z;
     }
 
-    /** Returns false when there is no room for it. */
+    /** Returns false when there is no room for it. One that is too large by itself is allowed: the watch then keeps the
+     *  parts nearest to the runner in full detail, and exchanges them on the way. */
     synchronized boolean add(Zone z) {
         if (chosenBytes() > 0 && chosenBytes() + z.bytes() > ROOM) {
             return false;
@@ -602,12 +588,8 @@ final class MapShop {
         return l;
     }
 
-    /** A list, or the single number that older versions saved. */
     private static double[] doubles(JSONObject o, String name) throws JSONException {
-        JSONArray l = o.optJSONArray(name);
-        if (l == null) {
-            return new double[] {o.getDouble(name)};
-        }
+        JSONArray l = o.getJSONArray(name);
         double[] v = new double[l.length()];
         for (int i = 0; i < v.length; i++) {
             v[i] = l.getDouble(i);
@@ -693,19 +675,6 @@ final class MapShop {
             n += a.chosen ? a.bytes : 0;
         }
         return n;
-    }
-
-    /** Returns false when there is no room for it. One that is too large by itself is allowed: the watch then keeps the
-     *  parts nearest to the runner in full detail, and exchanges them on the way. */
-    synchronized boolean choose(Area a, boolean on) {
-        if (on && chosenBytes() > 0 && chosenBytes() + a.bytes > ROOM) {
-            return false;
-        }
-        a.chosen = on;
-        changed = true;
-        full = false;
-        store.edit().putBoolean("chosen" + a.id, on).apply();
-        return true;
     }
 
     /** True while the watch still has something to fetch or delete. */
@@ -795,21 +764,18 @@ final class MapShop {
         }
         load(a);
         JSONArray levels = header.getJSONArray("levels");
-        if (a.blocks != null) {
-            JSONArray fewer = new JSONArray();
-            int base = 0, k = 0;
-            for (int l = 0; l < levels.length(); l++) {
-                JSONObject level = new JSONObject(levels.getJSONObject(l).toString());
-                JSONArray first = level.getJSONArray("first"), kept = new JSONArray();
-                for (; k < a.blocks.length && a.blocks[k] < base + first.length(); k++) {
-                    kept.put(first.getInt(a.blocks[k] - base));
-                }
-                base += first.length();
-                fewer.put(level.put("first", kept));
+        JSONArray fewer = new JSONArray();
+        int base = 0, k = 0;
+        for (int l = 0; l < levels.length(); l++) {
+            JSONObject level = new JSONObject(levels.getJSONObject(l).toString());
+            JSONArray first = level.getJSONArray("first"), kept = new JSONArray();
+            for (; k < a.blocks.length && a.blocks[k] < base + first.length(); k++) {
+                kept.put(first.getInt(a.blocks[k] - base));
             }
-            levels = fewer;
+            base += first.length();
+            fewer.put(level.put("first", kept));
         }
-        return new JSONObject().put("id", a.id).put("v", a.version).put("name", a.name).put("levels", levels);
+        return new JSONObject().put("id", a.id).put("v", a.version).put("name", a.name).put("levels", fewer);
     }
 
     /** One block as text; half is 0 or 1 for a piece of it, or -1. */
@@ -819,12 +785,10 @@ final class MapShop {
             return null;
         }
         load(a);
-        if (a.blocks != null) {
-            n = n < 0 || n >= a.blocks.length ? -1 : a.blocks[n];
-        }
-        if (n < 0 || n >= starts.length - 1) {
+        if (n < 0 || n >= a.blocks.length) {
             return null;
         }
+        n = a.blocks[n];
         int size = (int) (starts[n + 1] - starts[n]), from = half == 1 ? size / 2 : 0, to = half == 0 ? size / 2 : size;
         byte[] b = new byte[to - from];
         DataInputStream in = new DataInputStream(files.open(a.code + ".map"));

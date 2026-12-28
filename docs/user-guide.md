@@ -4,7 +4,7 @@
 
 How to use Trail Ahead once the screens are on the watch and the app is on the phone. To install them, see [Installation](install.md).
 
-This guide is for the map 0.7.5, the slope screen 0.2.2 and the Android app 1.9.0. It describes the buttons and menus of the Forerunner 165; on the [other watches](watches.md) they can differ. The names of buttons follow the language of the watch and of the phone.
+This guide is for the map 0.7.6, the slope screen 0.2.3 and the Android app 1.9.1. It describes the buttons and menus of the Forerunner 165; on the [other watches](watches.md) they can differ. The names of buttons follow the language of the watch and of the phone.
 
 **Contents:** [Your first run](#your-first-run) · [Add the screens](#1-add-the-screens-to-an-activity) · [Send a route](#2-send-a-route-to-the-watch) · [The map](#3-the-map-screen) · [Navigation](#4-navigation) ([is it on?](#is-navigation-on), [turn a route off](#turn-a-route-off)) · [The slope screen](#5-the-slope-screen) · [Map areas](#6-maps-for-a-trip) · [The phone app](#7-the-phone-app) · [All settings](#8-all-settings) · [Problems](#9-when-something-does-not-work)
 
@@ -37,7 +37,7 @@ During the activity, go from one screen to the other with **UP** and **DOWN**.
 
 **Get the route into the phone app**, in one of four ways:
 
-- **Add** → **Simple route** (from 1.7): choose where you go, and the app finds the way. See [Simple route](#simple-route).
+- **Add** → **Simple route**: choose where you go, and the app finds the way. See [Simple route](#simple-route).
 - **Add** → **Choose a GPX file**.
 - In another app, such as Komoot, Strava, your mail or your files, share the GPX file to "Watch routes".
 - **Add** → **Draw with gpx.studio**: draw a route on a map, then tap **Send to the watch** at the top. This needs internet.
@@ -120,8 +120,6 @@ The settings of the map also show the name of the loaded route under **Route**. 
 
 **From the phone**, for the map and the slope screen: open the route in the app and untick **Map** and **Slope**. Then open the activity on the watch without starting it, with the phone near. The route disappears from both screens in turn. **Remove** does the same and also deletes the route from the phone.
 
-*With an app older than 1.6.1:* open the activity within 5 minutes, and untick both boxes before you remove a route, or it can stay on the watch.
-
 ### What you see on the way
 
 
@@ -196,7 +194,7 @@ Without maps on the phone, GPX routes still work, but without a map behind them 
 
 **Do this at home, before the trip.** The transfer is slow: about 7 kB per second was measured, so 2 to 3 minutes per MB. The app shows the time left. If you stop halfway, it continues the next time.
 
-**The list of your fixed maps** is at the end of the **Maps** page. It comes from the watch: open the app, then the map screen of the watch near the phone, and wait about 30 seconds. This needs the map 0.7.5 and the app 1.9.0, or later. The app leaves these regions out of your areas, to save room. So if you remove a fixed region, make the areas that touch it again.
+**The list of your fixed maps** is at the end of the **Maps** page. It comes from the watch: open the app, then the map screen of the watch near the phone, and wait about 30 seconds. This needs the map 0.7.5 or later. The app leaves these regions out of your areas, to save room. So if you remove a fixed region, make the areas that touch it again.
 
 There is room for **9.6 MB** of areas. To make room, tap the bin next to an area. It also disappears from the watch the next time the watch is connected.
 
@@ -234,7 +232,7 @@ The boxes and "Send again" are there only for the route chosen for the watch.
 | **Sending: 40 %** | Stay near the watch |
 | **On the watch** | Done |
 | **Not sent** | The box of this screen is off |
-| **Waiting to be removed** (from 1.6.1) | Open the activity on the watch without starting it, and the route is removed there |
+| **Waiting to be removed** | Open the activity on the watch without starting it, and the route is removed there |
 | **Not seen yet** | The slope screen has never contacted the app: open it on the watch |
 
 The app works without internet, except for gpx.studio, the search for an address and the download of maps. Routes go from the phone to the watch through Garmin Connect, on the phone itself.

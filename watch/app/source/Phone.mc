@@ -237,10 +237,10 @@ class PhoneLink {
             tellFixed();                // the phone app is there
             return;
         }
-        ask("/route", {"maps" => Maps.summary(), "app" => WatchUi.loadResource(Rez.Strings.AppKey), "f" => 1}, :onRoute);
+        ask("/route", {"maps" => Maps.summary(), "app" => WatchUi.loadResource(Rez.Strings.AppKey)}, :onRoute);
     }
 
-    // The names go in a request of their own, so that nothing else depends on it: older phone apps don't know it.
+    // The names go in requests of their own: with many maps they would be too long for one.
     private function tellFixed() as Void {
         var all = Maps.fixed();
         var names = "";
@@ -351,7 +351,7 @@ class PhoneLink {
     private function next() as Void {
         var d = _about as Dictionary;
         Phone.tell(Lang.format(WatchUi.loadResource(Rez.Strings.Receiving) as String, [100 * _part / (d["parts"] as Number)]), 20000);
-        ask("/part", {"id" => d["id"], "i" => _part, "app" => WatchUi.loadResource(Rez.Strings.AppKey), "f" => 1}, :onPart);
+        ask("/part", {"id" => d["id"], "i" => _part, "app" => WatchUi.loadResource(Rez.Strings.AppKey)}, :onPart);
     }
 
     function onPart(code as Number, data as Dictionary or String or Null) as Void {

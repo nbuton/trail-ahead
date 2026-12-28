@@ -19,7 +19,7 @@ final class Library {
     private static final int PART = 6000;       // bytes per answer; the watch takes about 16 KB of text at most
 
     static final String MAIN = "carte";         // the map app on the watch that takes maps from the phone
-    static final String[] SLOPE = {"pente", "montee"};      // the apps there that show the slope: the whole route, and the climb
+    static final String SLOPE = "pente";        // the app there that shows the slope
     private static final int SHORT = 6;         // bytes per point for the map: it needs no heights
 
     static final class Entry {
@@ -35,7 +35,7 @@ final class Library {
             return slope(app) ? slope : map;
         }
 
-        /** What an app on the watch gets: the older ones 10 bytes per point; the map 6 of them, and then the forks. */
+        /** What an app on the watch gets: the slope 10 bytes per point; the map 6 of them, and then the forks. */
         byte[] body(boolean forMap) {
             if (!forMap) {
                 return points;
@@ -82,7 +82,7 @@ final class Library {
     }
 
     private static boolean slope(String app) {
-        return java.util.Arrays.asList(SLOPE).contains(app);
+        return app.equals(SLOPE);
     }
 
     private static Library instance;
@@ -132,21 +132,17 @@ final class Library {
         java.util.Collections.sort(entries, new java.util.Comparator<Entry>() {
             @Override public int compare(Entry a, Entry b) { return Integer.compare(b.id, a.id); }
         });
-        if (active == 0 && !entries.isEmpty() && !activeFile().exists()) {
-            active = entries.get(0).id;         // saved by an older version, which sent them all
-        }
         try {
             for (String s : new String(bytes(new FileInputStream(heldFile())), "UTF-8").split("\n")) {
-                if (s.matches("[a-z0-9-]{1,20} [0-9]{1,10}")) {
-                    held.put(s.split(" ")[0], (int) Long.parseLong(s.split(" ")[1]));
+                String[] p = s.split(" ");
+                if (p.length == 2 && (p[0].equals(MAIN) || slope(p[0]))) {
+                    held.put(p[0], Integer.parseInt(p[1]));
                 }
             }
         } catch (IOException e) {
-            for (Entry k : entries) {           // an older version only noted it with the routes
-                for (String app : k.sentTo) {
-                    held.put(app, k.id);
-                }
-            }
+            // the watch has none yet
+        } catch (NumberFormatException e) {
+            android.util.Log.w("gpxwatch", e);
         }
     }
 
@@ -264,7 +260,7 @@ final class Library {
             }
             JSONObject o = new JSONObject().put("id", id).put("name", r.name).put("x0", r.x0).put("y0", r.y0).put("s", r.scale).put("u", r.unit)
                     .put("length", r.length).put("up", r.up).put("climbs", list(r.climbs)).put("turns", list(r.turns)).put("forks", Base64.encodeToString(r.forks, Base64.NO_WRAP))
-                    .put("points", Base64.encodeToString(r.points, Base64.NO_WRAP));
+                    .put("points", Base64.encodeToString(r.points, Base64.NO_WRAP)).put("sentTo", new JSONArray()).put("map", true).put("slope", true);
             Entry e = entry(o);
             save(e);
             entries.add(0, e);
@@ -377,13 +373,23 @@ final class Library {
         return e != null && e.isFor(app) && !e.sentTo.contains(app) ? e : null;
     }
 
-    /** Answers a request of the watch, or returns null when it makes no sense. Recent versions of the apps on the watch
-     *  understand forks and delete the routes that they are not told to keep. */
-    synchronized String answer(String path, int id, int part, int half, String report, String caller, boolean recent, MapShop shop) {
+    /** Answers a request of the watch, or returns null when it makes no sense. The apps on the watch say which one they are, except when they
+     *  ask for maps, and delete the routes that they are not told to keep. */
+    synchronized String answer(String path, int id, int part, int half, String report, String app, MapShop shop) {
         try {
             lastCall = System.currentTimeMillis();
-            String app = caller == null || !caller.matches("[a-z0-9-]{1,20}") ? MAIN : caller;    // older versions don't say who they are
-            boolean forMap = recent && !slope(app);
+            if (path.equals("/map")) {
+                JSONObject o = shop.describe(id);
+                return o == null ? null : o.toString();
+            }
+            if (path.equals("/block")) {
+                String text = shop.block(id, part, half);
+                return text == null ? null : new JSONObject().put("points", text).put("news", waiting(MAIN) != null || shop.hasNews()).toString().replace("\\/", "/");
+            }
+            if (app == null) {
+                return null;
+            }
+            boolean forMap = !slope(app);
             if (path.equals("/route")) {
                 remember(app);
                 Entry e = waiting(app);
@@ -394,35 +400,22 @@ final class Library {
                 if (e != null) {
                     return e.about(forMap).toString();
                 }
-                JSONObject o = new JSONObject().put("id", 0);
-                if (recent) {
-                    JSONArray ids = new JSONArray();
-                    Entry k = find(active);
-                    if (k != null && k.isFor(app)) {
-                        ids.put(k.id);
-                    }
-                    o.put("routes", ids);
-                    if (leftover(app)) {
-                        // the watch deletes it now, except during a run; so only a second call soon after shows that it is gone
-                        Long before = told.get(app);
-                        if (before != null && lastCall - before < SOON) {
-                            hold(app, null);
-                        } else {
-                            told.put(app, lastCall);
-                        }
-                    }
-                } else {
-                    hold(app, null);            // these versions never delete a route
+                JSONArray ids = new JSONArray();
+                Entry k = find(active);
+                if (k != null && k.isFor(app)) {
+                    ids.put(k.id);
                 }
+                if (leftover(app)) {
+                    // the watch deletes it now, except during a run; so only a second call soon after shows that it is gone
+                    Long before = told.get(app);
+                    if (before != null && lastCall - before < SOON) {
+                        hold(app, null);
+                    } else {
+                        told.put(app, lastCall);
+                    }
+                }
+                JSONObject o = new JSONObject().put("id", 0).put("routes", ids);
                 return (main ? o.put("maps", shop.wanted()) : o).toString();
-            }
-            if (path.equals("/map")) {
-                JSONObject o = shop.describe(id);
-                return o == null ? null : o.toString();
-            }
-            if (path.equals("/block")) {
-                String text = shop.block(id, part, half);
-                return text == null ? null : new JSONObject().put("points", text).put("news", waiting(MAIN) != null || shop.hasNews()).toString().replace("\\/", "/");
             }
             if (path.equals("/done")) {
                 hold(app, id);                  // also when the route was deleted here while it was on its way
@@ -485,20 +478,19 @@ final class Library {
         e.up = o.getInt("up");
         e.climbs = o.getJSONArray("climbs").length() / 5;
         e.turns = o.getJSONArray("turns").length() / 2;
-        e.map = o.optBoolean("map", true);
-        e.slope = o.optBoolean("slope", true);
-        JSONArray to = o.optJSONArray("sentTo");
-        for (int i = 0; to != null && i < to.length(); i++) {
+        e.map = o.getBoolean("map");
+        e.slope = o.getBoolean("slope");
+        JSONArray to = o.getJSONArray("sentTo");
+        for (int i = 0; i < to.length(); i++) {
             e.sentTo.add(to.getString(i));
         }
         o.remove("sentTo");
-        e.forks = Base64.decode(o.optString("forks", ""), Base64.DEFAULT);
+        e.forks = Base64.decode(o.getString("forks"), Base64.DEFAULT);
         o.remove("forks");
         o.remove("map");
         o.remove("slope");
         e.points = Base64.decode(o.getString("points"), Base64.DEFAULT);
         o.remove("points");
-        o.remove("sent");
         e.about = o;
         return e;
     }

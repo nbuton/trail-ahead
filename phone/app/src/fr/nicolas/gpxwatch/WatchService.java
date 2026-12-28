@@ -123,7 +123,7 @@ public class WatchService extends Service {
         if (words.length > 1 && (words[0].equals("GET") || words[0].equals("HEAD"))) {
             Uri u = Uri.parse("http://localhost" + words[1]);
             answer = "/fixed".equals(u.getPath()) ? shop.fixed(number(u.getQueryParameter("i")), number(u.getQueryParameter("n")), u.getQueryParameter("names")) : library.answer(u.getPath(), number(u.getQueryParameter("id")), number(u.getQueryParameter("i")),
-                    number(u.getQueryParameter("half")), u.getQueryParameter("maps"), u.getQueryParameter("app"), u.getQueryParameter("f") != null, shop);
+                    number(u.getQueryParameter("half")), u.getQueryParameter("maps"), u.getQueryParameter("app"), shop);
         }
         byte[] body = (answer == null ? "{\"error\":true}" : answer).getBytes("UTF-8");
         OutputStream out = c.getOutputStream();

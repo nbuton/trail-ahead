@@ -29,7 +29,6 @@
     <string name="mb">Mo</string>
     <string name="noroom">Pas assez de place. Supprimez d’abord une autre zone.</string>
     <string name="nomaps">Téléchargez d’abord les cartes, dans l’onglet « Cartes ».</string>
-    <string name="cable">déjà sur la montre par câble</string>
     <string name="zone">Autour d’un point</string>
     <string name="place">Ville, village ou coordonnées (45.92, 6.87)</string>
     <string name="here">Ma position</string>

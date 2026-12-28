@@ -101,7 +101,7 @@ For routes, navigation and everything else, see the [user guide](user-guide.md).
 
 ## Update
 
-Download the new files and do steps 1 and 2 again, over the old ones. Your routes and map areas stay in the phone app.
+Download the new files and do steps 1 and 2 again, over the old ones. Always update **the watch and the phone together**: a new version of one may not work well with an old version of the other. Don't uninstall the app, or its routes and maps are lost. Your routes and map areas stay in the phone app.
 
 If you chose regions on the [map page](https://nbuton.github.io/trail-ahead/), make a new file there instead of taking `OFFLINEMAP.PRG` from the zip, which contains no regions. If the areas or the route sent by the phone are missing afterwards, send them again from the app.
 

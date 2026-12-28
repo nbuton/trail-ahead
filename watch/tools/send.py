@@ -1,14 +1,12 @@
 """Copy the map app to the watch over USB (MTP), with only the standard library and libusb.
 
 python3 tools/send.py build/OfflineMap.prg OFFLINEMAP.PRG   replaces the app and checks the copy
-python3 tools/send.py --remove CARTEALN.PRG                 deletes one of the map apps that are no longer made
 python3 tools/send.py --check                               only lists GARMIN/Apps and the free space
 
 The file that was on the watch is first saved as build/previous.prg. If the copy fails, it is put back."""
 import argparse, ctypes as C, hashlib, os, signal, struct, subprocess, sys, time
 
 NAMES = ("OFFLINEMAP.PRG", "PENTE.PRG")   # the only files this script ever writes or replaces
-RETIRED = ("CARTEALN.PRG", "CARTEALS.PRG")   # and the only others that it deletes, with --remove
 NAME = NAMES[0]                              # the one of this run
 GARMIN = 0x091E
 MARGIN = 1_000_000                           # bytes to leave free on the watch
@@ -281,26 +279,15 @@ def copy(w, d):
     if os.path.exists(KEEP): os.remove(KEEP)
     say(f"Copied and checked: {NAME}, {len(d)} bytes, SHA-256 {sha(d)}")
 
-def remove(w):
-    old = w.find()
-    if not old: say(f"{NAME} is not on the watch."); return
-    backup(w, old); w.delete(old)
-    if w.find(): raise Fail(f"{NAME} is still on the watch.")
-    say(f"Deleted: {NAME}. A copy is in {os.path.basename(PREVIOUS)}.")
-
 def main():
     global NAME, PREVIOUS, KEEP
     a = argparse.ArgumentParser(description="Copy the map app to the watch over USB.")
     a.add_argument("file", nargs="?"); a.add_argument("name", nargs="?", default=NAMES[0])
-    a.add_argument("--remove", metavar="NAME", help="delete an app that is no longer made")
     a.add_argument("--check", action="store_true", help="only connect and list GARMIN/Apps and the free space"); o = a.parse_args()
     w = None; signals(stop)
     try:
         d = None
-        if o.remove:
-            if o.remove.upper() not in RETIRED: raise Fail(f"This script only deletes {', '.join(RETIRED)}.")
-            NAME = o.remove.upper(); PREVIOUS = os.path.join(BUILD, f"previous-{NAME[:-4].lower()}.prg"); KEEP = PREVIOUS + ".keep"
-        elif not o.check:
+        if not o.check:
             if not o.file: a.error("give the .prg file, or --check")
             if o.name.upper() not in NAMES: raise Fail(f"This script only writes {', '.join(NAMES)}.")
             NAME = o.name.upper()
@@ -309,7 +296,7 @@ def main():
             except OSError as e: raise Fail(f"{o.file} could not be read: {e.strerror}")
             if d[:4] != bytes.fromhex("d000d00d"): raise Fail(f"{o.file} is not a Connect IQ app.")
         w = Watch(Usb())
-        remove(w) if o.remove else show(w) if o.check else copy(w, d)
+        show(w) if o.check else copy(w, d)
     except Fail as e: say(e); return 1
     except Exception as e: say(f"Unexpected error: {type(e).__name__}: {e}"); return 1
     finally:

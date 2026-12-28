@@ -78,5 +78,5 @@ copies files by itself only to a Forerunner 165.
 
 ## 6. All files of a release
 
-`python3 tools/release.py "$sdk/bin/monkeybrains.jar" developer_key.der out` builds the zip of every watch, the two files for the Forerunner 165 that older links use, and `SHA256SUMS.txt`.
+`python3 tools/release.py "$sdk/bin/monkeybrains.jar" developer_key.der out` builds the zip of every watch and `SHA256SUMS.txt`.
 `$sdk` is the folder of Garmin's SDK. The script also checks that the docs link to every zip. Add `WatchRoutes.apk` to the release yourself.
