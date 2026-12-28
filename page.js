@@ -2,7 +2,7 @@
 import { makePrg, readMap, newKey } from "./mapfile.js";
 const TEXT = {
   en: {
-    title: "Your maps, always on the watch", intro: "Choose the regions where you are most of the time: this page makes the map file for your watch, and you copy it by USB cable. For trips, the phone app adds other places later, in a separate space.",
+    title: "Your maps, always on the watch", intro: "Choose the regions where you are most of the time: this page makes the map file for your watch, and you copy it by USB cable. For trips, the phone app adds other places later, several at once, in a separate space.",
     space: "About 60 MB of fixed maps by USB cable, and 10 MB of changing maps from the phone",
     one: "1. My watch", two: "2. My regions", three: "3. Copy it to the watch", find: "Search for a region or a town", go: "Make the file", mb: " MB", none: "No region chosen", other: "Français",
     count: (n, a, b) => `${n} region${n > 1 ? "s" : ""}: ${a} of ${b}`, full: ", too much: remove one", loading: "Downloading ", making: "Making the file", ready: "Done: copy OFFLINEMAP.PRG to GARMIN/Apps",
@@ -11,7 +11,7 @@ const TEXT = {
     privacy: "Nothing is sent anywhere: the file is made in your browser, and signed with a key that is made and kept there. First installation, phone and settings: <a href=\"https://github.com/nbuton/trail-ahead/blob/main/docs/install.md\">guide</a>. Not made or endorsed by Garmin. Maps: © OpenStreetMap contributors, Overture Maps Foundation (ODbL). Heights: Copernicus DEM.",
   },
   fr: {
-    title: "Vos cartes, toujours sur la montre", intro: "Choisissez les régions où vous êtes la plupart du temps : cette page fabrique le fichier de carte de votre montre, et vous le copiez par câble USB. Pour les voyages, l’application du téléphone ajoute d’autres endroits plus tard, dans une place séparée.",
+    title: "Vos cartes, toujours sur la montre", intro: "Choisissez les régions où vous êtes la plupart du temps : cette page fabrique le fichier de carte de votre montre, et vous le copiez par câble USB. Pour les voyages, l’application du téléphone ajoute d’autres endroits plus tard, plusieurs à la fois, dans une place séparée.",
     space: "Environ 60 Mo de cartes fixes par câble USB, et 10 Mo de cartes variables par le téléphone",
     one: "1. Ma montre", two: "2. Mes régions", three: "3. Copier sur la montre", find: "Chercher une région ou une ville", go: "Fabriquer le fichier", mb: " Mo", none: "Aucune région choisie", other: "English",
     count: (n, a, b) => `${n} région${n > 1 ? "s" : ""} : ${a} sur ${b}`, full: ", c’est trop : retirez-en une", loading: "Téléchargement : ", making: "Fabrication du fichier", ready: "Terminé : copiez OFFLINEMAP.PRG dans GARMIN/Apps",
