@@ -24,7 +24,7 @@ export function readMap(b) {
 }
 function gather(k) { let x = 0; for (let i = 0; i < 16; i++) x |= (k >>> 2 * i & 1) << i; return x; }
 
-// The same index as tools/embed.py: a short one that stays in the watch's memory, and pages of keys.
+// The same index as tools/embed.py, with the name "code|name" of each map for the list in the phone app: a short one that stays in the watch's memory, and pages of keys.
 export function layout(maps) {
   const blocks = [], pages = [], index = [];
   for (const m of maps) {
@@ -42,7 +42,7 @@ export function layout(maps) {
       for (let i = 0; i < l.first.length; i += KEYS) { tops.push(l.first[i]); pages.push(l.first.slice(i, i + KEYS)); }
       levels.push({ cell: l.cell, ox: l.ox, oy: l.oy, nx: w, ny: h, page, count: l.first.length, tops });
     }
-    index.push({ center: m.head.center, start, levels });
+    index.push({ center: m.head.center, start, name: m.name, levels });
     blocks.push(...m.blocks);
   }
   return { blocks, pages, index };

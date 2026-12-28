@@ -24,6 +24,12 @@ def unmorton(k):
     for i in range(16): x |= (k >> 2 * i & 1) << i; y |= (k >> 2 * i + 1 & 1) << i
     return x, y
 
+def label(f):
+    """"code|name" of a map, for the list in the phone app; the names are in list.json beside the maps."""
+    code = os.path.basename(f)[:-4]; l = os.path.join(os.path.dirname(f), "list.json")
+    names = {a["code"]: a["name"] for a in json.load(open(l, encoding="utf-8"))} if os.path.exists(l) else {}
+    return f"{code}|{code} {names[code]}" if code in names else f"{code}|{code}"
+
 def index(h, blocks, start, page):
     """The part of a map's index that stays in memory, and its pages of keys."""
     levels = []; pages = []; n = 0
@@ -58,7 +64,7 @@ def main():
     for f in o.maps:
         h, blocks = read(f)
         if len(everything) % 2: everything.append(b"")      # every map starts with a new resource
-        d, p = index(h, blocks, len(everything), len(pages)); indexes.append(d); pages += p; everything += blocks; names.append(h["name"])
+        d, p = index(h, blocks, len(everything), len(pages)); d["name"] = label(f); indexes.append(d); pages += p; everything += blocks; names.append(h["name"])
     add("MapIndex", [MARK_INDEX] if o.slots else indexes); add("Steps", codec.watch_tables())
     if o.slots: pages = [[MARK_PAGE + i] for i in range(o.slots[1])]
     for i, p in enumerate(pages): add(f"p{i}", p)

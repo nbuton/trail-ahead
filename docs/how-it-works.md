@@ -50,7 +50,7 @@ when the distance to the route grows clearly beyond its usual value (18 m with g
 Forks need the maps of the area on the phone when the GPX is added.
 
 ## Zones and departments
-The departments in `my-sets.json` are built into the map app, by cable; `phone/tools/build.sh` tells the phone app which. Without that file, `sets.json` builds none: that is the map of the release. The rest of France is on the phone. There you make zones, around a
+The departments in `my-sets.json` are built into the map app, by cable; the watch tells the phone app which (`/fixed`, once each time that the activity is opened); until then the app goes by the list that `phone/tools/build.sh` put into it. Without that file, `sets.json` builds none: that is the map of the release. The rest of France is on the phone. There you make zones, around a
 point or along a GPX with a margin, and they travel over Bluetooth while the map screen is open. The watch has about 10 MB for them.
 
 The paths of the tools here are in `watch/`. Strips of 25 km across the border (`tools/borders.py`) are for the phone too.

@@ -17,7 +17,11 @@
     <string name="nocall">La montre n’a pas encore contacté l’application</string>
     <string name="port">Une autre application utilise la connexion nécessaire. Redémarrez le téléphone et réessayez.</string>
     <string name="maps">Cartes</string>
-    <string name="builtin">Déjà dans la montre</string>
+    <string name="builtin">Cartes fixes, par câble USB</string>
+    <string name="fixedunknown">La montre n’a pas encore donné sa liste. Ouvrez l’écran carte près du téléphone, avec cette application ouverte (il faut la carte 0.7.5 ou plus récente).</string>
+    <string name="fixednone">Aucune pour l’instant. Mettez-y les régions où vous êtes le plus souvent : touchez ici pour les choisir, de préférence sur un ordinateur.</string>
+    <string name="fixedhelp">Toujours sur la montre, en plus de la place ci-dessus. Pour les changer, touchez ici, de préférence sur un ordinateur.</string>
+    <string name="pageaddress">https://nbuton.github.io/trail-ahead/?lang=fr</string>
     <string name="full">La montre est pleine : elle garde en détail les zones les plus proches de vous.</string>
     <string name="speed">%1$.1f ko/s, environ %2$d min restantes</string>
     <string name="room">%1$.1f Mo libres sur la montre</string>
@@ -61,7 +65,7 @@
     <string name="already">Cette zone est déjà dans la montre, rien à envoyer.</string>
     <string name="use">Mettre sur la montre</string>
     <string name="routes">Parcours</string>
-    <string name="mapshelp">Zones découpées dans les cartes du téléphone et envoyées à la montre par Bluetooth.</string>
+    <string name="mapshelp">Cartes variables : des zones découpées dans les cartes du téléphone et envoyées à la montre par Bluetooth. Plus bas, les cartes fixes.</string>
     <string name="add">Ajouter</string>
     <string name="addroute">Ajouter un parcours</string>
     <string name="addzone">Ajouter une carte</string>

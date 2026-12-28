@@ -17,7 +17,11 @@
     <string name="nocall">The watch has not contacted this app yet</string>
     <string name="port">Another app is using the connection this app needs. Restart the phone and try again.</string>
     <string name="maps">Maps</string>
-    <string name="builtin">Already in the watch</string>
+    <string name="builtin">Fixed maps, by USB cable</string>
+    <string name="fixedunknown">The watch has not sent its list yet. Open the map screen near the phone, with this app open (it needs map 0.7.5 or later).</string>
+    <string name="fixednone">None yet. Put the regions where you are most of the time there: tap here to choose them, best on a computer.</string>
+    <string name="fixedhelp">Always on the watch, besides the room above. To change them, tap here, best on a computer.</string>
+    <string name="pageaddress">https://nbuton.github.io/trail-ahead/?lang=en</string>
     <string name="full">The watch is full: it keeps the areas nearest to you in detail.</string>
     <string name="speed">%1$.1f kB/s, about %2$d min left</string>
     <string name="room">%1$.1f MB free on the watch</string>
@@ -61,7 +65,7 @@
     <string name="already">This area is in the watch already.</string>
     <string name="use">Put on the watch</string>
     <string name="routes">Routes</string>
-    <string name="mapshelp">Areas cut from the maps on the phone and sent to the watch over Bluetooth.</string>
+    <string name="mapshelp">Changing maps: areas cut from the maps on the phone and sent to the watch over Bluetooth. The fixed maps are further down.</string>
     <string name="add">Add</string>
     <string name="addroute">Add a route</string>
     <string name="addzone">Add a map</string>

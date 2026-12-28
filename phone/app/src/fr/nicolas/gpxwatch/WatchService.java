@@ -26,6 +26,7 @@ import java.net.Socket;
 public class WatchService extends Service {
     static final int PORT = 22223;
     private static final int LINGER_MS = 5 * 60 * 1000;     // so that "Checking" on the watch still gets an answer
+    private static final String QUIET = "quiet";
     static volatile boolean portTaken;
 
     private ServerSocket socket;
@@ -34,16 +35,38 @@ public class WatchService extends Service {
         c.startForegroundService(new Intent(c, WatchService.class));
     }
 
+    /** While the app is on the screen it also listens when nothing waits, without a notification: the watch may tell which maps it has.
+     *  Android stops this soon after the app is left. */
+    static void listen(Context c) {
+        try {
+            c.startService(new Intent(c, WatchService.class).putExtra(QUIET, true));
+        } catch (IllegalStateException e) {
+            Log.w("gpxwatch", e);       // the app has just left the screen
+        }
+    }
+
     @Override public IBinder onBind(Intent intent) {
         return null;
     }
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
+        boolean quiet = intent != null && intent.getBooleanExtra(QUIET, false);
+        if (!quiet) {
+            show();
+        }
+        open();
+        return quiet ? START_NOT_STICKY : START_STICKY;
+    }
+
+    private void show() {
         NotificationManager m = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         m.createNotificationChannel(new NotificationChannel("watch", getString(R.string.channel), NotificationManager.IMPORTANCE_LOW));
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         startForeground(1, new Notification.Builder(this, "watch").setSmallIcon(R.drawable.ic_watch).setContentTitle(getString(R.string.waiting))
                 .setContentText(getString(R.string.notice)).setContentIntent(open).setOngoing(true).build());
+    }
+
+    private void open() {
         if (socket == null) {
             try {
                 ServerSocket s = new ServerSocket();
@@ -61,7 +84,6 @@ public class WatchService extends Service {
                 stopSelf();
             }
         }
-        return START_STICKY;
     }
 
     private void serve() {
@@ -100,7 +122,7 @@ public class WatchService extends Service {
         String answer = null;
         if (words.length > 1 && (words[0].equals("GET") || words[0].equals("HEAD"))) {
             Uri u = Uri.parse("http://localhost" + words[1]);
-            answer = library.answer(u.getPath(), number(u.getQueryParameter("id")), number(u.getQueryParameter("i")),
+            answer = "/fixed".equals(u.getPath()) ? shop.fixed(number(u.getQueryParameter("i")), number(u.getQueryParameter("n")), u.getQueryParameter("names")) : library.answer(u.getPath(), number(u.getQueryParameter("id")), number(u.getQueryParameter("i")),
                     number(u.getQueryParameter("half")), u.getQueryParameter("maps"), u.getQueryParameter("app"), u.getQueryParameter("f") != null, shop);
         }
         byte[] body = (answer == null ? "{\"error\":true}" : answer).getBytes("UTF-8");

@@ -4,7 +4,7 @@
 
 Comment utiliser Trail Ahead une fois les écrans installés sur la montre et l'application sur le téléphone. Pour l'installation, voir [Installation](install.fr.md).
 
-Ce guide correspond à la carte 0.7.4, à l'écran Pente 0.2.2 et à l'application Android 1.8.3. Il décrit les boutons et les menus de la Forerunner 165 ; sur les [autres montres](watches.fr.md), ils peuvent être différents. Les noms des boutons suivent la langue de la montre et du téléphone.
+Ce guide correspond à la carte 0.7.5, à l'écran Pente 0.2.2 et à l'application Android 1.9.0. Il décrit les boutons et les menus de la Forerunner 165 ; sur les [autres montres](watches.fr.md), ils peuvent être différents. Les noms des boutons suivent la langue de la montre et du téléphone.
 
 **Sommaire :** [Première sortie](#première-sortie) · [Ajouter les écrans](#1-ajouter-les-écrans-à-une-activité) · [Envoyer un parcours](#2-envoyer-un-parcours-à-la-montre) · [La carte](#3-lécran-carte) · [Navigation](#4-la-navigation) ([est-elle active ?](#la-navigation-est-elle-active-), [désactiver un parcours](#désactiver-un-parcours)) · [L'écran Pente](#5-lécran-pente) · [Zones de carte](#6-des-cartes-pour-un-voyage) · [L'application](#7-lapplication-du-téléphone) · [Tous les réglages](#8-tous-les-réglages) · [Problèmes](#9-en-cas-de-problème)
 
@@ -195,6 +195,8 @@ Sans cartes sur le téléphone, les GPX marchent, mais sans fond de carte et san
 4. Ouvrez l'activité sur la montre et restez sur l'écran carte, téléphone à côté, jusqu'à ce que l'application indique **Sur la montre**.
 
 **Faites-le chez vous, avant de partir.** Le transfert est lent : environ 7 ko par seconde mesurés, soit 2 à 3 minutes par Mo. L'application affiche le temps restant. Si vous arrêtez en route, il reprendra la fois suivante.
+
+**La liste de vos cartes fixes** est en bas de la page **Cartes**. C'est la montre qui la donne : ouvrez l'application, puis l'écran carte de la montre à côté du téléphone, et attendez environ 30 secondes. Il faut la carte 0.7.5 et l'application 1.9.0, ou plus récentes. L'application ne remet pas ces régions dans vos zones, pour garder la place. Si vous retirez une région fixe, refaites donc les zones qui la touchent.
 
 Il y a **9,6 Mo** de place pour les zones. Pour en libérer, touchez la corbeille à côté d'une zone. Elle disparaît aussi de la montre à sa prochaine connexion.
 

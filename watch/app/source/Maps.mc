@@ -122,6 +122,11 @@ module Maps {
         _routeAt = 0;
     }
 
+    // The names of the maps that are built into the app.
+    function fixed() as Array<String> {
+        return _store == null ? [] as Array<String> : (_store as MapStore).fixed;
+    }
+
     // Frees the block of the map that is being drawn; it is read again when the drawing goes on.
     function release() as Void {
         (_store as MapStore).release();

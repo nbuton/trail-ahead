@@ -8,6 +8,7 @@ import Toybox.WatchUi;
 // Fetches routes from the phone app. The app answers on the phone itself, so nothing goes over the internet:
 // /route describes the next new route, /part gives its points in pieces and /done says that it arrived. When there is
 // no new route, /route lists the maps that belong on the watch; /map describes one and /block gives a piece of it.
+// Once each time that the activity is opened, /fixed tells the phone which maps are built into the app.
 // Several map apps can be on the watch (tools/sets.py). Each names itself, because each needs the routes; the phone
 // sends maps only to the one called "carte".
 module Phone {
@@ -16,6 +17,7 @@ module Phone {
     const NO_ANSWER = 45;                   // seconds after which a request counts as lost
     const REQUESTS = 3;                     // blocks asked for at a time; the watch takes no more
     const KEEP = 1;                         // routes kept on the watch: a new one takes the place of the old one
+    const NAMES = 6;                        // names of built-in maps in one request
     const PAUSE = 15;                       // seconds between checks
     const CHECKS = 40;                      // and how many to make before the start
 
@@ -26,6 +28,7 @@ module Phone {
     var _checks as Number = 0;
     var _minutes as Number = 0;             // of running
     var pausedUntil as Number?;              // no new blocks before this time, so that a zoom is drawn first
+    var told as Number = 0;                 // built-in maps that the phone knows about; -1 when that is done
     var _failed as Number = 0;              // checks in a row without an answer from the phone app
     var url as Number = 0;                  // index in URLS
     var menuItems as Array<WatchUi.MenuItem> = [] as Array<WatchUi.MenuItem>;   // route and phone, while the settings are open
@@ -83,6 +86,11 @@ module Phone {
 
     function pause() as Void {
         pausedUntil = System.getTimer() + 6000;
+    }
+
+    // Checks again in a moment instead of after the usual pause.
+    function soon() as Void {
+        _seconds = PAUSE - 2;
     }
 
     function reached() as Void {
@@ -225,11 +233,40 @@ class PhoneLink {
         _tries = 0;
         _about = null;
         _busy = true;
+        if (_code == 200 && Phone.told >= 0 && !Phone.running) {
+            tellFixed();                // the phone app is there
+            return;
+        }
         ask("/route", {"maps" => Maps.summary(), "app" => WatchUi.loadResource(Rez.Strings.AppKey), "f" => 1}, :onRoute);
+    }
+
+    // The names go in a request of their own, so that nothing else depends on it: older phone apps don't know it.
+    private function tellFixed() as Void {
+        var all = Maps.fixed();
+        var names = "";
+        for (var i = Phone.told; i < all.size() && i < Phone.told + Phone.NAMES; i++) {
+            names += (i > Phone.told ? "~" : "") + all[i];
+        }
+        ask("/fixed", {"i" => Phone.told, "n" => all.size(), "names" => names}, :onFixed);
+    }
+
+    function onFixed(code as Number, data as Dictionary or String or Null) as Void {
+        if (!_busy) {
+            return;                     // the answer to a request that was given up
+        }
+        Phone.told += Phone.NAMES;
+        if (code != 200 || Phone.told >= Maps.fixed().size()) {
+            Phone.told = -1;
+        }
+        _busy = false;
+        start();
     }
 
     private function stop() as Void {
         _busy = false;
+        if (_code == 200 && Phone.told >= 0 && !Phone.running) {
+            Phone.soon();
+        }
         Phone.refreshMenu();
     }
 

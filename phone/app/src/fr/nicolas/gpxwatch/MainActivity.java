@@ -62,7 +62,7 @@ public class MainActivity extends Activity {
     private final LinearLayout[] tabs = new LinearLayout[2];
     private int page;
     private LinearLayout list, maps, banners;
-    private TextView contact;
+    private TextView contact, fixed, fixedHelp;
     private final List<RouteCard> cards = new ArrayList<RouteCard>();
     private int open;                   // the route that shows its details, or 0: never more than one
     private int newest;                 // the last route that was added, to open the next one
@@ -89,13 +89,16 @@ public class MainActivity extends Activity {
         second.addView(Ui.text(this, getString(R.string.mapshelp), 14, R.color.quiet, false), Ui.below(this, 2));
         maps = Ui.column(this);
         second.addView(maps);
-        String builtIn = MapShop.get(this).builtIn();
-        if (!builtIn.isEmpty()) {
-            LinearLayout card = Ui.card(this);
-            card.addView(Ui.text(this, getString(R.string.builtin), 16, R.color.ink, true));
-            card.addView(Ui.text(this, builtIn, 14, R.color.quiet, false), Ui.below(this, 4));
-            second.addView(card, Ui.below(this, 12));
-        }
+        LinearLayout card = Ui.card(this);
+        card.setBackground(Ui.touchable(this, R.color.card, 20));
+        card.addView(Ui.text(this, getString(R.string.builtin), 16, R.color.ink, true));
+        fixed = Ui.text(this, "", 15, R.color.ink, false);
+        card.addView(fixed, Ui.below(this, 6));
+        fixedHelp = Ui.text(this, "", 14, R.color.quiet, false);
+        card.addView(fixedHelp, Ui.below(this, 6));
+        card.setOnClickListener(v -> openPage());
+        Ui.role(card);
+        second.addView(card, Ui.below(this, 10));
         middle.addView(pages[ROUTES]);
         middle.addView(pages[MAPS]);
 
@@ -207,6 +210,8 @@ public class MainActivity extends Activity {
         super.onResume();
         if (Library.get(this).pending() || MapShop.get(this).pending()) {
             WatchService.start(this);
+        } else {
+            WatchService.listen(this);
         }
         refresh.run();
     }
@@ -453,9 +458,27 @@ public class MainActivity extends Activity {
         input.requestFocus();
     }
 
+    /** The page that puts whole regions into the map app of the watch. */
+    private void openPage() {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.pageaddress))));
+        } catch (android.content.ActivityNotFoundException e) {
+            Log.w("gpxwatch", e);           // no browser
+        }
+    }
+
+    /** The regions that are in the watch by cable. */
+    private void showFixed(MapShop shop) {
+        List<String> names = shop.builtIn();
+        fixed.setText(String.join("\n", names));
+        fixed.setVisibility(names.isEmpty() ? View.GONE : View.VISIBLE);
+        fixedHelp.setText(!shop.told() ? R.string.fixedunknown : names.isEmpty() ? R.string.fixednone : R.string.fixedhelp);
+    }
+
     /** How much room there is on the watch, and the zones. */
     private void showMaps() {
         final MapShop shop = MapShop.get(this);
+        showFixed(shop);
         final String code = DownloadService.current();
         if (!shop.installed() && shop.zones().isEmpty()) {
             String now = "none" + code + DownloadService.problem;

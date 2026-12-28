@@ -153,6 +153,7 @@ class MapSource {
 class MapStore {
     var sources as Array<MapSource> = [] as Array<MapSource>;
     var center as Array<Number>?;           // null when no map is built into the app
+    var fixed as Array<String> = [] as Array<String>;   // "code|name" of the maps that are built in, for the phone app
     var block as ByteArray = []b;
     private var _loaded as Number = -1;
     private var _source as Number = 1;
@@ -166,6 +167,9 @@ class MapStore {
             var s = new MapSource(-i, maps[i]);
             s.start0 = maps[i]["start"] as Number;
             sources.add(s);
+            if (maps[i]["name"] instanceof String) {
+                fixed.add(maps[i]["name"] as String);
+            }
         }
     }
 

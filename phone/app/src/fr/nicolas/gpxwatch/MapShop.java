@@ -94,7 +94,8 @@ final class MapShop {
     private final SharedPreferences store;
     private final List<Area> areas = new ArrayList<Area>();
     private final List<Zone> zones = new ArrayList<Zone>();
-    private final List<String> cable = new ArrayList<String>();
+    private final List<String> cable = new ArrayList<String>();     // their codes
+    private final List<String> telling = new ArrayList<String>();   // what the watch has told so far
     private String known;           // the maps found last time; null before the first
     private final java.util.Map<String, java.lang.ref.SoftReference<MapData>> data = new java.util.HashMap<String, java.lang.ref.SoftReference<MapData>>();   // by code
     private Area open;              // the area whose header is in memory
@@ -142,23 +143,73 @@ final class MapShop {
     MapShop(Files files, SharedPreferences store) {
         this.files = files;
         this.store = store;
-        try {
-            cable.addAll(java.util.Arrays.asList(new String(Library.bytes(files.open(BUILT_IN)), "UTF-8").trim().split("\\s+")));
-        } catch (IOException e) {
-            android.util.Log.w("gpxwatch", e);      // then none are left out of the zones
+        if (told()) {
+            for (String s : fixed()) {
+                cable.add(s.split("\\|")[0]);
+            }
+        } else {
+            try {
+                cable.addAll(java.util.Arrays.asList(new String(Library.bytes(files.open(BUILT_IN)), "UTF-8").trim().split("\\s+")));
+            } catch (IOException e) {
+                android.util.Log.w("gpxwatch", e);      // then none are left out of the zones
+            }
         }
         reload();
     }
 
-    /** The names of the departments that are in the watch by cable; empty when there are none. */
-    synchronized String builtIn() {
-        StringBuilder names = new StringBuilder();
-        for (Area a : areas) {
-            if (a.cable) {
-                names.append(names.length() > 0 ? ", " : "").append(a.name);
+    /** True once the watch has told which maps it has by cable; the map app there does so since 0.7.5. */
+    synchronized boolean told() {
+        return store.getString("fixed", null) != null;
+    }
+
+    /** The maps that the watch has by cable, as "code|name". */
+    private List<String> fixed() {
+        String s = store.getString("fixed", "");
+        return s.isEmpty() ? new ArrayList<String>() : java.util.Arrays.asList(s.split("\n"));
+    }
+
+    /** Their names. Until the watch has told, those that this app was built with. */
+    synchronized List<String> builtIn() {
+        List<String> names = new ArrayList<String>();
+        if (told()) {
+            for (String s : fixed()) {
+                names.add(s.substring(s.indexOf('|') + 1));
+            }
+        } else {
+            for (Area a : areas) {
+                if (a.cable) {
+                    names.add(a.code + " " + a.name);
+                }
             }
         }
-        return names.toString();
+        return names;
+    }
+
+    /** The watch tells which maps it has by cable: some of the names, from number `from` of `all`. Returns null when an earlier part is lacking. */
+    synchronized String fixed(int from, int all, String names) {
+        if (from == 0) {
+            telling.clear();
+        }
+        if (from != telling.size() || all < 0 || all > 1000 || names == null) {
+            return null;
+        }
+        for (String s : names.split("~")) {
+            if (s.indexOf('|') > 0 && s.indexOf('\n') < 0) {
+                telling.add(s);
+            }
+        }
+        if (telling.size() >= all) {
+            store.edit().putString("fixed", String.join("\n", telling)).apply();
+            cable.clear();
+            for (String s : telling) {
+                cable.add(s.split("\\|")[0]);
+            }
+            for (Area a : areas) {
+                a.cable = cable.contains(a.code);
+            }
+            telling.clear();
+        }
+        return "{\"ok\":true}";
     }
 
     /** Looks for the maps again; some may have been downloaded or deleted since the last time. */
