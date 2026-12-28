@@ -81,7 +81,7 @@ $("go").onclick = async () => {
     for (const r of all) {
       say(T.loading + r.label, maps.length / all.length * .8); const f = `${r.country}/${r.code}.map`, b = new Uint8Array(await get(HOME + f, "arrayBuffer"));
       if (crc(b) !== crcs.get(f)) throw new Error(T.damaged + r.label);
-      maps.push(readMap(b)); blocks += Math.ceil(maps.at(-1).blocks.length / 2);
+      maps.push({ ...readMap(b), name: `${r.code}|${r.label}` }); blocks += Math.ceil(maps.at(-1).blocks.length / 2);
     }
     const size = watch().sizes.find(s => s >= blocks); if (!size) throw new Error(T.many);
     say(T.making, .82); const template = await unzip(await get(`templates/${watch().id}-${size}.prg.gz`, "blob"));
