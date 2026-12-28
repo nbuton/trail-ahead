@@ -63,7 +63,11 @@ The files are in the [latest release](https://github.com/nbuton/trail-ahead/rele
 
 Then see the [user guide](docs/user-guide.md) ([en français](docs/user-guide.fr.md)) for navigation, map areas and the settings.
 
-**Whole regions that are always on the watch:** [choose them on this page](https://nbuton.github.io/trail-ahead/) and copy the file by USB cable. That gives up to about 60 MB, besides the 10 MB for areas from the phone, and there is nothing to install or build. To change something in the code, [build it yourself](docs/build.md).
+### Fixed maps and changing maps
+
+![About 60 MB of fixed maps by USB cable, and 10 MB of changing maps from the phone](docs/images/map-space-en.svg)
+
+**When you install, put the regions where you are most of the time on the watch as fixed maps:** [choose them on this page](https://nbuton.github.io/trail-ahead/) and copy the file by USB cable. The 10 MB from the phone stay free for your trips.
 
 ## The code
 

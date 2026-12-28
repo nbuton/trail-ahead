@@ -174,7 +174,12 @@ Un appui montre l'autre vue pendant 15 secondes. La montre vibre deux fois 200 m
 
 ## 6. Des cartes pour un voyage
 
-Les cartes vont d'abord sur le téléphone, et de là vous envoyez à la montre les endroits dont vous avez besoin. Pour les endroits où vous allez souvent, vous pouvez aussi mettre des régions entières sur la montre par câble USB, jusqu'à environ 60 Mo : [choisissez-les ici](https://nbuton.github.io/trail-ahead/?lang=fr).
+La montre a deux places séparées pour les cartes :
+
+- **Cartes fixes**, environ 60 Mo, par câble USB : les régions où vous êtes la plupart du temps. [Choisissez-les ici](https://nbuton.github.io/trail-ahead/?lang=fr), de préférence dès l'installation.
+- **Cartes variables**, 10 Mo, depuis le téléphone : les zones d'un voyage ou d'une course, à changer quand vous voulez. C'est le sujet de cette partie.
+
+![Environ 60 Mo de cartes fixes par câble USB, et 10 Mo de cartes variables par le téléphone](images/map-space-fr.svg)
 
 **D'abord, une seule fois : les cartes sur le téléphone.** Ouvrez **Cartes** et touchez **Télécharger la France** (900 Mo, en Wi-Fi si possible). Pour d'autres pays, touchez **Autres pays**, ou plus tard **Cartes sur le téléphone**. Le téléchargement continue si vous fermez l'application, et reprend où il en était s'il s'interrompt. Ensuite, plus besoin d'internet.
 

@@ -174,7 +174,12 @@ A tap shows the other view for 15 seconds. The watch vibrates twice 200 m before
 
 ## 6. Maps for a trip
 
-The maps go to the phone first, and from there you send the places that you need to the watch. For places where you often go, you can also put whole regions on the watch by USB cable, up to about 60 MB: [choose them here](https://nbuton.github.io/trail-ahead/).
+The watch has two separate spaces for maps:
+
+- **Fixed maps**, about 60 MB, by USB cable: the regions where you are most of the time. [Choose them here](https://nbuton.github.io/trail-ahead/), preferably when you install.
+- **Changing maps**, 10 MB, from the phone: the areas for a trip or a race, which you change when you like. This part is about them.
+
+![About 60 MB of fixed maps by USB cable, and 10 MB of changing maps from the phone](images/map-space-en.svg)
 
 **First, once: maps on the phone.** Open **Maps** and tap **Download France** (900 MB, over Wi-Fi if you can). For other countries, tap **Other countries**, or later **Maps on the phone**. The download goes on when you close the app, and continues where it was if it breaks off. After that you need no internet.
 

@@ -22,11 +22,35 @@ The two files for the watch are in the zip of your model. A few watches [can onl
 
 You can start with one and add the other later. The Forerunner 165 allows two custom data screens per activity, so both fit. Other models may differ.
 
+## Fixed maps and changing maps
+
+For only the slope, skip this part.
+
+![About 60 MB of fixed maps by USB cable, and 10 MB of changing maps from the phone](images/map-space-en.svg)
+
+| | Fixed maps | Changing maps |
+|---|---|---|
+| **For** | the regions where you are most of the time | a trip, a race, a new place |
+| **How** | by USB cable, from a computer | wireless, from the phone app |
+| **Space** | about 60 MB (31 MB on the Venu 2, 2 Plus, 2S, Sq 2 and Sq 2 Music) | 10 MB, of which 9.6 can be used |
+| **To change them** | make the file again and copy it again | add or remove an area in the app |
+
+The two spaces are separate: filling one takes nothing from the other, and the watch shows both on the same screen.
+
+**Our advice: when you install, put the regions where you are most of the time on the watch as fixed maps.** You no longer have to think about them, and the 10 MB from the phone stay free for your trips. A French department takes 9 to 10 MB on average.
+
 ## 1. Put the screens on the watch
 
-1. On the computer, download the zip of **your exact model** from the [list of watches](watches.md).
+**The map, with your regions:**
+
+1. On the computer, open the [map page](https://nbuton.github.io/trail-ahead/).
+2. Choose **your exact model** and the regions where you are most of the time, then click **Make the file**. You get `OFFLINEMAP.PRG`, which contains the map screen and your regions.
+
+**The slope, or the map without regions:**
+
+1. Download the zip of **your exact model** from the [list of watches](watches.md).
 2. Unzip it: double-click it on a Mac, or right-click it and choose **Extract All** on Windows. The watch can't read the zip itself.
-3. Inside are `OFFLINEMAP.PRG` (map) and `PENTE.PRG` (slope). Take the ones you want.
+3. Take `PENTE.PRG` (slope). The zip also contains an `OFFLINEMAP.PRG` **without any regions**: take it only if you did not make one on the map page.
 
 Then connect the watch with its cable, and copy these files:
 
@@ -63,20 +87,17 @@ On the watch, once for each activity (Run, Hike…). These are the buttons and m
 
 More details are in the [user guide](user-guide.md#1-add-the-screens-to-an-activity).
 
-## 4. Send your first map
+## 4. Maps from the phone
 
-At first the map screen is empty. The maps go to the phone first, once, and from there you send the places that you need to the watch.
+Your fixed maps are already on the watch. Without them, the map screen is empty at first.
+
+Download the maps to the phone all the same, once: the app uses them for the changing maps, and to find the forks on your routes, even in your fixed regions.
 
 1. In **Watch routes**, open **Maps** and tap **Download France** (900 MB, over Wi-Fi if you can), or **Other countries**, which also lists the French overseas territories. You can close the app meanwhile. For only the slope you don't need any maps, if your GPX files contain heights.
-2. Tap **Add**, then **Around a point**. Choose a place and a distance. Begin with a small one: the transfer takes 2 to 3 minutes per MB.
+2. For a place outside your fixed maps, tap **Add**, then **Around a point**. Choose a place and a distance. Begin with a small one: the transfer takes 2 to 3 minutes per MB.
 3. Keep the phone near, with Garmin Connect connected. Open the activity on the watch, without starting it, and stay on the map screen until the app says **On the watch**.
 
-**Or by USB cable:** whole regions, up to about 60 MB, that stay on the watch.
-
-1. On the computer, open the [map page](https://nbuton.github.io/trail-ahead/), choose your watch and your regions, and tap **Make the file**.
-2. Copy the `OFFLINEMAP.PRG` that it makes to the watch as in step 1, in place of the one from the zip.
-
-Both work together. By phone there is room for 9.6 MB at a time. For routes, navigation and everything else, see the [user guide](user-guide.md).
+For routes, navigation and everything else, see the [user guide](user-guide.md).
 
 ## Update
 
@@ -97,6 +118,6 @@ If you chose regions on the [map page](https://nbuton.github.io/trail-ahead/), m
 | "Offline Map" is not in the list on the watch | Check that you copied the file to `GARMIN/Apps`, that it came from the zip of your exact model, and restart the watch. |
 | Android refuses to install over an app that is there | It has another signature, for example because you built it yourself. Uninstall it first; its routes are then lost. |
 | The new map file changes nothing on the watch | The name must be exactly `OFFLINEMAP.PRG`, not `OFFLINEMAP (1).PRG`. If that is not it, remove "Offline Map" as described above, and copy the file again. |
-| The map stays empty | Send a map area (step 4). Before the GPS fix, the watch shows the first area that it has. |
+| The map stays empty | You may be outside your maps: add the region by cable (step 1) or send a map area (step 4). Before the GPS fix, the watch shows the first area that it has. |
 
 Other problems are in the [user guide](user-guide.md#9-when-something-does-not-work).

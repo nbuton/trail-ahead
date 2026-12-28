@@ -22,11 +22,35 @@ Les deux fichiers pour la montre sont dans le zip de votre modèle. Quelques mon
 
 Vous pouvez commencer par l'un et ajouter l'autre plus tard. La Forerunner 165 accepte deux écrans personnalisés par activité, donc les deux tiennent. D'autres modèles peuvent être différents.
 
+## Cartes fixes et cartes variables
+
+Pour la pente seule, passez cette partie.
+
+![Environ 60 Mo de cartes fixes par câble USB, et 10 Mo de cartes variables par le téléphone](images/map-space-fr.svg)
+
+| | Cartes fixes | Cartes variables |
+|---|---|---|
+| **Pour** | les régions où vous êtes la plupart du temps | un voyage, une course, un endroit nouveau |
+| **Comment** | par câble USB, depuis un ordinateur | sans fil, depuis l'application du téléphone |
+| **Place** | environ 60 Mo (31 Mo sur les Venu 2, 2 Plus, 2S, Sq 2 et Sq 2 Music) | 10 Mo, dont 9,6 utilisables |
+| **Changer** | refaire le fichier et le copier de nouveau | ajouter ou enlever une zone dans l'application |
+
+Les deux places sont séparées : remplir l'une ne prend rien à l'autre, et la montre affiche les deux sur le même écran.
+
+**Notre conseil : dès l'installation, mettez en cartes fixes les départements ou les régions où vous êtes la plupart du temps.** Vous n'aurez plus à y penser, et les 10 Mo du téléphone restent libres pour vos voyages. Un département français prend en moyenne 9 à 10 Mo.
+
 ## 1. Mettre les écrans sur la montre
 
-1. Sur l'ordinateur, téléchargez le zip de **votre modèle exact** dans la [liste des montres](watches.fr.md).
+**La carte, avec vos régions :**
+
+1. Sur l'ordinateur, ouvrez la [page des cartes](https://nbuton.github.io/trail-ahead/?lang=fr).
+2. Choisissez **votre modèle exact** et les régions où vous êtes la plupart du temps, puis cliquez sur **Fabriquer le fichier**. Vous obtenez `OFFLINEMAP.PRG`, qui contient l'écran carte et vos régions.
+
+**La pente, ou la carte sans région :**
+
+1. Téléchargez le zip de **votre modèle exact** dans la [liste des montres](watches.fr.md).
 2. Décompressez-le : double-clic sur un Mac, ou clic droit puis **Extraire tout** sous Windows. La montre ne sait pas lire le zip lui-même.
-3. Il contient `OFFLINEMAP.PRG` (carte) et `PENTE.PRG` (pente). Prenez ceux que vous voulez.
+3. Prenez `PENTE.PRG` (pente). Le zip contient aussi un `OFFLINEMAP.PRG` **sans aucune région** : ne le prenez que si vous n'en avez pas fabriqué un sur la page des cartes.
 
 Branchez ensuite la montre avec son câble, et copiez ces fichiers :
 
@@ -63,20 +87,17 @@ Sur la montre, une fois pour chaque activité (Course, Randonnée…). Ce sont l
 
 Plus de détails dans le [guide d'utilisation](user-guide.fr.md#1-ajouter-les-écrans-à-une-activité).
 
-## 4. Envoyer votre première carte
+## 4. Les cartes du téléphone
 
-Au début, l'écran carte est vide. Les cartes vont d'abord sur le téléphone, une seule fois, et de là vous envoyez à la montre les endroits dont vous avez besoin.
+Vos cartes fixes sont déjà sur la montre. Sans elles, l'écran carte est vide au début.
+
+Téléchargez quand même les cartes sur le téléphone, une seule fois : l'application s'en sert pour les cartes variables, et pour trouver les bifurcations de vos parcours, même dans vos régions fixes.
 
 1. Dans **Parcours montre**, ouvrez **Cartes** et touchez **Télécharger la France** (900 Mo, en Wi-Fi si possible), ou **Autres pays**, où se trouvent aussi les outre-mer. Vous pouvez fermer l'application pendant ce temps. Pour la pente seule, aucune carte n'est nécessaire si vos GPX contiennent les altitudes.
-2. Touchez **Ajouter**, puis **Autour d'un point**. Choisissez un lieu et une distance. Commencez petit : le transfert prend 2 à 3 minutes par Mo.
+2. Pour un endroit en dehors de vos cartes fixes, touchez **Ajouter**, puis **Autour d'un point**. Choisissez un lieu et une distance. Commencez petit : le transfert prend 2 à 3 minutes par Mo.
 3. Gardez le téléphone à côté, avec Garmin Connect connecté. Ouvrez l'activité sur la montre, sans la démarrer, et restez sur l'écran carte jusqu'à ce que l'application indique **Sur la montre**.
 
-**Ou par câble USB :** des régions entières, jusqu'à environ 60 Mo, qui restent sur la montre.
-
-1. Sur l'ordinateur, ouvrez la [page des cartes](https://nbuton.github.io/trail-ahead/?lang=fr), choisissez votre montre et vos régions, et cliquez sur **Fabriquer le fichier**.
-2. Copiez sur la montre le fichier `OFFLINEMAP.PRG` obtenu, comme à l'étape 1, à la place de celui du zip.
-
-Les deux marchent ensemble. Par le téléphone, il y a de la place pour 9,6 Mo à la fois. Pour les parcours, la navigation et tout le reste, voir le [guide d'utilisation](user-guide.fr.md).
+Pour les parcours, la navigation et tout le reste, voir le [guide d'utilisation](user-guide.fr.md).
 
 ## Mettre à jour
 
@@ -97,6 +118,6 @@ Si vous avez choisi des régions sur la [page des cartes](https://nbuton.github.
 | « Carte hors ligne » n'est pas dans la liste sur la montre | Vérifiez que le fichier a été copié dans `GARMIN/Apps`, qu'il vient du zip de votre modèle exact, et redémarrez la montre. |
 | Android refuse d'installer par-dessus une application déjà là | Elle a une autre signature, par exemple parce que vous l'avez fabriquée vous-même. Désinstallez-la d'abord ; ses parcours sont alors perdus. |
 | Le nouveau fichier de carte ne change rien sur la montre | Le nom doit être exactement `OFFLINEMAP.PRG`, pas `OFFLINEMAP (1).PRG`. Sinon, supprimez « Carte hors ligne » comme indiqué plus haut, et copiez le fichier de nouveau. |
-| La carte reste vide | Envoyez une zone (étape 4). Avant le signal GPS, la montre montre la première zone qu'elle contient. |
+| La carte reste vide | Vous êtes peut-être en dehors de vos cartes : ajoutez la région par câble (étape 1) ou envoyez une zone (étape 4). Avant le signal GPS, la montre montre la première zone qu'elle contient. |
 
 Les autres problèmes sont dans le [guide d'utilisation](user-guide.fr.md#9-en-cas-de-problème).
