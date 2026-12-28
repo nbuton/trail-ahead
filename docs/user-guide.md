@@ -4,7 +4,7 @@
 
 How to use Trail Ahead once the screens are on the watch and the app is on the phone. To install them, see [Installation](install.md).
 
-This guide is for the map 0.7.6, the slope screen 0.3.0 and the Android app 1.9.1. It describes the buttons and menus of the Forerunner 165; on the [other watches](watches.md) they can differ. The names of buttons follow the language of the watch and of the phone.
+This guide is for the map 0.7.8, the slope screen 0.3.0 and the Android app 1.9.1. It describes the buttons and menus of the Forerunner 165; on the [other watches](watches.md) they can differ. The names of buttons follow the language of the watch and of the phone.
 
 **Contents:** [Your first run](#your-first-run) · [Add the screens](#1-add-the-screens-to-an-activity) · [Send a route](#2-send-a-route-to-the-watch) · [The map](#3-the-map-screen) · [Navigation](#4-navigation) ([is it on?](#is-navigation-on), [turn a route off](#turn-a-route-off)) · [The slope screen](#5-the-slope-screen) · [Map areas](#6-maps-for-a-trip) · [The phone app](#7-the-phone-app) · [All settings](#8-all-settings) · [Problems](#9-when-something-does-not-work)
 
@@ -71,11 +71,12 @@ The two places can be up to 60 km apart in a straight line.
 
 ## 3. The map screen
 
-The map shows roads, paths, forests, water, contour lines and names. It turns with you, so that what is ahead of you is at the top.
+The map shows roads, paths, forests, water, contour lines and names. On a route, the way ahead is at the top. Without a route, or away from it, the map turns with you.
 
 | On the screen | Meaning |
 |---|---|
-| Red arrow | You, and the direction you are going |
+| Red arrow | You, and the direction you are going. It does not turn while you stand still |
+| Red dot | You, before the direction is known: walk about 5 m |
 | Grey dot | No GPS yet: this is not your position |
 | Purple line with small arrows | Your route and its direction (pink at night) |
 | Red line | Path |
@@ -84,6 +85,8 @@ The map shows roads, paths, forests, water, contour lines and names. It turns wi
 | Red circle with N | North |
 | Purple label at the bottom | Distance left on the route |
 | Line at the very bottom | Scale of the map |
+
+**Am I going the right way?** On a route, look at the red arrow. It points **up** when you follow the route. If it points to the side or down, you are going elsewhere. At the start and after a stop, the arrow needs about 5 m of walking. If you keep going elsewhere for about 10 m, the map turns to your own direction.
 
 **Zoom by touch.** Tap the map near the left or right edge. Once **−** and **+** are shown, a tap on the left third zooms out and a tap on the right third zooms in; the middle does nothing. If they never appear, each tap goes to the next zoom. There are six: about 300 m, 600 m, 1.2 km, 2.4 km, 5 km and 10 km across. Drawing the map again can take a few seconds.
 
@@ -132,8 +135,9 @@ The settings of the map also show the name of the loaded route under **Route**. 
 
 | Message | Meaning |
 |---|---|
-| Orange: **Route 40 m away** | You are moving away from the route, perhaps on a path that the map does not know |
+| Orange: **Route 15 m away** | You are drifting away from the route, perhaps on a path that the map does not know. From about 12 m on it only appears; from about 18 m on it also vibrates. With poor GPS it can appear by mistake |
 | Red: **Wrong path** | You took another path at the last fork |
+| Red: **Wrong way** | You have followed the route in the wrong direction for 40 m |
 | Red: **Off route: 60 m** | You are more than 40 m from the route |
 
 The white arrow in the message points **back to the route**. The message disappears when you are back.
@@ -142,12 +146,14 @@ The white arrow in the message points **back to the route**. The message disappe
 
 | Vibrations | Meaning |
 |---|---|
-| 1 | A turn in about 60 m, or you are back on the route |
-| 2 | A fork with several similar paths in about 60 m, or you are moving away from the route |
-| 1, just before the fork | This is the place |
-| 3 | Wrong path, or off route |
+| 1 long | **Left** at the next turn |
+| 3 short and quick | **Right** at the next turn |
+| 1 short | Straight on at the next junction, or you are back on the route |
+| 4 medium | **Watch out:** you are moving away from the route, wrong path, or off route |
 
-The watch vibrates only while the activity is running, so not before the start or during a pause. Sharp bends that are not at a junction don't vibrate.
+The watch vibrates only while the activity is running, so not before the start or during a pause. At a junction it vibrates about 60 m before, and once more just before it if several paths look alike. For a sharp bend without a junction it vibrates about 40 m before.
+
+With the setting **Vibrate at turns** you choose all turns, junctions only, or none. When you change it, the watch lets you feel the vibration for left and then the one for right.
 
 ## 5. The slope screen
 
@@ -266,10 +272,11 @@ The app works without internet, except for gpx.studio, the search for an address
 | Phone | Looks for a new route or map now, and shows the result | |
 | Show map | Off: black screen with only the route and directions, to save battery | on |
 | Turn map with me | Off: north is always at the top | on |
-| Direction over | The map turns to your direction over the last 50, 100 or 150 m. Longer is calmer, shorter follows you faster | 100 m |
+| Route ahead at the top | On a route, the map shows the way of the route upwards. Off: always your own direction | on |
 | Zoom in at forks | Zooms in by itself where paths are close together | on |
 | Colours | Automatic (dark after sunset), Day or Night | Automatic |
-| Vibrate | Vibrations of the navigation | on |
+| Vibrate | All vibrations of the navigation | on |
+| Vibrate at turns | All turns, Junctions only, or Off. The warnings off the route stay | All turns |
 
 **Slope ahead**
 

@@ -9,8 +9,11 @@
         <string id="HeadingUp">Carte orientée</string>
         <string id="Colors">Couleurs</string>
         <string id="Alerts">Vibrations</string>
-        <string id="Direction">Orientation selon</string>
-        <string id="LastMetres">$1$ derniers mètres</string>
+        <string id="Turns">Vibrer aux virages</string>
+        <string id="TurnsAll">Tous les virages</string>
+        <string id="TurnsForks">Croisements seulement</string>
+        <string id="TurnsNone">Non</string>
+        <string id="RouteUp">Parcours vers le haut</string>
         <string id="ZoomIn">Zoom +</string>
         <string id="ZoomOut">Zoom −</string>
         <string id="WaitingGps">Recherche GPS</string>
@@ -29,6 +32,7 @@
         <string id="PhoneAway">Téléphone déconnecté</string>
         <string id="Searching">Recherche du parcours</string>
         <string id="WrongPath">Mauvais chemin</string>
+        <string id="WrongWay">Mauvais sens</string>
         <string id="Now">Ici</string>
         <string id="NumberOne">n° $1$ des $2$ connus</string>
         <string id="SlightLeft">Un peu à gauche</string>

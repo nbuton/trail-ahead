@@ -4,7 +4,7 @@
 
 Comment utiliser Trail Ahead une fois les écrans installés sur la montre et l'application sur le téléphone. Pour l'installation, voir [Installation](install.fr.md).
 
-Ce guide correspond à la carte 0.7.6, à l'écran Pente 0.3.0 et à l'application Android 1.9.1. Il décrit les boutons et les menus de la Forerunner 165 ; sur les [autres montres](watches.fr.md), ils peuvent être différents. Les noms des boutons suivent la langue de la montre et du téléphone.
+Ce guide correspond à la carte 0.7.8, à l'écran Pente 0.3.0 et à l'application Android 1.9.1. Il décrit les boutons et les menus de la Forerunner 165 ; sur les [autres montres](watches.fr.md), ils peuvent être différents. Les noms des boutons suivent la langue de la montre et du téléphone.
 
 **Sommaire :** [Première sortie](#première-sortie) · [Ajouter les écrans](#1-ajouter-les-écrans-à-une-activité) · [Envoyer un parcours](#2-envoyer-un-parcours-à-la-montre) · [La carte](#3-lécran-carte) · [Navigation](#4-la-navigation) ([est-elle active ?](#la-navigation-est-elle-active-), [désactiver un parcours](#désactiver-un-parcours)) · [L'écran Pente](#5-lécran-pente) · [Zones de carte](#6-des-cartes-pour-un-voyage) · [L'application](#7-lapplication-du-téléphone) · [Tous les réglages](#8-tous-les-réglages) · [Problèmes](#9-en-cas-de-problème)
 
@@ -71,11 +71,12 @@ Les deux endroits peuvent être éloignés de 60 km au maximum, à vol d'oiseau.
 
 ## 3. L'écran carte
 
-La carte montre les routes, les chemins, les forêts, l'eau, les courbes de niveau et les noms. Elle tourne avec vous : ce qui est devant vous est en haut.
+La carte montre les routes, les chemins, les forêts, l'eau, les courbes de niveau et les noms. Sur un parcours, la suite du parcours est en haut. Sans parcours, ou loin de lui, la carte tourne avec vous.
 
 | À l'écran | Signification |
 |---|---|
-| Flèche rouge | Vous, et la direction où vous allez |
+| Flèche rouge | Vous, et la direction où vous allez. Elle ne tourne pas quand vous êtes à l'arrêt |
+| Point rouge | Vous, tant que la direction n'est pas connue : marchez environ 5 m |
 | Point gris | Pas encore de GPS : ce n'est pas votre position |
 | Ligne violette avec de petites flèches | Votre parcours et son sens (rose la nuit) |
 | Ligne rouge | Sentier |
@@ -84,6 +85,8 @@ La carte montre les routes, les chemins, les forêts, l'eau, les courbes de nive
 | Rond rouge avec un N | Le nord |
 | Étiquette violette en bas | Distance restante sur le parcours |
 | Trait tout en bas | Échelle de la carte |
+
+**Suis-je dans la bonne direction ?** Sur un parcours, regardez la flèche rouge. Elle pointe vers le **haut** quand vous suivez le parcours. Si elle pointe sur le côté ou vers le bas, vous allez ailleurs. Au départ et après un arrêt, il lui faut environ 5 m de marche. Si vous continuez ailleurs sur une dizaine de mètres, la carte s'oriente selon votre propre direction.
 
 **Zoomer au toucher.** Touchez la carte près du bord gauche ou droit. Une fois **−** et **+** affichés, le tiers gauche dézoome et le tiers droit zoome ; le milieu ne fait rien. S'ils n'apparaissent jamais, chaque appui passe au zoom suivant. Il y en a six : environ 300 m, 600 m, 1,2 km, 2,4 km, 5 km et 10 km de large. La carte peut mettre quelques secondes à se redessiner.
 
@@ -132,8 +135,9 @@ Les réglages de la carte montrent aussi le nom du parcours chargé, sous **Parc
 
 | Message | Signification |
 |---|---|
-| Orange : **Tracé à 40 m** | Vous vous éloignez du parcours, peut-être sur un chemin que la carte ne connaît pas |
+| Orange : **Tracé à 15 m** | Vous vous écartez du parcours, peut-être sur un chemin que la carte ne connaît pas. À partir de 12 m environ, le message s'affiche seulement ; à partir de 18 m environ, la montre vibre aussi. Avec un mauvais GPS, il peut apparaître à tort |
 | Rouge : **Mauvais chemin** | Vous avez pris un autre chemin à la dernière bifurcation |
+| Rouge : **Mauvais sens** | Vous suivez le parcours à l'envers depuis 40 m |
 | Rouge : **Hors tracé : 60 m** | Vous êtes à plus de 40 m du parcours |
 
 La flèche blanche du message indique **où retrouver le parcours**. Le message disparaît quand vous y êtes revenu.
@@ -142,12 +146,14 @@ La flèche blanche du message indique **où retrouver le parcours**. Le message 
 
 | Vibrations | Signification |
 |---|---|
-| 1 | Un virage dans environ 60 m, ou vous êtes revenu sur le parcours |
-| 2 | Une bifurcation avec plusieurs chemins semblables dans environ 60 m, ou vous vous éloignez du parcours |
-| 1, juste avant la bifurcation | C'est ici |
-| 3 | Mauvais chemin, ou hors du tracé |
+| 1 longue | **À gauche** au prochain virage |
+| 3 courtes et rapides | **À droite** au prochain virage |
+| 1 courte | Tout droit au prochain croisement, ou vous êtes revenu sur le parcours |
+| 4 moyennes | **Attention :** vous vous éloignez du parcours, mauvais chemin, ou hors du tracé |
 
-La montre ne vibre que si l'activité est en cours, donc ni avant le départ ni en pause. Les virages serrés sans croisement ne font pas vibrer.
+La montre ne vibre que si l'activité est en cours, donc ni avant le départ ni en pause. À un croisement, elle vibre environ 60 m avant, et encore une fois juste avant si plusieurs chemins se ressemblent. Pour un virage serré sans croisement, elle vibre environ 40 m avant.
+
+Le réglage **Vibrer aux virages** permet de choisir tous les virages, les croisements seulement, ou aucun. Quand vous le changez, la montre fait sentir la vibration de gauche, puis celle de droite.
 
 ## 5. L'écran Pente
 
@@ -266,10 +272,11 @@ L'application marche sans internet, sauf pour gpx.studio, la recherche d'adresse
 | Téléphone | Cherche tout de suite un nouveau parcours ou une carte, et affiche le résultat | |
 | Afficher la carte | Désactivé : écran noir avec seulement le parcours et les indications, pour économiser la batterie | activé |
 | Carte orientée | Désactivé : le nord reste en haut | activé |
-| Orientation selon | La carte suit votre direction sur les 50, 100 ou 150 derniers mètres. Plus long, elle bouge moins ; plus court, elle réagit plus vite | 100 m |
+| Parcours vers le haut | Sur un parcours, la carte montre la suite du parcours vers le haut. Désactivé : toujours votre propre direction | activé |
 | Zoom aux bifurcations | Zoome tout seul là où les chemins sont proches | activé |
 | Couleurs | Automatique (sombre après le coucher du soleil), Jour ou Nuit | Automatique |
-| Vibrations | Vibrations de la navigation | activé |
+| Vibrations | Toutes les vibrations de la navigation | activé |
+| Vibrer aux virages | Tous les virages, Croisements seulement, ou Non. Les alertes hors du parcours restent | Tous les virages |
 
 **Pente**
 

@@ -9,9 +9,11 @@ class Guide {
     const WAY = 9;                  // and of each way
     const NOTICE = 60;              // metres before a fork at which it is announced
     const CARD = 100;               // and drawn
+    const LAST = 15;                // and told again, where several ways could be taken
     const BEND = 40;                // the same for a bend of the route where the map has no junction
     const PASSED = 8;               // metres after which a fork lies behind
     const CLOSE = 45;               // the map stays large until this far behind a fork
+    const EARLY = 100;              // metres before the zoom changes at which the map for it is prepared
 
     var nav as Navigator;
     var fork as Number = -1;        // offset in route.data of the next fork, or -1 when there is none
@@ -31,6 +33,9 @@ class Guide {
     private var _sides as Array<Number> = [] as Array<Number>;  // metres beside the route in the last seconds, right is positive
     private var _growing as Number = 0;     // seconds of moving away
     private var _alongBefore as Number = 0;
+    private var _hard as Number = -1;       // the next fork where several ways could be taken for each other
+    private var _large as Boolean = false;  // the map is large because of a fork
+    private var _until as Number = 0;       // and will be up to here, in metres from the start
 
     function initialize(n as Navigator) {
         nav = n;
@@ -88,8 +93,44 @@ class Guide {
 
     // True where ways lie close together, so that the map should be large.
     function close() as Boolean {
-        return nav.found && (wrong || leaving || (fork >= 0 && options() > 1 && ahead() <= CARD)
-            || (_last >= 0 && (_b[_last + 4] >> 4) > 1 && nav.along - at(_last) < CLOSE));
+        return nav.found && (wrong || leaving || _large);
+    }
+
+    // The place where the zoom changes next, in map units, or null when that is not soon. It lies a little behind the
+    // change, because the map for it should last for a while.
+    function change() as Array<Number>? {
+        if (!nav.found || nav.offRoute || wrong || leaving) {
+            return null;
+        }
+        if (_large) {
+            return position(_until + 10);
+        }
+        var d = _hard < 0 ? -1 : at(_hard) - CARD;
+        return d > nav.along && d - nav.along <= EARLY ? position(d + 20) : null;
+    }
+
+    // Decides on the large map. It stays between two forks that are near each other, instead of changing twice.
+    private function look() as Void {
+        var along = nav.along;
+        var o = _last >= 0 ? _last : fork;
+        _hard = -1;
+        _large = false;
+        while (o >= 0 && o < _b.size()) {
+            var d = at(o);
+            if (d - along > CARD + EARLY && !(_large && d - _until <= CARD)) {
+                return;
+            }
+            if ((_b[o + 4] >> 4) > 1 && d + CLOSE > along) {
+                if (d - along <= CARD || (_large && d - _until <= CARD)) {
+                    _large = true;
+                    _until = d + CLOSE;
+                } else {
+                    _hard = o;
+                    return;
+                }
+            }
+            o += HEAD + WAY * (1 + _b[o + 5]);
+        }
     }
 
     // Called once a second after the navigator.
@@ -99,6 +140,11 @@ class Guide {
         }
         drift(x, y, moving, exact, alert);
         if (!hasForks()) {
+            var to = nav.toTurn();      // a route without forks still knows its turns
+            if (!nav.offRoute && to >= 0 && to <= NOTICE && _told != nav.turn) {
+                _told = nav.turn;
+                tell(alert, nav.route.turns[nav.turn + 1], false);
+            }
             return;
         }
         var along = nav.along;
@@ -115,6 +161,7 @@ class Guide {
                 fork = -1;
             }
         }
+        look();
         if (_last != before && _last >= 0) {
             _bad = 0;
             wrong = false;
@@ -132,16 +179,20 @@ class Guide {
             _leanOf = fork;
             lean = turnAt(fork, mpu);
         }
-        if (bend()) {
-            return;                 // shown only: a mountain path has too many of them to vibrate for each
-        }
         var d = at(fork) - along;
-        if (d <= NOTICE && _told != fork) {
+        if (d <= (bend() ? BEND : NOTICE) && _told != fork) {
             _told = fork;
-            nav.buzz(alert, options() > 1 ? 2 : 1);
-        } else if (d <= 12 && options() > 1 && _toldNear != fork) {
+            tell(alert, lean, bend());
+        } else if (d <= LAST && options() > 1 && _toldNear != fork) {
             _toldNear = fork;
-            nav.buzz(alert, 1);
+            tell(alert, lean, false);
+        }
+    }
+
+    // Vibrates for a turn, with one pattern for left and another for right.
+    private function tell(alert as Boolean, degrees as Number, plain as Boolean) as Void {
+        if (alert && Settings.alerts && (Settings.turns == Settings.TURNS_ALL || (Settings.turns == Settings.TURNS_FORKS && !plain))) {
+            Vibes.turn(degrees);
         }
     }
 
@@ -179,7 +230,7 @@ class Guide {
         if (_growing == 4 && !leaving) {
             leaving = true;
             if (!wrong) {
-                nav.buzz(alert, 2);
+                nav.buzz(alert, 4);
             }
         }
         _sides.add(side);
@@ -198,6 +249,19 @@ class Guide {
         var bx = signed(o + HEAD + 3);
         var by = signed(o + HEAD + 4);
         return Math.toDegrees(Math.atan2(ax * by - ay * bx, ax * bx + ay * by)).toNumber();
+    }
+
+    // The direction of the route from just behind the runner to some metres ahead, or null when the runner is not on it.
+    // Coming back to the route takes a smaller distance than leaving it, so that the map does not turn to and fro.
+    function way(following as Boolean) as Float? {
+        if (!nav.found || nav.offRoute || wrong || leaving || nav.away > (following ? 25 : 18)) {
+            return null;
+        }
+        var from = position(nav.along - 4);
+        var to = position(nav.along + 10);
+        var dx = to[0] - from[0];
+        var dy = to[1] - from[1];
+        return dx * dx + dy * dy < 9 ? null : Math.atan2(dx.toFloat(), -dy.toFloat()).toFloat();
     }
 
     // Works out where the fork behind the runner is on the map.
@@ -245,7 +309,7 @@ class Guide {
             _bad++;
             if (_bad == 4) {
                 wrong = true;
-                nav.buzz(alert, 3);
+                nav.buzz(alert, 4);
             }
         }
     }

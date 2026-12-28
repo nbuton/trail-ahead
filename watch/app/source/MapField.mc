@@ -16,6 +16,7 @@ class MapField extends WatchUi.DataField {
     private var _map as MapRenderer;
     private var _nav as Navigator?;
     private var _guide as Guide?;
+    private var _beside as Beside = new Beside();
     private var _route as Number = -2;  // the setting that _nav was made for
     private var _x as Number;
     private var _y as Number;
@@ -24,12 +25,18 @@ class MapField extends WatchUi.DataField {
     private var _fix as Boolean = false;
     private var _dark as Boolean = false;
     private var _zoomedUntil as Number?;    // the new zoom is shown until then
+    private var _steady as Number = -1;     // the zoom shown last
+    private var _chosen as Number = -1;     // the runner's choice at that time
+    private var _changing as Number?;       // the map for another zoom is awaited until then
     private var _sunAt as Number = 0;
     private var _w as Number = 390;
     private var _h as Number = 390;
     private var _u as Float;            // the size of the drawings: 1 on a screen 390 pixels wide
     private var _screen as Number;      // height of the whole screen
     private var _touch as Boolean;
+    private var _round as Boolean;
+    private var _card as Array<Array<Point2D> > = [] as Array<Array<Point2D> >;     // the shape of the card and of its border
+    private var _cardOf as Number = 0;  // the screen height that it was made for
     private var _plain as Boolean = false;  // the watch has no fonts of any size, only its own few
     private var _fonts as Array<FontType> = [] as Array<FontType>;
 
@@ -39,6 +46,7 @@ class MapField extends WatchUi.DataField {
         _u = screen.screenWidth / 390.0;
         _screen = screen.screenHeight;
         _touch = screen.isTouchScreen;
+        _round = screen.screenShape == System.SCREEN_SHAPE_ROUND;
         if (!screen.requiresBurnInProtection) {
             MapStyle.PALETTES[0] = MapStyle.FEW_COLORS;     // not an AMOLED screen, so one with 64 colours
         }
@@ -78,13 +86,13 @@ class MapField extends WatchUi.DataField {
         _y = ((0.5d - Math.ln((1 + s) / (1 - s)) / (4 * Math.PI)) * WORLD).toNumber();
         _mpu = (40075017.0 / WORLD * Math.cos(p[0])).toFloat();
         _fix = true;
-        // the direction is unreliable when standing still, so keep the last one
+        // which way the runner goes, for the navigation; unreliable when standing still
         var heading = info.currentHeading;
         var speed = info.currentSpeed;
         var moving = null as Float?;
-        if (heading != null && speed != null && speed > 0.5) {
+        var moves = speed != null && speed > 0.5;
+        if (moves) {
             moving = heading;
-            _track.update(_x, _y, _mpu, Settings.LENGTHS[Settings.length]);
         }
         if (Time.now().value() - _sunAt > 300) {
             _sunAt = Time.now().value();
@@ -93,9 +101,11 @@ class MapField extends WatchUi.DataField {
         if (nav != null) {
             var on = info.timerState == Activity.TIMER_STATE_ON;
             nav.update(_x, _y, _mpu, moving, on);
-            (_guide as Guide).update(_x, _y, _mpu, moving != null,
-                info.currentLocationAccuracy != null && info.currentLocationAccuracy as Number >= Position.QUALITY_GOOD, on);
+            var exact = info.currentLocationAccuracy != null && info.currentLocationAccuracy as Number >= Position.QUALITY_GOOD;
+            (_guide as Guide).update(_x, _y, _mpu, moving != null, exact, on);
+            _beside.update(nav, _x, _y, moves, exact);
         }
+        _track.update(_x, _y, _mpu, moves, nav != null && Settings.routeUp ? (_guide as Guide).way(_track.following) : null);
     }
 
     private function loadRoute() as Void {
@@ -109,6 +119,7 @@ class MapField extends WatchUi.DataField {
         if (r != null) {
             _nav = new Navigator(r);
             _guide = new Guide(_nav as Navigator);
+            _beside = new Beside();
             if (!_fix) {
                 _x = r.x(0);
                 _y = r.y(0);
@@ -174,7 +185,6 @@ class MapField extends WatchUi.DataField {
         var big = _h > _screen * 0.77;             // small layouts only get the map
         var guided = nav != null && nav.found && _fix && big;
         var card = guided && showsFork(nav as Navigator, _guide as Guide);
-        var zoom = zoomNow();
         var sx = _w / 2;
         var turning = Settings.headingUp && _fix;
         var sy = (_h * (card ? 0.72 : (turning ? 0.58 : 0.5))).toNumber(); // more room ahead of the runner
@@ -190,7 +200,10 @@ class MapField extends WatchUi.DataField {
             return;
         }
         _map.resize(_w, _h);
-        _map.draw(dc, _x, _y, sx, sy, angle, zoom, theme, nav == null ? null : nav.route);
+        var zoom = steadyZoom(theme, nav == null ? null : nav.route);
+        var ahead = place(turning, angle, zoom);
+        _map.plan(_x, _y, zoom, theme, nav == null ? 0 : nav.route.serial, ahead[0], ahead[1], nextZoom(zoom, ahead));
+        _map.draw(dc, _x, _y, sx, sy, angle, zoom, nav == null ? null : nav.route);
         drawLabels(dc, sx, sy, angle, theme, zoom);
         drawPosition(dc, sx, sy, _track.facing - angle);
         drawScale(dc, theme, zoom);
@@ -230,8 +243,46 @@ class MapField extends WatchUi.DataField {
         return Settings.autoZoom && Settings.zoom > LARGE && _guide != null && (_guide as Guide).close() ? LARGE : Settings.zoom;
     }
 
+    // Where a new map is centred: a little ahead of the runner.
+    private function place(turning as Boolean, angle as Float, zoom as Number) as Array<Number> {
+        var lead = turning && _track.aimed ? dp(25) * MapStyle.ZOOMS[zoom][1] : 0;
+        return [_x + (lead * Math.sin(angle)).toNumber(), _y - (lead * Math.cos(angle)).toNumber()] as Array<Number>;
+    }
+
+    // The zoom to show. When a fork asks for another one, the finished map of now stays until the new one is finished too,
+    // which is mostly the case already. It is not kept for long, and not when the runner chooses the zoom.
+    private function steadyZoom(theme as Number, route as Route?) as Number {
+        var zoom = zoomNow();
+        if (zoom == _steady || _chosen != Settings.zoom) {
+            _changing = null;
+        } else {
+            if (_changing == null) {
+                _changing = System.getTimer() + 15000;
+            }
+            if (before(_changing) && _map.holds(_steady, _x, _y, theme, route) && !_map.holds(zoom, _x, _y, theme, route)) {
+                return _steady;
+            }
+            _changing = null;
+        }
+        _chosen = Settings.zoom;
+        _steady = zoom;
+        return zoom;
+    }
+
+    // The zoom to prepare now and the place where it will be needed, or null.
+    private function nextZoom(now as Number, ahead as Array<Number>) as Array<Number>? {
+        if (_changing != null) {
+            return [zoomNow(), ahead[0], ahead[1]] as Array<Number>;
+        }
+        if (!Settings.autoZoom || Settings.zoom <= LARGE || _guide == null) {
+            return null;
+        }
+        var place = (_guide as Guide).change();
+        return place == null ? null : [now == LARGE ? Settings.zoom : LARGE, place[0], place[1]] as Array<Number>;
+    }
+
     private function showsFork(nav as Navigator, guide as Guide) as Boolean {
-        return !nav.offRoute && !guide.wrong && !guide.leaving && guide.near();
+        return !nav.offRoute && !_track.backwards() && !guide.wrong && !guide.leaving && guide.near();
     }
 
     // The screen while the map is switched off: black, with only the route and the directions.
@@ -358,6 +409,13 @@ class MapField extends WatchUi.DataField {
             dc.fillCircle(x, y, dp(6));
             return;
         }
+        if (!_track.aimed) {            // no direction yet: an arrow would be wrong
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(x, y, dp(12));
+            dc.setColor(0xE01020, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(x, y, dp(8));
+            return;
+        }
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         arrow(dc, x, y, a, dp(23));
         dc.setColor(0xE01020, Graphics.COLOR_TRANSPARENT);
@@ -434,11 +492,15 @@ class MapField extends WatchUi.DataField {
             banner(dc, WatchUi.loadResource(Rez.Strings.Arrived) as String, null, 0x207A30);
             return;
         }
-        if (nav.offRoute || guide.wrong || guide.leaving) {
+        if (nav.offRoute || guide.wrong || guide.leaving || (_beside.on && !card)) {
             var a = (Math.atan2((nav.backX - _x).toFloat(), (_y - nav.backY).toFloat()) - angle).toFloat();
             var text = guide.wrong && !nav.offRoute ? WatchUi.loadResource(Rez.Strings.WrongPath) as String
                 : Lang.format(WatchUi.loadResource(nav.offRoute ? Rez.Strings.OffRoute : Rez.Strings.Leaving) as String, [distance(nav.away)]);
             banner(dc, text, a, nav.offRoute || guide.wrong ? 0xC01818 : 0xB45A00);
+            return;
+        }
+        if (_track.backwards()) {
+            banner(dc, WatchUi.loadResource(Rez.Strings.WrongWay) as String, ((_track.way as Float) - angle).toFloat(), 0xC01818);
             return;
         }
         if (card) {
@@ -453,14 +515,50 @@ class MapField extends WatchUi.DataField {
         }
     }
 
+    // The outline of the card at the top: it follows the round edge of the screen and has round corners below. `more` makes
+    // it larger on all sides, for its border.
+    private function cardShape(h as Number, more as Number) as Array<Point2D> {
+        var r = dp(34) + more;              // of the corners
+        var y = h - dp(34);                 // their middle
+        var big = _w / 2 - dp(7) + more;    // of the edge
+        var pts = [] as Array<Point2D>;
+        if (_round) {
+            var x = Math.sqrt((big - r) * (big - r) - (_h / 2 - y) * (_h / 2 - y));
+            var a = Math.atan2(x, _h / 2 - y);      // where the edge meets a corner, from the top
+            arc(pts, _w / 2, _h / 2, big, -a, a, 24);
+            arc(pts, _w / 2 + x, y, r, a, Math.PI, 8);
+            arc(pts, _w / 2 - x, y, r, Math.PI, 2 * Math.PI - a, 8);
+        } else {
+            var x = _w / 2 - dp(7) - dp(34);
+            arc(pts, _w / 2 - x, dp(41), r, -Math.PI / 2, 0.0, 8);
+            arc(pts, _w / 2 + x, dp(41), r, 0.0, Math.PI / 2, 8);
+            arc(pts, _w / 2 + x, y, r, Math.PI / 2, Math.PI, 8);
+            arc(pts, _w / 2 - x, y, r, Math.PI, 1.5 * Math.PI, 8);
+        }
+        return pts;
+    }
+
+    // Adds points on a circle; the angles go clockwise from the top.
+    private function arc(pts as Array<Point2D>, x as Numeric, y as Numeric, r as Number, from as Decimal, to as Decimal, steps as Number) as Void {
+        for (var i = 0; i <= steps; i++) {
+            var a = from + (to - from) * i / steps;
+            pts.add([x + r * Math.sin(a), y - r * Math.cos(a)]);
+        }
+    }
+
     // The fork just ahead: every path that leaves it, the right one as a thick arrow. The runner comes from below.
     private function drawFork(dc as Dc, guide as Guide) as Void {
         var h = (_h * CARD).toNumber();
-        dc.setColor(0x101418, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(0, 0, _w, h);
+        if (_cardOf != _h) {
+            _cardOf = _h;
+            _card = [cardShape(h, 0), cardShape(h, dp(3))] as Array<Array<Point2D> >;
+        }
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(0, h, _w, 3);
-        var x = (_w * 0.34).toNumber();
+        dc.fillPolygon(_card[1]);
+        dc.setColor(0x101418, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(_card[0]);
+        var x = (_w * (_plain ? 0.28 : 0.34)).toNumber();   // fonts that can't be sized are wide, so they get more room
+        var textX = _w * (_plain ? 0.47 : 0.53);
         var y = (h * 0.62).toNumber();
         var size = h * 0.4;
         dc.setColor(0x8C949C, Graphics.COLOR_TRANSPARENT);
@@ -491,17 +589,33 @@ class MapField extends WatchUi.DataField {
         var d = guide.ahead();
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         var n = guide.options();
-        dc.drawText(_w * 0.53, h * (n > 1 ? 0.38 : 0.44), Graphics.FONT_MEDIUM, d < 8 ? WatchUi.loadResource(Rez.Strings.Now) as String : distance(d), left);
-        dc.drawText(_w * 0.53, h * (n > 1 ? 0.65 : 0.76), _fonts[0], leanText(guide.lean), left);
+        dc.drawText(textX, h * (n > 1 ? 0.38 : 0.44), Graphics.FONT_MEDIUM, d < 8 ? WatchUi.loadResource(Rez.Strings.Now) as String : distance(d), left);
+        var y2 = h * (n > 1 ? 0.65 : 0.76);
+        dc.drawText(textX, y2, _fonts[0], fitting(dc, guide.lean, cardRight(y2) - textX), left);
         if (n > 1) {
             // only a help: there may be paths that the map does not know, so the direction comes first
             dc.setColor(0xB0B8C0, Graphics.COLOR_TRANSPARENT);
             var which = Lang.format(WatchUi.loadResource(Rez.Strings.NumberOne) as String, [guide.choice(), n]);
-            if (dc.getTextWidthInPixels(which, _fonts[4]) > _w * 0.44) {
+            if (dc.getTextWidthInPixels(which, _fonts[4]) > cardRight(h * 0.85) - dp(14) - textX) {
                 which = guide.choice() + " / " + n;     // the font of this watch is too wide
             }
-            dc.drawText(_w * 0.53, h * 0.85, _fonts[4], which, left);
+            dc.drawText(textX, h * 0.85, _fonts[4], which, left);
         }
+    }
+
+    // Where the card ends on the right at a height, with a little room.
+    private function cardRight(y as Numeric) as Float {
+        var r = _w / 2 - dp(7);
+        return (_w / 2 + (_round ? Math.sqrt(r * r - (_h / 2 - y) * (_h / 2 - y)) : r)).toFloat() - dp(6);
+    }
+
+    // The direction in words, or in fewer words where there is no room.
+    private function fitting(dc as Dc, lean as Number, room as Float) as String {
+        var text = leanText(lean);
+        if (dc.getTextWidthInPixels(text, _fonts[0]) <= room) {
+            return text;
+        }
+        return WatchUi.loadResource(lean < 0 ? Rez.Strings.TurnLeft : Rez.Strings.TurnRight) as String;
     }
 
     // A direction that is right whatever other paths there are.

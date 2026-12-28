@@ -5,29 +5,30 @@ import Toybox.WatchUi;
 // Choices made in the settings menu on the watch.
 module Settings {
     enum { THEME_AUTO, THEME_DAY, THEME_NIGHT }
+    enum { TURNS_ALL, TURNS_FORKS, TURNS_NONE }
 
     var theme as Number = THEME_AUTO;
     var headingUp as Boolean = true;
-    var length as Number = 1;           // index in LENGTHS
+    var routeUp as Boolean = true;      // on a route the map shows its way upwards, instead of the direction of movement
     var showMap as Boolean = true;      // off saves battery; the route is still followed
     var alerts as Boolean = true;
+    var turns as Number = TURNS_ALL;    // which turns make the watch vibrate, if alerts is on
     var autoZoom as Boolean = true;     // a larger map where several paths lie close together
     var places as Boolean = false;      // whether this watch tells where it was tapped
     var zoom as Number = 2;
     var route as Number = 0;            // index in the routes from the phone and then routeIds(), or -1 for none
     var changes as Number = 0;          // goes up when another route must be shown
 
-    const LENGTHS = [50, 100, 150] as Array<Number>;    // the map is turned to the direction over these last metres
-
+    const TURN_NAMES = [Rez.Strings.TurnsAll, Rez.Strings.TurnsForks, Rez.Strings.TurnsNone] as Array<ResourceId>;
     const THEME_NAMES = [Rez.Strings.Auto, Rez.Strings.Day, Rez.Strings.Night] as Array<ResourceId>;
 
     function load() as Void {
         theme = number("theme", THEME_AUTO);
         headingUp = number("headingUp", 1) == 1;
-        length = number("length", 1);
-        if (length < 0 || length >= LENGTHS.size()) { length = 1; }
+        routeUp = number("routeUp", 1) == 1;
         showMap = number("showMap", 1) == 1;
         alerts = number("alerts", 1) == 1;
+        turns = number("turns", TURNS_ALL);
         places = number("places", 0) == 1;
         autoZoom = number("autoZoom", 1) == 1;
         zoom = number("zoom", 2);
@@ -103,15 +104,12 @@ module Settings {
         m.addItem(Phone.menuItems[1]);
         m.addItem(new WatchUi.ToggleMenuItem(Rez.Strings.ShowMap, null, "showMap", showMap, null));
         m.addItem(new WatchUi.ToggleMenuItem(Rez.Strings.HeadingUp, null, "headingUp", headingUp, null));
-        m.addItem(new WatchUi.MenuItem(Rez.Strings.Direction, lengthName(), "length", null));
+        m.addItem(new WatchUi.ToggleMenuItem(Rez.Strings.RouteUp, null, "routeUp", routeUp, null));
         m.addItem(new WatchUi.ToggleMenuItem(Rez.Strings.AutoZoom, null, "autoZoom", autoZoom, null));
         m.addItem(new WatchUi.MenuItem(Rez.Strings.Colors, THEME_NAMES[theme], "theme", null));
         m.addItem(new WatchUi.ToggleMenuItem(Rez.Strings.Alerts, null, "alerts", alerts, null));
+        m.addItem(new WatchUi.MenuItem(Rez.Strings.Turns, TURN_NAMES[turns], "turns", null));
         return m;
-    }
-
-    function lengthName() as String {
-        return Lang.format(WatchUi.loadResource(Rez.Strings.LastMetres) as String, [LENGTHS[length]]);
     }
 
     function zoomBy(steps as Number) as Void {
@@ -149,10 +147,13 @@ class SettingsDelegate extends WatchUi.Menu2InputDelegate {
             Settings.theme = (Settings.theme + 1) % 3;
             Settings.save(id, Settings.theme);
             item.setSubLabel(Settings.THEME_NAMES[Settings.theme]);
-        } else if (id.equals("length")) {
-            Settings.length = (Settings.length + 1) % Settings.LENGTHS.size();
-            Settings.save(id, Settings.length);
-            item.setSubLabel(Settings.lengthName());
+        } else if (id.equals("turns")) {
+            Settings.turns = (Settings.turns + 1) % 3;
+            Settings.save(id, Settings.turns);
+            item.setSubLabel(Settings.TURN_NAMES[Settings.turns]);
+            if (Settings.turns != Settings.TURNS_NONE) {
+                Vibes.show();
+            }
         } else if (id.equals("zoomIn")) {
             Settings.zoomBy(-1);
         } else if (id.equals("zoomOut")) {
@@ -161,6 +162,11 @@ class SettingsDelegate extends WatchUi.Menu2InputDelegate {
             var on = item.isEnabled();
             if (id.equals("alerts")) {
                 Settings.alerts = on;
+                if (on) {
+                    Vibes.show();
+                }
+            } else if (id.equals("routeUp")) {
+                Settings.routeUp = on;
             } else if (id.equals("autoZoom")) {
                 Settings.autoZoom = on;
             } else if (id.equals("showMap")) {

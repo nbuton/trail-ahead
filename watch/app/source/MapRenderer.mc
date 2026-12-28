@@ -7,6 +7,8 @@ import Toybox.System;
 // Draws the map north-up into an off-screen bitmap, a little at a time so that no single call
 // runs long enough for the watch to stop the data field. The finished bitmap is then shown,
 // turned to the running direction if wanted, until the runner nears its edge.
+// The second bitmap also holds the map for the zoom that is about to be needed near a fork, so that the
+// zoom changes at once. A third one would not be safe: the watch has 2 MB for the pictures of all apps.
 class MapRenderer {
     // The watch calls compute() and onUpdate() once a second each; both draw one step.
     const STEP_MS = 350;        // time spent drawing per call
@@ -24,12 +26,13 @@ class MapRenderer {
     private var _w as Number = 0;
     private var _h as Number = 0;
     private var _bitmaps as Array<BufferedBitmapReference?> = [null, null] as Array<BufferedBitmapReference?>;
-    private var _front as Number = 0;
-    // what each bitmap shows: [zoom, left, top, theme, route serial, map revision] in map units
-    private var _shown as Array<Number>?;
-    private var _drawing as Array<Number>?;
-    private var _labels as Array<Array> = [] as Array<Array>;       // [kind, x, y, text], most important first
-    private var _newLabels as Array<Array> = [] as Array<Array>;
+    // what each finished bitmap shows, in map units: [zoom, left, top, theme, route serial, map revision, 1 if nothing is on it]
+    private var _maps as Array<Array<Number>?> = [null, null] as Array<Array<Number>?>;
+    private var _texts as Array<Array<Array> > = [[], []] as Array<Array<Array> >;  // its labels
+    private var _front as Number = 0;       // the bitmap that is shown; the other one is drawn on
+    private var _drawing as Array<Number>?; // what that will show
+    private var _zoom as Number = 0;        // the zoom wanted now
+    private var _newLabels as Array<Array> = [] as Array<Array>;    // [kind, x, y, text], most important first
     // the cells still to draw: per map [map, level, sorted keys, places of the cells by key]
     private var _jobs as Array<Array> = [] as Array<Array>;
     private var _job as Number = 0;
@@ -49,7 +52,6 @@ class MapRenderer {
     private var _until as Number = 0;
     private var _started as Number = 0;
     var empty as Boolean = false;           // the map being drawn, or drawn last, has nothing on it
-    private var _blank as Boolean = false;  // the same for the one shown
     var lastMs as Number = 0;
     var maxStepMs as Number = 0;
 
@@ -67,21 +69,32 @@ class MapRenderer {
         if (w != _w || h != _h) {
             _w = w;
             _h = h;
-            _shown = null;
-            _drawing = null;
-            _bitmaps = [null, null] as Array<BufferedBitmapReference?>;
+            forget();
         }
     }
 
     // Forgets the map, which frees most of the memory.
     function clear() as Void {
-        if (_shown != null || _drawing != null) {
-            _shown = null;
-            _drawing = null;
-            _bitmaps = [null, null] as Array<BufferedBitmapReference?>;
+        if (_maps[_front] != null || _drawing != null) {
+            forget();
             _jobs = [] as Array<Array>;
             _kept = 0;
         }
+    }
+
+    private function forget() as Void {
+        _drawing = null;
+        for (var i = 0; i < _bitmaps.size(); i++) {
+            _bitmaps[i] = null;
+            _maps[i] = null;
+            _texts[i] = [] as Array<Array>;
+        }
+    }
+
+    // True when a finished map covers the place.
+    function holds(zoom as Number, x as Number, y as Number, theme as Number, route as Route?) as Boolean {
+        var serial = route == null ? 0 : route.serial;
+        return covers(_maps[0], x, y, zoom, theme, serial) || covers(_maps[1], x, y, zoom, theme, serial);
     }
 
     function busy() as Boolean {
@@ -96,20 +109,34 @@ class MapRenderer {
         }
     }
 
-    // Shows the map with x, y at sx, sy on the screen, turned by angle, and carries on with any redraw.
-    function draw(dc as Dc, x as Number, y as Number, sx as Number, sy as Number, angle as Float, zoom as Number, theme as Number, route as Route?) as Void {
-        var serial = route == null ? 0 : route.serial;
-        // a redraw under way is finished before newly arrived parts of the map are drawn
-        if (_drawing != null ? !covers(_drawing, x, y, zoom, theme, serial) : (!covers(_shown, x, y, zoom, theme, serial) || (_shown as Array<Number>)[5] != Maps.revision)) {
-            start(x, y, zoom, theme, serial);
+    // Starts a redraw if one is needed. It is centred on ax, ay, a little ahead of the runner, so that it lasts longer. `then`
+    // is the next zoom and the place where it will be needed, or null: that map is prepared before the runner gets there.
+    // Not a part of draw(), because the call stack of a data field is too small for start() below that.
+    function plan(x as Number, y as Number, zoom as Number, theme as Number, serial as Number, ax as Number, ay as Number, then as Array<Number>?) as Void {
+        _zoom = zoom;
+        if (!covers(_maps[_front], x, y, zoom, theme, serial) && covers(_maps[1 - _front], x, y, zoom, theme, serial)) {
+            _front = 1 - _front;    // prepared before, or left from before the zoom changed
         }
+        // a redraw under way is finished before newly arrived parts of the map are drawn
+        if (!fresh(_maps[_front], x, y, zoom, theme, serial) && !covers(_drawing, x, y, zoom, theme, serial)) {
+            start(ax, ay, zoom, theme, serial);
+        } else if (then != null && _drawing == null) {
+            var next = prepare(x, y, zoom, theme, serial, then);
+            if (next != null) {
+                start(next[1], next[2], next[0], theme, serial);
+            }
+        }
+    }
+
+    // Shows the map with x, y at sx, sy on the screen, turned by angle, and carries on with any redraw.
+    function draw(dc as Dc, x as Number, y as Number, sx as Number, sy as Number, angle as Float, zoom as Number, route as Route?) as Void {
         if (_drawing != null) {
             step(route);
         }
-        var v = _shown;
+        var v = _maps[_front];
         var i = _front;
-        if (_drawing != null && (v == null || _blank || !near(v, x, y))) {
-            v = _drawing;       // nothing useful finished yet: show the map while it is being drawn
+        if (_drawing != null && (_drawing as Array<Number>)[0] == zoom && (v == null || v[6] == 1 || !near(v, x, y))) {
+            v = _drawing;           // nothing useful finished yet: show the map while it is being drawn
             i = 1 - _front;
         }
         var ref = _bitmaps[i];
@@ -134,7 +161,30 @@ class MapRenderer {
     }
 
     function labels() as Array<Array> {
-        return _shown == null ? _newLabels : _labels;
+        return _maps[_front] == null ? _newLabels : _texts[_front];
+    }
+
+    // True when a map covers the place and shows all that has arrived from the phone.
+    private function fresh(v as Array<Number>?, x as Number, y as Number, zoom as Number, theme as Number, serial as Number) as Boolean {
+        return covers(v, x, y, zoom, theme, serial) && (v as Array<Number>)[5] == Maps.revision;
+    }
+
+    // The map to draw now for the next zoom: [zoom, x, y], or null when it is there. It takes the place of the only spare bitmap, so the map
+    // shown now must last until then: if it does not, it is first drawn again between here and there.
+    private function prepare(x as Number, y as Number, zoom as Number, theme as Number, serial as Number, then as Array<Number>) as Array<Number>? {
+        var tx = then[1];
+        var ty = then[2];
+        if (fresh(_maps[1 - _front], tx, ty, then[0], theme, serial)) {
+            return null;
+        }
+        if (covers(_maps[_front], tx, ty, zoom, theme, serial)) {
+            return then;
+        }
+        var most = 2 * (DRIFT - 5) * MapStyle.ZOOMS[zoom][1];
+        if ((tx - x).abs() < most && (ty - y).abs() < most) {
+            return [zoom, (x + tx) / 2, (y + ty) / 2] as Array<Number>;
+        }
+        return null;
     }
 
     // True when x, y is somewhere on this map.
@@ -158,10 +208,13 @@ class MapRenderer {
     private function target() as Dc {
         var ref = _bitmaps[1 - _front];
         if (ref == null) {
-            ref = Graphics.createBufferedBitmap({
-                :width => _w + 2 * MARGIN,
-                :height => _h + 2 * MARGIN
-            }) as BufferedBitmapReference;
+            var options = {:width => _w + 2 * MARGIN, :height => _h + 2 * MARGIN};
+            if (System.getDeviceSettings().requiresBurnInProtection) {
+                // AMOLED watches with a graphics chip would take 32 bits. Then two bitmaps don't fit in the 2 MB of a Venu 2 or a
+                // Forerunner 170, and the watch empties one of them without telling.
+                options[:colorDepth] = 16;
+            }
+            ref = Graphics.createBufferedBitmap(options) as BufferedBitmapReference;
             _bitmaps[1 - _front] = ref;
         }
         var dc = (ref.get() as BufferedBitmap).getDc();
@@ -170,13 +223,15 @@ class MapRenderer {
     }
 
     private function start(x as Number, y as Number, zoom as Number, theme as Number, serial as Number) as Void {
+        _maps[1 - _front] = null;
+        _texts[1 - _front] = [] as Array<Array>;
         var level = MapStyle.ZOOMS[zoom][0];
         var upp = MapStyle.ZOOMS[zoom][1];
         var bw = (_w + 2 * MARGIN) * upp;
         var bh = (_h + 2 * MARGIN) * upp;
         var left = x - bw / 2;
         var top = y - bh / 2;
-        _drawing = [zoom, left, top, theme, serial, Maps.revision] as Array<Number>;
+        _drawing = [zoom, left, top, theme, serial, Maps.revision, 0] as Array<Number>;
         Maps.drawing();
         _jobs = [] as Array<Array>;
         _job = 0;
@@ -252,11 +307,13 @@ class MapRenderer {
             _next = 0;
         }
         if (_job >= _jobs.size() && more() && (route == null || drawRoute(dc, route, v, upp, zoom))) {
-            _front = 1 - _front;
-            _shown = v;
-            _blank = empty;
+            v[6] = empty ? 1 : 0;
+            _maps[1 - _front] = v;
+            _texts[1 - _front] = _newLabels;
+            if (zoom == _zoom) {
+                _front = 1 - _front;
+            }
             _drawing = null;
-            _labels = _newLabels;
             _jobs = [] as Array<Array>;
             _job = 0;
             lastMs = System.getTimer() - _started;

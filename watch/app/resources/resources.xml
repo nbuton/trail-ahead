@@ -10,8 +10,11 @@
         <string id="HeadingUp">Turn map with me</string>
         <string id="Colors">Colours</string>
         <string id="Alerts">Vibrate</string>
-        <string id="Direction">Direction over</string>
-        <string id="LastMetres">last $1$ m</string>
+        <string id="Turns">Vibrate at turns</string>
+        <string id="TurnsAll">All turns</string>
+        <string id="TurnsForks">Junctions only</string>
+        <string id="TurnsNone">Off</string>
+        <string id="RouteUp">Route ahead at the top</string>
         <string id="ZoomIn">Zoom +</string>
         <string id="ZoomOut">Zoom −</string>
         <string id="WaitingGps">Waiting for GPS</string>
@@ -30,6 +33,7 @@
         <string id="PhoneAway">Phone not connected</string>
         <string id="Searching">Finding the route</string>
         <string id="WrongPath">Wrong path</string>
+        <string id="WrongWay">Wrong way</string>
         <string id="Now">Now</string>
         <string id="NumberOne">known path $1$ of $2$</string>
         <string id="SlightLeft">Slightly left</string>

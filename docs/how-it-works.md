@@ -42,10 +42,10 @@ Addresses come from [IGN's geocoding service](https://geoservices.ign.fr/documen
 
 ## Guidance
 The phone compares the route with the paths of the packed maps (`Ways.java`, `Forks.java`) and sends the places where you can go wrong.
-From 100 m before such a fork the watch draws all its paths with the right one in pink, and the map zooms in. On a wrong path it warns.
+From 100 m before such a fork the watch draws all its paths with the right one in pink, and the map zooms in. The map for that zoom is drawn on the spare bitmap up to 100 m earlier (`Guide.change()`, `MapRenderer.plan()`), so that it is there at once. On a wrong path it warns.
 
 The map does not know every path in a forest. So the card names the real direction ("slightly left"), and counts the paths only as the
-known ones. Sharp bends of the route are shown from 40 m, without vibrating, also where the map has no junction. And the watch warns
+known ones. Sharp bends of the route are shown from 40 m, also where the map has no junction. The vibrations differ for left and right by their length and number (`Vibes.mc`). And the watch warns
 when the distance to the route grows clearly beyond its usual value (18 m with good GPS, 25 m otherwise), whatever the map says.
 Forks need the maps of the area on the phone when the GPX is added.
 

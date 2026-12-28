@@ -83,7 +83,7 @@ class Navigator {
             _offFor++;
             if (_offFor == 5 && !offRoute) {
                 offRoute = true;
-                buzz(alert, 3);
+                buzz(alert, 4);
             }
         } else if (away < BACK_ON_ROUTE) {
             _offFor = 0;
