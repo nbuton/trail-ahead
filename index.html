@@ -15,10 +15,11 @@ svg{width:100%;height:452px;display:block}rect.r{fill:var(--green);fill-opacity:
 footer{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px 18px}footer>div{max-width:944px;margin:auto;display:flex;gap:18px;align-items:center}
 #bar{height:9px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:5px}#bar i{display:block;height:100%;width:0;background:var(--green)}#bar.full i{background:#c2442d}
 a{color:var(--green)}ol{margin:0;padding-left:22px}li{margin:5px 0}#lang{float:right}button{font:600 16px system-ui;background:var(--green);color:var(--card);border:0;border-radius:9px;padding:12px 18px;cursor:pointer;white-space:nowrap}button:disabled{opacity:.45;cursor:default}
-#state{flex:1;min-width:0}small{color:var(--soft)}
+#state{flex:1;min-width:0}#space{display:block;width:100%;max-width:640px;height:auto;margin:14px 0}small{color:var(--soft)}
 </style></head><body><main>
 <a id="lang" href="?"></a>
 <h1 data-t="title"></h1><p data-t="intro"></p>
+<img id="space" alt="" width="800" height="420">
 <section><h2 data-t="one"></h2><select id="watch" aria-labelledby="one"></select></section>
 <section><h2 data-t="two"></h2><div class="two"><div><select id="country"></select><input type="search" id="find" style="margin-top:10px"><div id="list"></div></div><svg id="map" role="img"></svg></div></section>
 <section><h2 data-t="three"></h2><ol id="steps"></ol></section>
