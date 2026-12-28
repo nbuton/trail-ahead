@@ -34,7 +34,7 @@ For only the slope, skip this part.
 | **How** | by USB cable, from a computer | wireless, from the phone app |
 | **What fits** | about 6 French departments | about 25 areas of 5 km around a point, or the tours of Mont Blanc, the Vanoise and the Queyras with 5 km on each side ([details](user-guide.md#6-maps-for-a-trip)) |
 | **Space** | about 60 MB (31 MB on the Venu 2, 2 Plus, 2S, Sq 2 and Sq 2 Music) | 10 MB, of which 9.6 can be used |
-| **To change them** | make the file again and copy it again | add or remove an area in the app |
+| **To change them** | [whenever you like](#change-your-fixed-maps-later), by making the file again and copying it again | add or remove an area in the app |
 
 The two spaces are separate: filling one takes nothing from the other, and the watch shows both on the same screen.
 
@@ -99,6 +99,18 @@ Download the maps to the phone all the same, once: the app uses them for the cha
 3. Keep the phone near, with Garmin Connect connected. Open the activity on the watch, without starting it, and stay on the map screen until the app says **On the watch**.
 
 For routes, navigation and everything else, see the [user guide](user-guide.md).
+
+## Change your fixed maps later
+
+You can change your fixed maps whenever you like, as often as you like: to add a region, or to remove one.
+
+1. On the computer, open the [map page](https://nbuton.github.io/trail-ahead/) again. In the same browser, your last choice is still there. In another one, you choose everything again.
+2. Choose **all** the regions that you want on the watch, the ones to keep as well as the new ones: **the new file replaces the old one, it does not add to it**.
+3. Make the file and copy it as in [step 1](#1-put-the-screens-on-the-watch). You don't have to redo the rest of the installation.
+
+Not sure which regions are on the watch? From map 0.7.5 and app 1.9, their list is at the bottom of the **Maps** page of the phone app. After the change, open the map screen of the watch near the phone to update it.
+
+If the areas or the route sent by the phone are missing afterwards, send them again from the app. If you remove a region, an area that touches it may have a gap: delete that area and make it again.
 
 ## Update
 

@@ -174,7 +174,7 @@ Un appui montre l'autre vue pendant 15 secondes. La montre vibre deux fois 200 m
 
 La montre a deux places séparées pour les cartes :
 
-- **Cartes fixes**, environ 60 Mo, par câble USB : les régions où vous êtes la plupart du temps. [Choisissez-les ici](https://nbuton.github.io/trail-ahead/?lang=fr), de préférence dès l'installation.
+- **Cartes fixes**, environ 60 Mo, par câble USB : les régions où vous êtes la plupart du temps. [Choisissez-les ici](https://nbuton.github.io/trail-ahead/?lang=fr), de préférence dès l'installation. Vous pouvez en [ajouter ou en changer plus tard](install.fr.md#changer-vos-cartes-fixes-plus-tard).
 - **Cartes variables**, 10 Mo, depuis le téléphone : plusieurs zones à la fois, autour de points ou le long de tracés GPX, à changer quand vous voulez. C'est le sujet de cette partie.
 
 ![Environ 60 Mo de cartes fixes par câble USB, et 10 Mo de cartes variables par le téléphone](images/map-space-fr.svg)

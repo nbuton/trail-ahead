@@ -174,7 +174,7 @@ A tap shows the other view for 15 seconds. The watch vibrates twice 200 m before
 
 The watch has two separate spaces for maps:
 
-- **Fixed maps**, about 60 MB, by USB cable: the regions where you are most of the time. [Choose them here](https://nbuton.github.io/trail-ahead/), preferably when you install.
+- **Fixed maps**, about 60 MB, by USB cable: the regions where you are most of the time. [Choose them here](https://nbuton.github.io/trail-ahead/), preferably when you install. You can [add or change them later](install.md#change-your-fixed-maps-later).
 - **Changing maps**, 10 MB, from the phone: several areas at once, around points or along GPX routes, which you change when you like. This part is about them.
 
 ![About 60 MB of fixed maps by USB cable, and 10 MB of changing maps from the phone](images/map-space-en.svg)

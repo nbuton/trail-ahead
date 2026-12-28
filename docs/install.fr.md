@@ -34,7 +34,7 @@ Pour la pente seule, passez cette partie.
 | **Comment** | par câble USB, depuis un ordinateur | sans fil, depuis l'application du téléphone |
 | **Ce qui tient** | environ 6 départements français | environ 25 zones de 5 km autour d'un point, ou les tours du Mont-Blanc, de la Vanoise et du Queyras avec 5 km de chaque côté ([détail](user-guide.fr.md#6-des-cartes-pour-un-voyage)) |
 | **Place** | environ 60 Mo (31 Mo sur les Venu 2, 2 Plus, 2S, Sq 2 et Sq 2 Music) | 10 Mo, dont 9,6 utilisables |
-| **Changer** | refaire le fichier et le copier de nouveau | ajouter ou enlever une zone dans l'application |
+| **Changer** | [quand vous voulez](#changer-vos-cartes-fixes-plus-tard), en refaisant le fichier et en le copiant de nouveau | ajouter ou enlever une zone dans l'application |
 
 Les deux places sont séparées : remplir l'une ne prend rien à l'autre, et la montre affiche les deux sur le même écran.
 
@@ -99,6 +99,18 @@ Téléchargez quand même les cartes sur le téléphone, une seule fois : l'appl
 3. Gardez le téléphone à côté, avec Garmin Connect connecté. Ouvrez l'activité sur la montre, sans la démarrer, et restez sur l'écran carte jusqu'à ce que l'application indique **Sur la montre**.
 
 Pour les parcours, la navigation et tout le reste, voir le [guide d'utilisation](user-guide.fr.md).
+
+## Changer vos cartes fixes plus tard
+
+Vous pouvez changer vos cartes fixes quand vous voulez, aussi souvent que vous voulez : pour ajouter une région, ou en retirer une.
+
+1. Sur l'ordinateur, ouvrez de nouveau la [page des cartes](https://nbuton.github.io/trail-ahead/?lang=fr). Dans le même navigateur, votre dernier choix y est encore. Dans un autre, tout est à cocher de nouveau.
+2. Cochez **toutes** les régions que vous voulez sur la montre, celles à garder comme les nouvelles : **le nouveau fichier remplace l'ancien, il ne s'y ajoute pas**.
+3. Fabriquez le fichier et copiez-le comme à l'[étape 1](#1-mettre-les-écrans-sur-la-montre). Le reste de l'installation n'est pas à refaire.
+
+Vous ne savez plus quelles régions sont sur la montre ? À partir de la carte 0.7.5 et de l'application 1.9, leur liste est en bas de la page **Cartes** de l'application du téléphone. Après le changement, ouvrez l'écran carte de la montre près du téléphone pour la mettre à jour.
+
+Si les zones ou le parcours envoyés par le téléphone manquent ensuite, renvoyez-les depuis l'application. Si vous retirez une région, une zone qui la touche peut avoir un trou : supprimez cette zone et refaites-la.
 
 ## Mettre à jour
 
