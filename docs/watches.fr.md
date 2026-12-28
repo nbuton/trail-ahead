@@ -44,6 +44,7 @@ la vitesse du dessin de la carte, l'autonomie et la qualité du transfert depuis
 
 - **Forerunner 255 et 255S :** l'écran affiche 64 couleurs, donc la carte est plus simple, et elle se dessine plus lentement. Il n'y a pas d'écran tactile : zoomez dans les [réglages du champ](user-guide.fr.md#8-tous-les-réglages).
 - **Instinct 3 AMOLED, Instinct Crossover AMOLED et fēnix E :** seulement la pente. Ces montres donnent 128 Ko de mémoire à un écran ajouté, et la carte en demande plus.
+- **Famille Forerunner 255, vívoactive 5, famille Venu 2, Venu Sq 2, Instinct 3 AMOLED et Instinct Crossover AMOLED :** les textes au bord de l'écran Pente sont droits au lieu d'être courbes.
 - Les boutons et les menus changent d'un modèle à l'autre. Le [guide d'utilisation](user-guide.fr.md) décrit ceux de la Forerunner 165.
 
 ## Non compatibles

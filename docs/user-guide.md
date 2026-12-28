@@ -4,7 +4,7 @@
 
 How to use Trail Ahead once the screens are on the watch and the app is on the phone. To install them, see [Installation](install.md).
 
-This guide is for the map 0.7.6, the slope screen 0.2.3 and the Android app 1.9.1. It describes the buttons and menus of the Forerunner 165; on the [other watches](watches.md) they can differ. The names of buttons follow the language of the watch and of the phone.
+This guide is for the map 0.7.6, the slope screen 0.3.0 and the Android app 1.9.1. It describes the buttons and menus of the Forerunner 165; on the [other watches](watches.md) they can differ. The names of buttons follow the language of the watch and of the phone.
 
 **Contents:** [Your first run](#your-first-run) · [Add the screens](#1-add-the-screens-to-an-activity) · [Send a route](#2-send-a-route-to-the-watch) · [The map](#3-the-map-screen) · [Navigation](#4-navigation) ([is it on?](#is-navigation-on), [turn a route off](#turn-a-route-off)) · [The slope screen](#5-the-slope-screen) · [Map areas](#6-maps-for-a-trip) · [The phone app](#7-the-phone-app) · [All settings](#8-all-settings) · [Problems](#9-when-something-does-not-work)
 
@@ -157,8 +157,10 @@ It needs a route on the watch, and changes between two views by itself.
 
 *Pictures from the watch simulator, with made-up values.*
 
-- **Whole route** (left): the climbing done and in total, the profile with a dot where you are, what is left, and how far the next climb is. What you have done is grey.
-- **Climb** (right), from 200 m before a climb until its top: the profile of this climb, its average gradient and length, its climbing and steepest part, and what is left. The large number is the gradient of the **next 100 m**. Before the climb begins, you see how far it is instead.
+- **Whole route** (left): what is left to climb and the distance to the finish, the profile with a dot where you are, and how far the next climb or its top is. The bar along the lower edge fills up with the climbing done, out of the total. What you have done is grey on the profile.
+- **Climb** (right), from 200 m before a climb until its top: the large number is the gradient of the **next 100 m**, with what is left to climb and the distance to the top beside it. Before the climb begins, you see how far it is instead. Under the profile of the climb are its average gradient, its length and its steepest part. The bar shows how much of this climb is done.
+
+On a route without climbs, you see the distance left, and the bar shows the distance done. Away from the route, the upper edge says in red how far it is.
 
 A tap shows the other view for 15 seconds. The watch vibrates twice 200 m before a climb. A climb counts from 10 m of height and 3 % on average.
 

@@ -4,7 +4,7 @@ See also [Installation](install.md) and [Build it yourself](build.md).
 
 ## Two data screens
 - "Offline map" ("Carte hors ligne" in French, `OFFLINEMAP.PRG`): the map and the guidance along a GPX.
-- "Slope" ("Pente", `PENTE.PRG`): the profile of the whole route, with a dot where you are and the climbing done and in total. From 200 m before a
+- "Slope" ("Pente", `PENTE.PRG`): the profile of the whole route, with a dot where you are, what is left, and the climbing done out of the total. From 200 m before a
   climb until its top it shows that climb: gradient, length, climbing, what is left. A tap shows the other view for 15 seconds, and
   the field's menu can fix one view.
   Under the profile are up to three values, chosen in the same menu: pace, average pace, speed, distance, heart rate, time or altitude.

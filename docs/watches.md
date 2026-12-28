@@ -44,6 +44,7 @@ how fast the map is drawn, how long the battery lasts, and how well the transfer
 
 - **Forerunner 255 and 255S:** the screen shows 64 colours, so the map looks simpler, and it is drawn more slowly. There is no touchscreen: zoom in the [settings of the field](user-guide.md#8-all-settings).
 - **Instinct 3 AMOLED, Instinct Crossover AMOLED and fēnix E:** only the slope. These watches give an extra screen 128 KB of memory, and the map needs more.
+- **Forerunner 255 family, vívoactive 5, Venu 2 family, Venu Sq 2, Instinct 3 AMOLED and Instinct Crossover AMOLED:** the texts at the edge of the slope screen are straight instead of curved.
 - Buttons and menus differ between models. The [user guide](user-guide.md) describes those of the Forerunner 165.
 
 ## Not supported

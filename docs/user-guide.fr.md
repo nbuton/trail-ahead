@@ -4,7 +4,7 @@
 
 Comment utiliser Trail Ahead une fois les écrans installés sur la montre et l'application sur le téléphone. Pour l'installation, voir [Installation](install.fr.md).
 
-Ce guide correspond à la carte 0.7.6, à l'écran Pente 0.2.3 et à l'application Android 1.9.1. Il décrit les boutons et les menus de la Forerunner 165 ; sur les [autres montres](watches.fr.md), ils peuvent être différents. Les noms des boutons suivent la langue de la montre et du téléphone.
+Ce guide correspond à la carte 0.7.6, à l'écran Pente 0.3.0 et à l'application Android 1.9.1. Il décrit les boutons et les menus de la Forerunner 165 ; sur les [autres montres](watches.fr.md), ils peuvent être différents. Les noms des boutons suivent la langue de la montre et du téléphone.
 
 **Sommaire :** [Première sortie](#première-sortie) · [Ajouter les écrans](#1-ajouter-les-écrans-à-une-activité) · [Envoyer un parcours](#2-envoyer-un-parcours-à-la-montre) · [La carte](#3-lécran-carte) · [Navigation](#4-la-navigation) ([est-elle active ?](#la-navigation-est-elle-active-), [désactiver un parcours](#désactiver-un-parcours)) · [L'écran Pente](#5-lécran-pente) · [Zones de carte](#6-des-cartes-pour-un-voyage) · [L'application](#7-lapplication-du-téléphone) · [Tous les réglages](#8-tous-les-réglages) · [Problèmes](#9-en-cas-de-problème)
 
@@ -157,8 +157,10 @@ Il a besoin d'un parcours sur la montre, et passe tout seul d'une vue à l'autre
 
 *Images du simulateur de la montre, avec des valeurs inventées.*
 
-- **Parcours entier** (à gauche) : le D+ fait sur le total, le profil avec un point à votre position, ce qu'il reste, et la distance jusqu'à la prochaine montée. Ce qui est fait est en gris.
-- **Montée** (à droite), de 200 m avant une montée jusqu'à son sommet : le profil de cette montée, sa pente moyenne et sa longueur, son D+ et sa pente maximale, et ce qu'il reste. Le grand chiffre est la pente des **100 prochains mètres**. Avant le début de la montée, vous voyez à la place à quelle distance elle est.
+- **Parcours entier** (à gauche) : ce qu'il reste à monter et la distance jusqu'à l'arrivée, le profil avec un point à votre position, et la distance jusqu'à la prochaine montée ou jusqu'à son sommet. La jauge le long du bord, en bas, se remplit avec le D+ fait sur le total. Ce qui est fait est en gris sur le profil.
+- **Montée** (à droite), de 200 m avant une montée jusqu'à son sommet : le grand chiffre est la pente des **100 prochains mètres**, avec à côté le D+ qu'il reste et la distance du sommet. Avant le début de la montée, vous voyez à la place à quelle distance elle est. Sous le profil de la montée : sa pente moyenne, sa longueur et sa pente maximale. La jauge montre ce qui est fait de cette montée.
+
+Sur un parcours sans montée, vous voyez la distance qu'il reste, et la jauge montre la distance faite. En dehors du parcours, le bord du haut indique en rouge à quelle distance il est.
 
 Un appui montre l'autre vue pendant 15 secondes. La montre vibre deux fois 200 m avant une montée. Une montée compte à partir de 10 m de dénivelé et de 3 % en moyenne.
 

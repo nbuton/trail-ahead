@@ -19,11 +19,14 @@ class SlopeField extends WatchUi.DataField {
     private var _told as Number = -1;
     private var _otherUntil as Number?;     // until when a tap shows the other view
     private var _fix as Boolean = false;
-    private var _whole as Array<Number> = [] as Array<Number>;     // heights along the whole route, for its view
-    private var _low as Number = 0;
+    private var _whole as Array<Float> = [] as Array<Float>;     // heights along the whole route, for its view
+    private var _low as Float = 0.0;
+    private var _part as Array<Float> = new [CLIMB_COLUMNS + 1] as Array<Float>;     // the same along one climb
+    private var _partLow as Float = 0.0;
+    private var _partHigh as Float = 0.0;
     private var _info as Activity.Info?;
     private var _speed as Float = 0.0;      // metres per second, smoothed over a few seconds
-    private var _high as Number = 0;
+    private var _high as Float = 0.0;
 
     function initialize() {
         DataField.initialize();
@@ -82,14 +85,14 @@ class SlopeField extends WatchUi.DataField {
     // Heights at even distances. The points of the route are too many to look at in every update.
     private const COLUMNS = 64;
     private function survey(r as Route) as Void {
-        _whole = new [COLUMNS + 1] as Array<Number>;
-        _low = 100000;
-        _high = -100000;
+        _whole = new [COLUMNS + 1] as Array<Float>;
+        _low = 100000.0;
+        _high = -100000.0;
         var i = 0;
         for (var k = 0; k <= COLUMNS; k++) {
             var d = (r.length.toFloat() * k / COLUMNS).toNumber();
             while (i < r.count - 2 && r.at(i + 1) < d) { i++; }
-            var h = height(r, i, d).toNumber();
+            var h = height(r, i, d);
             _whole[k] = h;
             if (h < _low) { _low = h; }
             if (h > _high) { _high = h; }
@@ -150,20 +153,10 @@ class SlopeField extends WatchUi.DataField {
         if (dc has :setAntiAlias) {
             dc.setAntiAlias(true);
         }
-        var center = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
         var nav = _nav;
         var large = h * 390 > 250 * System.getDeviceSettings().screenHeight;    // 250 pixels on a screen of 390
         if (_link.progress >= 0 || nav == null || !_fix || !nav.found || nav.arrived()) {
-            var say = _link.progress >= 0 ? text(Rez.Strings.Receiving, [_link.progress]) : WatchUi.loadResource(nav == null ? Rez.Strings.NoRoute
-                : (!_fix ? Rez.Strings.Waiting : (!nav.found ? Rez.Strings.Searching : Rez.Strings.Arrived))) as String;
-            dc.drawText(w / 2, h / 2 - (large ? 20 : 0), large ? Graphics.FONT_SMALL : Graphics.FONT_TINY, say, center);
-            if (large && nav == null && _link.progress < 0) {
-                dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
-                dc.drawText(w / 2, h / 2 + 25, Graphics.FONT_XTINY, WatchUi.loadResource(Rez.Strings.HowTo) as String, center);
-            }
-            if (large) {
-                drawValues(dc, h * 0.7);
-            }
+            drawMessage(dc, nav, large);
             return;
         }
         var r = nav.route;
@@ -173,140 +166,196 @@ class SlopeField extends WatchUi.DataField {
         var grade = end - nav.along < 20 ? 0 : Math.round(100 * (height(r, i, end) - here) / (end - nav.along)).toNumber();
         if (!large) {
             dc.setColor(color(grade), Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, h / 2, h > 110 ? Graphics.FONT_NUMBER_MEDIUM : Graphics.FONT_MEDIUM, grade + "%", center);
+            dc.drawText(w / 2, h / 2, h > 110 ? Graphics.FONT_NUMBER_MEDIUM : Graphics.FONT_MEDIUM, grade + "%", Paint.CENTER);
             return;
         }
-        if (nav.offRoute) {
-            dc.setColor(0xF03030, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, h * 0.09, Graphics.FONT_XTINY, text(Rez.Strings.Off, [distance(nav.away)]), center);
-        }
-        var climbed = r.climbed(i) + ((r.climbed(i + 1) - r.climbed(i)) * nav.part).toNumber();
-        if (climbView()) {
+        drawTop(dc, nav);
+        if (climbView() && _climb < r.climbs.size()) {
             drawClimb(dc, nav, here, grade);
         } else {
-            drawWhole(dc, nav, here, climbed);
+            drawWhole(dc, nav, here, r.climbed(i) + ((r.climbed(i + 1) - r.climbed(i)) * nav.part).toNumber());
         }
     }
 
-    // The whole route: its profile with the runner on it, and how much of the climb is done.
+    // Along the upper edge: off the route, or which climb of how many.
+    private function drawTop(dc as Dc, nav as Navigator) as Void {
+        var n = nav.route.climbs.size();
+        if (nav.offRoute) {
+            var away = [distance(nav.away)];
+            Paint.edge(dc, [text(Rez.Strings.Off, away), text(Rez.Strings.OffShort, away)] as Array<String>, true, 0xFF4040);
+        } else {
+            Paint.edge(dc, [_climb < n ? text(Rez.Strings.Which, [_climb / 5 + 1, n / 5])
+                : WatchUi.loadResource(n == 0 ? Rez.Strings.Flat : Rez.Strings.NoClimb) as String] as Array<String>, true, Paint.LABEL);
+        }
+    }
+
+    private function drawMessage(dc as Dc, nav as Navigator?, large as Boolean) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var say = _link.progress >= 0 ? text(Rez.Strings.Receiving, [_link.progress]) : WatchUi.loadResource(nav == null ? Rez.Strings.NoRoute
+            : (!_fix ? Rez.Strings.Waiting : (!nav.found ? Rez.Strings.Searching : Rez.Strings.Arrived))) as String;
+        dc.drawText(w / 2, h / 2 - (large ? h / 20 : 0), large ? Graphics.FONT_SMALL : Graphics.FONT_TINY, say, Paint.CENTER);
+        if (large && nav == null && _link.progress < 0) {
+            dc.setColor(Paint.LABEL, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w / 2, h * 0.56, Graphics.FONT_XTINY, WatchUi.loadResource(Rez.Strings.HowTo) as String, Paint.CENTER);
+        }
+        if (large) {
+            drawValues(dc, h * 0.7);
+        }
+    }
+
+    // The whole route: what is left of it, its profile with the runner on it, and how much of the climb is done.
     private function drawWhole(dc as Dc, nav as Navigator, here as Float, climbed as Number) as Void {
         var w = dc.getWidth();
         var h = dc.getHeight();
         var r = nav.route;
-        var center = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
-        var all = r.climbed(r.count - 1);
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 0.2, Graphics.FONT_MEDIUM, climbed + " / " + all + " m", center);
-        if (!nav.offRoute) {
-            dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, h * 0.09, Graphics.FONT_XTINY, WatchUi.loadResource(Rez.Strings.Climbed) as String, center);
-        }
-        // the profile: what is done is grey, the rest coloured by slope
-        var x0 = w * 0.05;
-        var width = w * 0.9;
-        var values = drawValues(dc, h * ROW);
-        var top = h * (values ? 0.28 : 0.33);
-        var bottom = h * (values ? 0.52 : 0.62);
-        var range = _high - _low < 60 ? 60 : _high - _low;
-        var tall = bottom - top - 10;
-        var part = r.length > 0 ? nav.along.toFloat() / r.length : 0.0;
-        for (var k = 0; k < COLUMNS; k++) {
-            var grade = 100.0 * (_whole[k + 1] - _whole[k]) * COLUMNS / (r.length + 1);
-            var xa = x0 + width * k / COLUMNS;
-            var xb = x0 + width * (k + 1) / COLUMNS;
-            dc.setColor((k + 1.0) / COLUMNS <= part ? 0x666666 : color(grade), Graphics.COLOR_TRANSPARENT);
-            dc.fillPolygon([[xa, bottom], [xa, bottom - 10 - tall * (_whole[k] - _low) / range], [xb, bottom - 10 - tall * (_whole[k + 1] - _low) / range], [xb, bottom]] as Array<Point2D>);
-        }
-        runner(dc, x0 + width * part, bottom - 10 - tall * (here - _low) / range, bottom);
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 0.7, Graphics.FONT_TINY, text(Rez.Strings.Left, [all > climbed ? all - climbed : 0, distance(nav.left())]), center);
-        // which climb of how many
         var c = r.climbs;
-        dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 0.79, Graphics.FONT_XTINY, _climb >= c.size() ? WatchUi.loadResource(Rez.Strings.NoClimb) as String
-            : text(Rez.Strings.Which, [_climb / 5 + 1, c.size() / 5]), center);
-        if (_climb < c.size()) {
-            dc.setColor(color(c[_climb + 3]), Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, h * 0.87, Graphics.FONT_XTINY, c[_climb] <= nav.along ? WatchUi.loadResource(Rez.Strings.ClimbOn) as String
-                : text(Rez.Strings.ClimbIn, [distance(c[_climb] - nav.along)]), center);
+        var all = r.climbed(r.count - 1);
+        if (climbed > all) { climbed = all; }
+        var part = r.length > 0 ? nav.along.toFloat() / r.length : 0.0;
+        if (c.size() == 0 || climbed == all) {
+            figure(dc, w * 0.5, h * 0.2, Rez.Strings.Arrived, distance(nav.left()), w * 0.5);     // nothing left to climb
+        } else {
+            figure(dc, w * 0.29, h * 0.2, Rez.Strings.ToClimb, "+" + (all - climbed) + " m", w * 0.36);
+            figure(dc, w * 0.71, h * 0.2, Rez.Strings.Arrived, distance(nav.left()), w * 0.36);
+        }
+        if (c.size() == 0) {
+            Paint.gauge(dc, part, distance(nav.along) + " / " + distance(r.length));
+        } else {
+            Paint.gauge(dc, all > 0 ? climbed.toFloat() / all : 1.0, text(Rez.Strings.Climbed, [climbed, all]));
+        }
+        var next = _climb < c.size();
+        var values = drawValues(dc, h * (next ? ROW : ROW + 0.035));
+        profile(dc, _whole, _low, _high, r.length, part, here, next, values);
+        if (next) {
+            Paint.line(dc, h * LINE, [c[_climb] <= nav.along ? text(Rez.Strings.TopIn, [distance(c[_climb + 1] - nav.along)])
+                : text(Rez.Strings.ClimbIn, [distance(c[_climb] - nav.along)])] as Array<String>, color(c[_climb + 3]));
         }
     }
 
-    // The climb under way or the next one, alone.
+    // The climb under way or the next one, alone. This is in several parts because the watch has little room for the variables of
+    // functions that call each other.
     private function drawClimb(dc as Dc, nav as Navigator, here as Float, grade as Number) as Void {
+        var c = nav.route.climbs;
+        var length = c[_climb + 1] - c[_climb];
+        var done = nav.along - c[_climb];
+        surveyClimb(nav.route, nav.index, c[_climb], length);
+        climbFigures(dc, nav, here, grade);
+        var values = drawValues(dc, dc.getHeight() * ROW);
+        profile(dc, _part, _partLow, _partHigh, length, done >= 0 && length > 0 ? done.toFloat() / length : -1.0, here, true, values);
+        Paint.line(dc, dc.getHeight() * LINE, [text(Rez.Strings.ClimbSize, [c[_climb + 3], distance(length), c[_climb + 4]]),
+            text(Rez.Strings.ClimbShort, [c[_climb + 3], distance(length)])] as Array<String>, color(c[_climb + 3]));
+    }
+
+    // Heights at even distances along the climb, looked up from point i of the route.
+    private function surveyClimb(r as Route, i as Number, start as Number, length as Number) as Void {
+        while (i > 0 && r.at(i) > start) { i--; }
+        _partLow = 100000.0;
+        _partHigh = -100000.0;
+        for (var k = 0; k <= CLIMB_COLUMNS; k++) {
+            var d = start + length * k / CLIMB_COLUMNS;
+            while (i < r.count - 2 && r.at(i + 1) < d) { i++; }
+            var h = height(r, i, d);
+            _part[k] = h;
+            if (h < _partLow) { _partLow = h; }
+            if (h > _partHigh) { _partHigh = h; }
+        }
+    }
+
+    // What is left of the climb. In the middle: before it how far it is, on it the slope of the next 100 m.
+    private function climbFigures(dc as Dc, nav as Navigator, here as Float, grade as Number) as Void {
         var w = dc.getWidth();
         var h = dc.getHeight();
-        var r = nav.route;
-        var center = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
-        var c = r.climbs;
-        if (_climb >= c.size()) {
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, h / 2, Graphics.FONT_SMALL, WatchUi.loadResource(Rez.Strings.NoClimb) as String, center);
-            return;
-        }
-        var start = c[_climb];
-        var end = c[_climb + 1];
-        var on = nav.along >= start;
-        if (!nav.offRoute) {
-            dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, h * 0.09, Graphics.FONT_XTINY, text(Rez.Strings.Which, [_climb / 5 + 1, c.size() / 5]), center);
-        }
-        // before the climb how far it is, on it the slope of the next 100 m
-        dc.setColor(on ? color(grade) : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        if (on) {
-            dc.drawText(w / 2, h * 0.21, Graphics.FONT_NUMBER_MILD, grade + "%", center);
+        var c = nav.route.climbs;
+        var gain = c[_climb + 2];
+        var up = gain;
+        var left = c[_climb + 1] - c[_climb];
+        if (nav.along >= c[_climb]) {
+            left = c[_climb + 1] - nav.along;
+            up = Math.round(_part[CLIMB_COLUMNS] - here).toNumber();
+            up = up < 0 ? 0 : (up > gain ? gain : up);
+            percent(dc, h * 0.24, grade);
         } else {
-            dc.drawText(w / 2, h * 0.2, Graphics.FONT_SMALL, text(Rez.Strings.ClimbIn, [distance(start - nav.along)]), center);
+            figure(dc, w * 0.5, h * 0.2, Rez.Strings.Before, distance(c[_climb] - nav.along), w * 0.29);
         }
-        // its profile
-        var i = nav.index;
-        while (i > 0 && r.at(i) > start) { i--; }
-        while (i < r.count - 2 && r.at(i + 1) < start) { i++; }
-        var columns = 32;
-        var hs = new [columns + 1] as Array<Float>;
-        var low = 100000.0;
-        var high = -100000.0;
-        for (var k = 0; k <= columns; k++) {
-            var d = start + (end - start) * k / columns;
-            while (i < r.count - 2 && r.at(i + 1) < d) { i++; }
-            hs[k] = height(r, i, d);
-            if (hs[k] < low) { low = hs[k]; }
-            if (hs[k] > high) { high = hs[k]; }
-        }
-        var x0 = w * 0.07;
-        var width = w * 0.86;
-        var values = drawValues(dc, h * ROW);
-        var top = h * (values ? 0.29 : 0.32);
-        var bottom = h * (values ? 0.52 : 0.6);
-        var range = high - low < 20 ? 20.0 : high - low;
-        var tall = bottom - top - 10;
-        var part = (nav.along - start).toFloat() / (end - start);
-        for (var k = 0; k < columns; k++) {
-            var xa = x0 + width * k / columns;
-            var xb = x0 + width * (k + 1) / columns;
-            dc.setColor((k + 1.0) / columns <= part ? 0x666666 : color(100.0 * (hs[k + 1] - hs[k]) * columns / (end - start)), Graphics.COLOR_TRANSPARENT);
-            dc.fillPolygon([[xa, bottom], [xa, bottom - 10 - tall * (hs[k] - low) / range], [xb, bottom - 10 - tall * (hs[k + 1] - low) / range], [xb, bottom]] as Array<Point2D>);
-        }
-        if (on) {
-            var y = bottom - 10 - tall * (here - low) / range;
-            runner(dc, x0 + width * part, y > bottom - 5 ? bottom - 5 : y, bottom);
-        }
-        // the whole climb, and what is left of it
-        dc.setColor(color(c[_climb + 3]), Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 0.67, Graphics.FONT_SMALL, text(Rez.Strings.ClimbSize, [c[_climb + 3], distance(end - start)]), center);
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 0.76, Graphics.FONT_XTINY, text(Rez.Strings.ClimbMore, [c[_climb + 2], c[_climb + 4]]), center);
-        if (on) {
-            var up = hs[columns] - here;
-            dc.drawText(w / 2, h * 0.85, Graphics.FONT_XTINY, text(Rez.Strings.ClimbLeft, [up > 0 ? up.toNumber() : 0, distance(end - nav.along)]), center);
+        var x = Paint.round() ? 0.21 : 0.16;     // a square screen has more room at the sides
+        figure(dc, w * x, h * 0.235, Rez.Strings.Up, "+" + up + " m", w * 0.27);
+        figure(dc, w * (1 - x), h * 0.235, Rez.Strings.Top, distance(left), w * 0.27);
+        Paint.gauge(dc, gain > 0 ? (gain - up).toFloat() / gain : 0.0, text(Rez.Strings.Climbed, [gain - up, gain]));
+    }
+
+    private function percent(dc as Dc, y as Numeric, grade as Number) as Void {
+        var font = Graphics.FONT_NUMBER_MILD;
+        var number = dc.getTextWidthInPixels(grade.toString(), font);
+        var x = (dc.getWidth() - number - dc.getTextWidthInPixels("%", Graphics.FONT_TINY)) / 2;
+        dc.setColor(color(grade), Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, y, font, grade.toString(), Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(x + number, y - dc.getFontHeight(font) / 2 + Graphics.getFontAscent(font) - Graphics.getFontAscent(Graphics.FONT_TINY),
+            Graphics.FONT_TINY, "%", Graphics.TEXT_JUSTIFY_LEFT);
+    }
+
+    private const CLIMB_COLUMNS = 32;
+    private const ROW = 0.665;          // where the values are, as a part of the height
+    private const LINE = 0.765;         // and the line about the climb
+
+    // A large value under its name.
+    private function figure(dc as Dc, x as Numeric, y as Numeric, name as ResourceId, value as String, room as Numeric) as Void {
+        var h = dc.getHeight();
+        dc.setColor(Paint.LABEL, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, y, Graphics.FONT_XTINY, WatchUi.loadResource(name) as String, Paint.CENTER);
+        var cut = value.find(" ") as Number;
+        var texts = [value.substring(0, cut) as String, value.substring(cut + 1, value.length()) as String] as Array<String>;
+        var fonts = [Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY] as Array<FontDefinition>;
+        var f = room < dc.getWidth() * 0.28 ? 2 : 0;       // the small ones all in the same size
+        while (f < fonts.size() - 1 && Paint.width(dc, fonts[f], texts[0], texts[1]) > room) { f++; }
+        Paint.value(dc, x - Paint.width(dc, fonts[f], texts[0], texts[1]) / 2, y + h * (f < 2 ? 0.085 : 0.075), fonts[f], texts[0], texts[1], Graphics.COLOR_WHITE);
+    }
+
+    // Draws heights at even distances over a length in metres, with the runner at a part of it (below zero: not there yet).
+    // What is done is grey, the rest coloured by slope. The profile is taller without the line or the values under it.
+    private function profile(dc as Dc, hs as Array<Float>, low as Float, high as Float, length as Number, part as Float, here as Float,
+            line as Boolean, values as Boolean) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var one = hs.size() - 1 == CLIMB_COLUMNS;
+        var foot = h * 0.03;            // what the lowest point has under it
+        var bottom = h * ((values ? 0.585 : 0.69) + (line ? 0.0 : 0.02));
+        var least = one ? 20 : 60;      // metres of height that fill it at least
+        var scale = (bottom - foot - h * (one ? 0.385 : 0.365)) / (high - low < least ? least : high - low);
+        var base = bottom - foot + low * scale;
+        slices(dc, hs, w * 0.045, w * 0.91, base, scale, bottom, length, part);
+        if (part >= 0) {
+            var y = base - here * scale;
+            runner(dc, w * (0.045 + 0.91 * (part > 1 ? 1.0 : part)), y > bottom - 5 ? bottom - 5 : y, bottom);
         }
     }
 
-    private const ROW = 0.578;          // where the values are, as a part of the height
-    private const HEART_WIDTH = 24;     // of the drawing before the heart rate
+    private function slices(dc as Dc, hs as Array<Float>, x0 as Float, width as Float, base as Float, scale as Float, bottom as Float,
+            length as Number, part as Float) as Void {
+        var n = hs.size() - 1;
+        // The heights are whole metres, so the slope of a short piece says little: it is taken over 100 m or more.
+        var side = length > 0 ? 50 * n / length : 0;
+        var xa = x0;
+        var ya = base - hs[0] * scale;
+        dc.setPenWidth(dc.getWidth() < 300 ? 3 : 4);
+        for (var k = 0; k < n; k++) {
+            var from = k - side < 0 ? 0 : k - side;
+            var to = k + 1 + side > n ? n : k + 1 + side;
+            var c = (k + 1.0) / n <= part ? 0x888888 : color(100.0 * (hs[to] - hs[from]) * n / (to - from) / (length + 1));
+            var xb = x0 + width * (k + 1) / n;
+            var yb = base - hs[k + 1] * scale;
+            dc.setColor(Paint.dark(c), Graphics.COLOR_TRANSPARENT);
+            dc.fillPolygon([[xa, bottom], [xa, ya], [xb, yb], [xb, bottom]] as Array<Point2D>);
+            dc.setColor(c, Graphics.COLOR_TRANSPARENT);
+            dc.drawLine(xa, ya, xb, yb);
+            xa = xb;
+            ya = yb;
+        }
+    }
 
-    // The values that the runner chose, side by side. False when there are none.
+    // The values chosen in the menu, side by side. False when there are none.
     private function drawValues(dc as Dc, y as Numeric) as Boolean {
+        var w = dc.getWidth();
         var shown = [] as Array<Number>;
         for (var i = 0; i < Settings.values.size(); i++) {
             if (Settings.values[i] != Settings.NOTHING) {
@@ -315,55 +364,63 @@ class SlopeField extends WatchUi.DataField {
         }
         var n = shown.size();
         if (n == 0 || _info == null) {
-            return n > 0;
+            return false;
         }
-        var w = dc.getWidth();
-        var texts = [] as Array<String>;
-        var widths = [] as Array<Number>;
-        var free = (w * 0.92).toNumber();
-        var heartWidth = w < 300 ? 17 : HEART_WIDTH;
+        var texts = [] as Array<Array<String> >;
         for (var i = 0; i < n; i++) {
             texts.add(value(shown[i], _info as Activity.Info));
-            widths.add(dc.getTextWidthInPixels(texts[i], Graphics.FONT_TINY) + (shown[i] == Settings.HEART ? heartWidth : 0));
-            free -= widths[i];
         }
-        var gap = n > 1 ? free / (n - 1) : 0;
-        gap = gap > 28 ? 28 : gap;
-        var x = (w * 0.92 - free + (n - 1) * gap) / -2 + w / 2;
-        for (var i = 0; i < n; i++) {
-            var left = x;
-            if (shown[i] == Settings.HEART) {
-                heart(dc, x + (w < 300 ? 6 : 9), y);
-                left += heartWidth;
+        // the largest font that leaves some space between them
+        var room = w * 0.9;
+        var icon = w * 0.06;            // for the heart
+        var fonts = [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY] as Array<FontDefinition>;
+        var widths = [] as Array<Numeric>;
+        var free = 0.0;
+        var f = -1;
+        do {
+            f++;
+            widths = [] as Array<Numeric>;
+            free = room;
+            for (var i = 0; i < n; i++) {
+                widths.add(Paint.width(dc, fonts[f], texts[i][0], texts[i][1]) + (shown[i] == Settings.HEART ? icon : 0));
+                free -= widths[i];
             }
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(left, y, Graphics.FONT_TINY, texts[i], Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        } while (f < fonts.size() - 1 && free < (n - 1) * w * 0.05);
+        var gap = n > 1 ? free / (n - 1) : 0;
+        gap = gap > w * 0.09 ? w * 0.09 : gap;
+        var x = w / 2 - (room - free + (n - 1) * gap) / 2;
+        for (var i = 0; i < n; i++) {
+            if (shown[i] == Settings.HEART) {
+                heart(dc, x + w * 0.024, y);
+            }
+            Paint.value(dc, x + (shown[i] == Settings.HEART ? icon : 0), y, fonts[f], texts[i][0], texts[i][1], Graphics.COLOR_WHITE);
             x += widths[i] + gap;
         }
         return true;
     }
 
-    private function value(kind as Number, info as Activity.Info) as String {
+    // A value and its unit.
+    private function value(kind as Number, info as Activity.Info) as Array<String> {
         if (kind == Settings.PACE) {
-            return pace(_speed);
+            return [pace(_speed), ""] as Array<String>;
         } else if (kind == Settings.AVERAGE) {
-            return "ø " + pace(info.averageSpeed);
+            return ["ø " + pace(info.averageSpeed), ""] as Array<String>;
         } else if (kind == Settings.SPEED) {
-            return (_speed * 3.6).format("%.1f") + " km/h";
+            return [(_speed * 3.6).format("%.1f"), "km/h"] as Array<String>;
         } else if (kind == Settings.DISTANCE) {
             var d = info.elapsedDistance;
             d = d == null ? 0.0 : d / 1000;
-            return d.format(d < 100 ? "%.2f" : "%.1f") + " km";
+            return [d.format(d < 100 ? "%.2f" : "%.1f"), "km"] as Array<String>;
         } else if (kind == Settings.HEART) {
             var b = info.currentHeartRate;
-            return b == null ? "--" : b.toString();
+            return [b == null ? "--" : b.toString(), ""] as Array<String>;
         } else if (kind == Settings.HEIGHT) {
             var a = info.altitude;
-            return a == null ? "-- m" : Math.round(a).toNumber() + " m";
+            return [a == null ? "--" : Math.round(a).toNumber().toString(), "m"] as Array<String>;
         }
         var t = info.timerTime;
         var s = t == null ? 0 : t / 1000;
-        return s < 3600 ? s / 60 + ":" + (s % 60).format("%02d") : s / 3600 + "h" + (s / 60 % 60).format("%02d");
+        return [s < 3600 ? s / 60 + ":" + (s % 60).format("%02d") : s / 3600 + "h" + (s / 60 % 60).format("%02d"), ""] as Array<String>;
     }
 
     // Minutes per kilometre.
