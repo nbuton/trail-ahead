@@ -175,9 +175,23 @@ A tap shows the other view for 15 seconds. The watch vibrates twice 200 m before
 The watch has two separate spaces for maps:
 
 - **Fixed maps**, about 60 MB, by USB cable: the regions where you are most of the time. [Choose them here](https://nbuton.github.io/trail-ahead/), preferably when you install.
-- **Changing maps**, 10 MB, from the phone: the areas for a trip or a race, which you change when you like. This part is about them.
+- **Changing maps**, 10 MB, from the phone: several areas at once, around points or along GPX routes, which you change when you like. This part is about them.
 
 ![About 60 MB of fixed maps by USB cable, and 10 MB of changing maps from the phone](images/map-space-en.svg)
+
+**What fits in these 10 MB?** More than it seems, because you can have several areas at once, for example:
+
+- **About 25 areas of 5 km around a point.** That is 20 to 39 depending on the region, and 10 to 16 in Paris and just around it.
+- **Or several multi-day hikes in the Alps**, with 5 km on each side of the GPX route:
+
+| Area along the route | Size |
+|---|---|
+| Tour du Mont Blanc | 3.8 MB |
+| Tour of the Queyras | 2.1 MB |
+| Tour of the Vanoise glaciers | 1.2 MB |
+| **All three together** | **7.1 MB** |
+
+That leaves 2.5 MB, or about 6 areas of 5 km around a point. With 3 km on each side, the Tour de l'Oisans fits too: 8.5 MB for the four. *Sizes measured with the maps of the app, on approximate routes; the app shows the exact size of yours before you send it.*
 
 **First, once: maps on the phone.** Open **Maps** and tap **Download France** (900 MB, over Wi-Fi if you can). For other countries, tap **Other countries**, or later **Maps on the phone**. The download goes on when you close the app, and continues where it was if it breaks off. After that you need no internet.
 

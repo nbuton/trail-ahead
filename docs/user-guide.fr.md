@@ -175,9 +175,23 @@ Un appui montre l'autre vue pendant 15 secondes. La montre vibre deux fois 200 m
 La montre a deux places séparées pour les cartes :
 
 - **Cartes fixes**, environ 60 Mo, par câble USB : les régions où vous êtes la plupart du temps. [Choisissez-les ici](https://nbuton.github.io/trail-ahead/?lang=fr), de préférence dès l'installation.
-- **Cartes variables**, 10 Mo, depuis le téléphone : les zones d'un voyage ou d'une course, à changer quand vous voulez. C'est le sujet de cette partie.
+- **Cartes variables**, 10 Mo, depuis le téléphone : plusieurs zones à la fois, autour de points ou le long de tracés GPX, à changer quand vous voulez. C'est le sujet de cette partie.
 
 ![Environ 60 Mo de cartes fixes par câble USB, et 10 Mo de cartes variables par le téléphone](images/map-space-fr.svg)
+
+**Que tient dans ces 10 Mo ?** Plus qu'il n'y paraît, car vous pouvez y mettre plusieurs zones à la fois, par exemple :
+
+- **Environ 25 zones de 5 km autour d'un point.** C'est de 20 à 39 selon la région, et de 10 à 16 à Paris et en petite couronne.
+- **Ou plusieurs randonnées itinérantes des Alpes**, avec 5 km de chaque côté du tracé GPX :
+
+| Zone le long du tracé | Taille |
+|---|---|
+| Tour du Mont-Blanc | 3,8 Mo |
+| Tour du Queyras | 2,1 Mo |
+| Tour des Glaciers de la Vanoise | 1,2 Mo |
+| **Les trois ensemble** | **7,1 Mo** |
+
+Il reste alors 2,5 Mo, soit environ 6 zones de 5 km autour d'un point. Avec 3 km de chaque côté, le tour de l'Oisans tient aussi : 8,5 Mo pour les quatre. *Tailles mesurées avec les cartes de l'application, sur des tracés approchés ; l'application indique la taille exacte de la vôtre avant l'envoi.*
 
 **D'abord, une seule fois : les cartes sur le téléphone.** Ouvrez **Cartes** et touchez **Télécharger la France** (900 Mo, en Wi-Fi si possible). Pour d'autres pays, touchez **Autres pays**, ou plus tard **Cartes sur le téléphone**. Le téléchargement continue si vous fermez l'application, et reprend où il en était s'il s'interrompt. Ensuite, plus besoin d'internet.
 

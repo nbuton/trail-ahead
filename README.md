@@ -69,6 +69,8 @@ Then see the [user guide](docs/user-guide.md) ([en français](docs/user-guide.fr
 
 **When you install, put the regions where you are most of the time on the watch as fixed maps:** [choose them on this page](https://nbuton.github.io/trail-ahead/) and copy the file by USB cable. The 10 MB from the phone stay free for your trips.
 
+These 10 MB hold several areas at once: about 25 areas of 5 km around a point, or the Tour du Mont Blanc, the tour of the Queyras and the tour of the Vanoise glaciers together, with 5 km on each side of the route. [More examples](docs/user-guide.md#6-maps-for-a-trip)
+
 ## The code
 
 - `watch/watches.json`: the names of the watches. `watch/app`: the map and the guidance. `watch/slope`: the slope screen. `watch/tools`: making the maps and copying to the watch.

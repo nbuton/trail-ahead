@@ -1,11 +1,11 @@
 package fr.nicolas.gpxwatch;
 import java.io.*; import java.net.*; import java.util.*;
 /** The phone side on a computer: the app's own classes behind a copy of its socket loop. args: folder, gpx... With -Dzone=lat,lon,km a zone
- *  waits for the watch; GET /unzone removes it, as a tap in the app would. */
+ *  waits for the watch, with -Dalong=km one along each route; GET /unzone removes it, as a tap in the app would. */
 public class Fake { public static void main(String[] a) throws Exception {
   MapShop m=MapShop.get(new android.content.Context()); Library l=new Library(new File(a[0]));
   if(System.getProperty("zone")!=null){ String[] z=System.getProperty("zone").split(","); MapShop.Zone q=m.measure("Zone",new double[]{Double.parseDouble(z[0])},new double[]{Double.parseDouble(z[1])},Integer.parseInt(z[2])); for(MapShop.Area p:q.parts) System.out.println("zone part "+p.code+" "+p.blocks.length+" blocks "+p.bytes); System.out.println("zone "+q.bytes()+" "+m.add(q)); }
-  for(int i=1;i<a.length;i++) l.add(Route.read(new FileInputStream(a[i]),new File(a[i]).getName(),m));
+  for(int i=1;i<a.length;i++){ Library.Entry e=l.add(Route.read(new FileInputStream(a[i]),new File(a[i]).getName(),m)); if(System.getProperty("along")!=null){ double[][] w=e.places(250); MapShop.Zone q=m.measure(e.name,w[0],w[1],Integer.getInteger("along")); System.out.println("along "+e.name+" "+q.bytes()+" "+m.add(q)+", together "+m.chosenBytes()); } }
   ServerSocket s=new ServerSocket(22223,50,InetAddress.getByName("127.0.0.1")); int delay=Integer.getInteger("delay",0);
   while(true){ final Socket c=s.accept(); new Thread(()->{ try{ BufferedReader in=new BufferedReader(new InputStreamReader(c.getInputStream())); String r=in.readLine(); for(String h=in.readLine();h!=null&&h.length()>0;h=in.readLine());
    if(r==null){c.close();return;} URI u=new URI(r.split(" ")[1]); int id=-1,n=-1,half=-1; String rep=null,app=null,names=""; if(u.getRawQuery()!=null) for(String q:u.getRawQuery().split("&")){ q=URLDecoder.decode(q,"UTF-8"); if(q.startsWith("id="))id=Integer.parseInt(q.substring(3)); if(q.startsWith("i="))n=Integer.parseInt(q.substring(2)); if(q.startsWith("half="))half=Integer.parseInt(q.substring(5)); if(q.startsWith("app="))app=q.substring(4); if(q.startsWith("maps="))rep=q.substring(5); if(q.startsWith("names="))names=q.substring(6); if(q.startsWith("n="))half=Integer.parseInt(q.substring(2)); }

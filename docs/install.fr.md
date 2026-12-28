@@ -30,8 +30,9 @@ Pour la pente seule, passez cette partie.
 
 | | Cartes fixes | Cartes variables |
 |---|---|---|
-| **Pour** | les régions où vous êtes la plupart du temps | un voyage, une course, un endroit nouveau |
+| **Pour** | les régions où vous êtes la plupart du temps | des voyages, des courses, des endroits nouveaux, plusieurs à la fois |
 | **Comment** | par câble USB, depuis un ordinateur | sans fil, depuis l'application du téléphone |
+| **Ce qui tient** | environ 6 départements français | environ 25 zones de 5 km autour d'un point, ou les tours du Mont-Blanc, de la Vanoise et du Queyras avec 5 km de chaque côté ([détail](user-guide.fr.md#6-des-cartes-pour-un-voyage)) |
 | **Place** | environ 60 Mo (31 Mo sur les Venu 2, 2 Plus, 2S, Sq 2 et Sq 2 Music) | 10 Mo, dont 9,6 utilisables |
 | **Changer** | refaire le fichier et le copier de nouveau | ajouter ou enlever une zone dans l'application |
 

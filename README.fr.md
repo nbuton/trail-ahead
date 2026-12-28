@@ -67,6 +67,8 @@ Les fichiers sont dans la [dernière version](https://github.com/nbuton/trail-ah
 
 **Dès l'installation, mettez en cartes fixes les régions où vous êtes la plupart du temps :** [choisissez-les sur cette page](https://nbuton.github.io/trail-ahead/?lang=fr) et copiez le fichier par câble USB. Les 10 Mo du téléphone restent libres pour vos voyages.
 
+Ces 10 Mo contiennent plusieurs zones à la fois : environ 25 zones de 5 km autour d'un point, ou le Tour du Mont-Blanc, le tour du Queyras et le tour des Glaciers de la Vanoise ensemble, avec 5 km de chaque côté du tracé. [Plus d'exemples](docs/user-guide.fr.md#6-des-cartes-pour-un-voyage)
+
 La [compilation](docs/build.md), le [fonctionnement du code](docs/how-it-works.md) et la [licence](README.md#licence) sont décrits en anglais.
 
 ## Données

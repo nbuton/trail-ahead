@@ -30,8 +30,9 @@ For only the slope, skip this part.
 
 | | Fixed maps | Changing maps |
 |---|---|---|
-| **For** | the regions where you are most of the time | a trip, a race, a new place |
+| **For** | the regions where you are most of the time | trips, races, new places, several at once |
 | **How** | by USB cable, from a computer | wireless, from the phone app |
+| **What fits** | about 6 French departments | about 25 areas of 5 km around a point, or the tours of Mont Blanc, the Vanoise and the Queyras with 5 km on each side ([details](user-guide.md#6-maps-for-a-trip)) |
 | **Space** | about 60 MB (31 MB on the Venu 2, 2 Plus, 2S, Sq 2 and Sq 2 Music) | 10 MB, of which 9.6 can be used |
 | **To change them** | make the file again and copy it again | add or remove an area in the app |
 
